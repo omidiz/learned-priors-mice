@@ -4,9 +4,10 @@
 \caption{\textbf{Mice use a history-based prior.}
 (A) Choices on low-contrast trials after uncued block switches (mean $\pm$ s.e.m. across mice).
 (B) Cross-validated negative log-likelihood of each model relative to the choice-trace model
-(dots, mice; bars, medians). (C) Best cross-validated model per mouse.
+(dots, mice; bars, medians; the 207 wild-type mice with at least two good sessions).
+(C) Best cross-validated model per mouse ($n=207$).
 (D) Recovery of win+lose parameters from data simulated on each mouse's trial sequence
-(values $z$-scored across mice).}
+(values $z$-scored across mice; $\rho=0.93$--$0.98$ for the four parameters).}
 \label{fig:models}
 \end{figure}
 
@@ -22,12 +23,15 @@ obtained from simulations with parameters fixed across sessions; numbers give th
 
 \begin{figure}[p]
 \centering\includegraphics[width=\textwidth]{fig3_trait_sensitivity.pdf}
-\caption{\textbf{Prior weight scales inversely with sensory sensitivity.}
+\caption{\textbf{Prior weight is inversely associated with sensory sensitivity.}
 (A) Prior weight versus perseveration measured on unbiased trials. (B) Prior weight versus
 sensory sensitivity in logit units (6.25--12.5\% contrast, lapse-corrected).
-(C) Spearman correlations with five sensitivity measures: raw, partial (lapse, perseveration)
-and cross-split (odd$\leftrightarrow$even sessions). The shaded measure (balanced accuracy, in
-probability space) depends mechanically on the prior and is shown for comparison only.
+(C) Spearman correlations with five sensitivity measures (logit sensitivity, \emph{win+lose}
+contrast coefficients, logit sensitivity on unbiased trials, psychometric slope on unbiased
+trials and balanced accuracy): raw ($n=207$), partial for lapse and perseveration ($n=150$) and
+cross-split (odd$\leftrightarrow$even sessions). The shaded measure (balanced accuracy, in
+probability space) depends mechanically on the prior and is shown for comparison only. Probit
+sensitivity, nearly identical to the logit measure, is not shown.
 (D) Split-half reliability of prior weights before and after regressing out perseveration and
 all covariates.}
 \label{fig:sens}
@@ -49,9 +53,14 @@ pseudo-session priors and other sessions' priors: the model-based null lacks slo
 \caption{\textbf{The neural prior predicts choices beyond the behavioural model.}
 (A) Coupling (Wald $z$ of the decoded prior in the choice model) against decoding quality, for
 the neural decoder and for synthetic decoders that reproduce its correlation with the
-behavioural prior and its residual temporal structure, but not its alignment with choices. (B) Prior-decodable sessions under
-increasingly strict tests (green: movements removed from the neural activity). The last column
-uses sessions selected on the first half and tested on the second half, over all contrasts.
+behavioural prior and its residual temporal structure, but not its alignment with choices. (B) Prior-decodable sessions (130 sessions, 77 mice) under
+increasingly strict tests (green: movements removed from the neural activity). The first column
+is the raw coupling Wald $z$ above the behavioural base model. The next three columns are
+expressed relative to the synthetic null, $z=(W-\overline{W}_{\text{syn}})/\mathrm{SD}(W_{\text{syn}})$,
+and are therefore on a different scale. The last two columns give the raw Wald $z$ above the
+saturated base with movements removed, on 0\%-contrast trials and in sessions selected on the
+first half and tested on the second half (all contrasts). Mouse-level means $\pm$ 95\% CI;
+two-sided $t$-tests across mice; $n$, mice.
 (C) Cosmos divisions under the strictest test (saturated base, movements removed, relative to
 the synthetic null; green: FDR $q<0.05$; number of mice in parentheses).
 (D) Decoder--prior correlation split into within-fold and between-fold parts across decoding
@@ -64,10 +73,11 @@ negative and positive decoder sign.}
 \centering\includegraphics[width=\textwidth]{fig6_reliability_decomposition.pdf}
 \caption{\textbf{Individual brain--behaviour links are not testable with these data.}
 (A) Reliability of prior decoding within sessions (raw $R^2$ and $z$) and between sessions of the
-same mouse (same region, same division, all units); Spearman $r$ before Spearman--Brown
+same mouse (same region, same division, all units); Spearman $\rho$ before Spearman--Brown
 correction, with bootstrap 95\% CI. (B) Behavioural prior weight in the same
 mice, odd versus even sessions. (C) Largest observable correlation as a function of neural
-reliability for several true correlations, given the reliability of $w_r$ in these mice (0.78); dashed lines, within-session reliabilities stepped
+reliability for several true correlations, given the reliability of $w_r$ in these mice (0.78, the Spearman--Brown correction of the
+split-half $\rho=0.64$ in panel B); dashed lines, within-session reliabilities stepped
 up to full sessions; dotted line, smallest correlation detectable with 145 mice at 80\% power.}
 \label{fig:reliability}
 \end{figure}

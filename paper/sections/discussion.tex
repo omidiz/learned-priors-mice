@@ -6,13 +6,13 @@ activity. Three findings emerged.
 First, the weight that a mouse places on its prior is a stable, continuous individual trait. It
 is reliable across sessions and laboratories and is distinct from generic choice perseveration.
 
-Second, prior weight scales inversely with sensory sensitivity, in the direction and roughly
-the size expected from Bayesian reweighting by sensory noise. Most of its variance, however, is
-independent of sensitivity.
+Second, prior weight is inversely associated with sensory sensitivity, in the direction and
+roughly the size expected from Bayesian reweighting by sensory noise. Most of its variation,
+however, is unrelated to sensitivity.
 
 Third, once decoding is tested against a temporally calibrated null and controlled for
-uninstructed movements, robust pre-stimulus prior encoding and trial-by-trial coupling with
-choices converge on the midbrain.
+uninstructed movements, the most robust pre-stimulus prior encoding and trial-by-trial
+coupling with choices are found in the midbrain.
 
 Along the way we identified several methodological pitfalls that affect how such data should be
 analysed. We discuss these findings in turn.
@@ -54,7 +54,8 @@ relation held:
   \item in logit space;
   \item in a cross-split design that removes shared estimation error;
   \item with sensitivity measured on unbiased trials, where no block prior can be used;
-  \item with each laboratory left out in turn.
+  \item with each laboratory left out in turn;
+  \item for the prior weights of the \emph{choice}, \emph{stim} and \emph{Bayes} models.
 \end{itemize}
 
 Two methodological points were essential. First, accuracy-based measures of sensitivity that
@@ -68,8 +69,8 @@ The mouse slope fell within the range of these ideal observers. Differences in d
 alone would have produced a positive relation, because noisier decisions shrink both the
 sensitivity and the prior weight estimated in logit units.
 
-Sensory precision nonetheless explained only about 12--18\% of the variance in prior weight
-(raw and reliability-corrected).
+Sensory precision nonetheless explained only about 12--18\% of the rank variance in prior
+weight (raw and reliability-corrected).
 The remainder may reflect individual beliefs about the statistics of the environment, such as
 the expected volatility of the blocks or the reliability of past outcomes. It may also reflect
 learned strategies that weight choice history and reward \citep{urai2019choice,lak2020dopaminergic,
@@ -96,10 +97,11 @@ breadth of a brain-wide map depends strongly on the null distribution and on mov
 Analyses of slowly varying latent variables should report both.
 
 The same logic applies to trial-by-trial coupling. A decoded prior can predict choices beyond a
-behavioural model simply because the model is misspecified. Synthetic decoders that preserved the
-correlation with the behavioural prior and its temporal structure produced no coupling. The
-neural coupling survived this null, a saturated behavioural basis, movement removal and
-cross-validated session selection. The negative coupling in poorly decoded sessions had two
+behavioural model simply because the model is misspecified. Synthetic decoders that preserved,
+on average, the correlation with the behavioural prior and its temporal structure produced no
+coupling. The neural coupling survived this null (also after adjusting it for the variability of
+the synthetic correlations), a saturated behavioural basis, movement removal, selection of
+sessions with the calibrated null and cross-validated session selection. The negative coupling in poorly decoded sessions had two
 sources:
 \begin{itemize}
   \item anti-correlation between training and held-out fold means under contiguous
@@ -109,11 +111,14 @@ sources:
 Fold indicators in the coupling model absorb the first, and fold-level diagnostics expose the
 second.
 
-\subsection*{A midbrain locus for the prior}
+\subsection*{A candidate midbrain locus for the prior}
 The midbrain was the only division in which the prior was both decodable under the strictest
-test and coupled to upcoming choices. Within it, the signal was carried mainly by the
-anterior pretectal nucleus and the substantia nigra pars reticulata. These analyses are
-descriptive, uncorrected and, for the substantia nigra, based on few animals.
+test and coupled to upcoming choices. This regional result should be regarded as provisional.
+Both tests survived correction only narrowly ($q=0.044$ and $0.043$), and under cross-validated
+session selection midbrain coupling was positive but not significant ($p=0.06$, 18 mice).
+Within the midbrain, the signal was carried mainly by the anterior pretectal nucleus and the
+substantia nigra pars reticulata. These analyses are descriptive, uncorrected and, for the
+substantia nigra, based on few animals.
 
 The substantia nigra pars reticulata is the main basal-ganglia output to the superior
 colliculus. In primates, basal-ganglia and collicular activity reflect expected reward and
@@ -155,11 +160,17 @@ of training alone changes prior-use parameters.
 This is a secondary analysis of public data, with the following limitations.
 \begin{itemize}
   \item The behavioural models are a family of descriptive logistic models, not mechanistic
-        circuit models. The trait we describe is defined within this family, although it was
-        robust across model variants.
-  \item The selection of prior-decodable sessions for the coupling analyses used the
-        model-based null, which we showed to be liberal. The cross-validated selection analysis
-        mitigates, but does not eliminate, this concern.
+        circuit models. The prior weight $w_r$ is a history-dependent choice bias, not an
+        estimate of a Bayesian belief. The trait we describe is defined within this family,
+        although its reliability and its relation with sensitivity held for the main prior
+        weights of the other models.
+  \item The primary selection of prior-decodable sessions for the coupling analyses used the
+        model-based null, which we showed to be liberal. Selection with the calibrated
+        permutation null gave equal or stronger coupling, and cross-validated selection gave a
+        consistent result.
+  \item The learning rate of the decoding target was fitted on the whole session, and the
+        ridge penalty was not selected in a nested loop. Both apply equally to the null samples,
+        but absolute decoding $R^2$ values are slightly optimistic.
   \item Movement control was linear and limited to six features. Pose tracking
         \citep{mathis2018deeplabcut} could capture finer movements.
   \item Two laboratories contributed most of the sessions missing from the public release.
@@ -171,6 +182,6 @@ This is a secondary analysis of public data, with the following limitations.
 Mice differ stably and continuously in how strongly they rely on learned priors. This reliance
 partly follows the precision of their senses, as Bayesian theory predicts, and is partly an
 independent individual trait. In the brain, prior information that predicts choices beyond
-behaviour is most robustly found in the midbrain once decoding nulls are calibrated and
-movements are controlled. These results provide a calibrated basis for studying individual
+behaviour is found most consistently in the midbrain once decoding nulls are calibrated and
+movements are controlled, a regional result that warrants confirmation. These results provide a calibrated basis for studying individual
 differences in probabilistic decision-making and their neural substrates.

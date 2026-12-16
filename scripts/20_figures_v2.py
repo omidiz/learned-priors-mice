@@ -63,7 +63,7 @@ def fig2(root, out, wt, F):
     for yy, r in zip(y, nc.ratio_obs_over_ceiling):
         ax[2].text(1.0, yy, f"{r:.2f}", va="center", fontsize=6, color=INK2)
     ax[2].text(1.0, len(nc) - 0.45, "obs/ceil", fontsize=6, color=INK2)
-    ax[2].set_ylim(-0.6, len(nc) - 0.2)
+    ax[2].set_ylim(-0.6, len(nc) + 0.55)
     ax[2].set_yticks(y, [LAB[p] for _, p in keep], fontsize=7)
     ax[2].axhline(2.5, color=AXIS, lw=0.6)
     ax[2].set(xlabel="split-half reliability (Spearman–Brown)", xlim=(0.3, 1.08),
@@ -77,6 +77,7 @@ def fig2(root, out, wt, F):
         v = np.log10(a[col]) if lg else a[col]
         z = (v - v.mean()) / v.std()
         ax[3].hist(z, bins=bins, color=C[j], alpha=0.55, label=f"{LAB[col].split(' (')[0]} (dip p = {rob[col]['dip_boot_p']:.2f})")
+    ax[3].set_ylim(0, ax[3].get_ylim()[1] * 1.35)  # room for the legend above the bars
     ax[3].set(xlabel="parameter (z across mice)", ylabel="mice", title="A continuum")
     ax[3].legend(loc="upper left", fontsize=6)
     panel(ax[3], "D")
@@ -133,7 +134,7 @@ def fig4(root, out, meta):
         v = D[(D.group == g) & (D.window == "first4")].experience_mean
         ax[0].scatter(np.full(len(v), i) + np.random.default_rng(i).uniform(-.2, .2, len(v)), v, s=6,
                       color=C[i + 1 if i else 1], alpha=.7, lw=0)
-        ax[0].plot([i - .3, i + .3], [v.median()] * 2, color=INK, lw=2)
+        ax[0].plot([i - .3, i + .3], [v.median()] * 2, color=INK, lw=2)  # median, as in the text
     ax[0].set_xticks(range(4), ["controls", "Fmr1", "Cntnap2", "Shank3B"], rotation=20)
     ax[0].set(ylabel="prior sessions (experience)", title="First 4 biased sessions:\nexperience matched")
     panel(ax[0], "A")
@@ -273,7 +274,7 @@ def fig7(root, out, wt, F):
     ax[0].bar(range(4), r, yerr=[lo, hi], color=C[1], capsize=3, width=0.6)
     ax[0].axhline(0, color=AXIS, lw=0.8)
     ax[0].set_xticks(range(4), [b for _, b in keys], fontsize=6)
-    ax[0].set(ylabel="Spearman r (95% CI)", title="Neural prior encoding: reliability", ylim=(-0.25, 0.75))
+    ax[0].set(ylabel="Spearman ρ (95% CI)", title="Neural prior encoding: reliability", ylim=(-0.25, 0.75))
     panel(ax[0], "A")
     M = pd.read_csv(root / "results/step12/neural_metrics.csv")
     bwm = set(M.subject) & wt

@@ -649,3 +649,42 @@ Fig S2A caption corrected: the bars show medians, not means.
 ## 2026-12-16: acknowledgement shortened
 At the author's request, the Acknowledgements in `paper/main.tex` were shortened; they now thank the IBL for the
 open data only.
+
+## 2026-12-16: review round 5 (two rounds of reviewer comments)
+Every comment was checked against the code and the result files; valid points were fixed. New numbers come from
+`scripts/32_review_checks.py` (`results/review/summary_review.json`, Tables S2–S3 in `paper/tables/`) and
+`scripts/33_synthetic_rho_check.py` (`results/review/synthetic_rho_check.json`; 130 sessions, runs in seconds).
+- **Prior users:** the text said 242/245 by held-out prediction, but that number is an in-sample likelihood-ratio
+  test (`scripts/05`, min p over six prior models < 0.001). By cross-validation the best prior model beats
+  `none` in 207/207 mice (median gain 70 mnats/trial, minimum 6). Both are now reported with their definitions.
+- **Decodable sessions:** 130 (77 mice), not 128; the old number came from the step-07 run. All coupling
+  analyses already used 130.
+- **Selection with the liberal model null:** with the permutation null (94 sessions, 62 mice) coupling is
+  0.79 (base − synthetic, p = 1e-6) and 0.70 (saturated − synthetic, movements removed, p = 5e-6); with both
+  nulls (78 sessions, 54 mice) 0.77 and 0.67.
+- **Synthetic decoder:** the circular shift keeps the realised correlation with the target only on average
+  (median |deviation| 0.06, mean ≈ 0). Null adjusted per session to zero deviation: 0.71 (p = 9e-7) and 0.55
+  (p = 5e-5); the reproduced unadjusted values (0.70, 0.52) match the committed ones (0.69, 0.53).
+- **win+lose error trace:** reliability w_e 0.39, α_e 0.43 (150 mice); recovery 0.93, 0.94 (all sessions;
+  0.75, 0.82 with four sessions). Now reported.
+- **Sensitivity vs every model's weight (Table S3):** choice −0.38, stim −0.35, Bayes −0.18 (partial −0.31),
+  Bayes+choice w_b −0.49; w_e 0.06 (n.s.); hybrid choice weights positive (stim+choice +0.32, Bayes+choice +0.18).
+- **Midbrain:** strict decoding q = 0.044 (86 mice; other divisions q ≥ 0.40); coupling q = 0.043; under
+  cross-validated selection MB coupling 0.37, p = 0.059 (21 sessions, 18 mice); with permutation-null selection
+  0.72, p = 0.005 (28 mice). Title and claims tempered ("an inverse association", "pre-stimulus signals",
+  "candidate midbrain locus").
+- **Methods:** coupling formula; decoding target (choice trace, no reward, not w_r); α fitted on the whole session
+  and non-nested λ stated; permutation null has up to 200 samples (median 200; 12 long sessions excluded);
+  FDR families; new Reproducibility subsection (download 30 Nov–1 Dec 2026, versions, seeds, resample counts).
+- **Seeds:** the "random four sessions" genotype window used Python's salted string hash as seed, so its draw
+  cannot be reproduced exactly; disclosed in Supplementary Note 1 and commented in `scripts/16`.
+- **Sample flow:** 5,756 listed → 439 failed (396 absent, 43 without trials) → 5,317 logged as successful →
+  5,314 in the trial table → 4,590 after QC.
+- **Genotype:** experience values in the text are medians (24.5 vs 26.1–28.5); "mean" was wrong. The figure
+  was right (medians). AUC permutation p for every window; bias-shift test marked post hoc; Table S2 lists all
+  128 tests.
+- **Other text:** rank-based wording instead of "80% of the variance"; Spearman ρ throughout for neural
+  reliability; 0.78 explained as the Spearman–Brown correction of 0.64; "8 of the 140 Beryl regions recorded in
+  ≥5 mice"; Fig 3C measures listed (probit not shown); "The author thanks"; duplicate Harris DOI removed.
+- **Figures:** Fig 2D legend no longer overlaps the bars; Fig 2C legend moved clear of the data; p-values in
+  Figs 4 and 5 formatted as in the text (0.29, 0.044, 0.006, 2×10⁻¹¹); Fig 5B margins; Fig 6A ylabel ρ.

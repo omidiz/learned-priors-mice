@@ -1,4 +1,4 @@
-# Learned priors in mice: stable individual reliance, inverse scaling with sensory sensitivity, and choice-predictive midbrain signals
+# Learned priors in mice: stable individual reliance, an inverse association with sensory sensitivity, and choice-predictive pre-stimulus signals
 
 Do individual mice differ stably in how much they rely on learned priors? Do these differences follow the
 precision of their sensory evidence, as Bayesian theory predicts? And how is the prior expressed in brain-wide
@@ -24,10 +24,10 @@ Project status: `docs/00_status.md`.
 | `paper/` | Manuscript (LaTeX): `main.tex`, `sections/`, `supplement.tex`, `refs.bib`, compiled PDFs |
 | `figures/` | Current figures (PNG and PDF), built by `scripts/28_figures_v4.py` |
 | `src/priorspeed/` | Library: IBL data access, behavioural models, decoding, neural and video helpers, statistics |
-| `scripts/` | Numbered analysis steps (`01`–`29`) and `push_results.py` |
+| `scripts/` | Numbered analysis steps (`01`–`33`) and `push_results.py` |
 | `notebooks/` | Kaggle notebooks that run the heavy steps; `kaggle_runner_cell.py` runs any of them |
 | `results/` | Outputs of every step (`pilot01`, `step02`–`step14`, `neural`) |
-| `reports/` | Project report (`project_report.pdf`, version 5) and its build script |
+| `reports/` | Project report (`project_report.pdf`, version 6) and its build script |
 | `docs/` | Status, results log, analysis plan, Kaggle guide, figure guide, reference check |
 
 ## Analysis steps

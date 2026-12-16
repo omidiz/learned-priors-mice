@@ -6,6 +6,7 @@
 \usepackage{amsmath}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{longtable}
 \usepackage[round,authoryear]{natbib}
 \usepackage[hidelinks]{hyperref}
 \usepackage{caption}
@@ -14,8 +15,8 @@
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thefigure}{S\arabic{figure}}
 
-\title{Supplementary Material\\[4pt]\large Learned priors in mice: stable individual reliance, inverse
-scaling with sensory sensitivity, and choice-predictive midbrain signals}
+\title{Supplementary Material\\[4pt]\large Learned priors in mice: stable individual reliance, an
+inverse association with sensory sensitivity, and choice-predictive pre-stimulus signals}
 \author{Hossein Omidi}
 \date{}
 
@@ -23,10 +24,10 @@ scaling with sensory sensitivity, and choice-predictive midbrain signals}
 \maketitle
 
 \section*{Supplementary Table S1. Sessions missing from the public release}
-Of 5,756 listed sessions of the biased task variants, 439 could not be analysed: 396 were not
-available on the public server and 43 had no trial data. The combined trial table held three
-further sessions fewer than the download log reported as successful; these were treated as
-missing. Missing sessions were concentrated in two laboratories, mostly from one unpublished
+Of 5,756 listed sessions of the biased task variants, 439 could not be downloaded: 396 were not
+available on the public server and 43 had no trial data. The download log reported the
+remaining 5,317 sessions as successful, but three of them were absent from the combined trial
+table and were treated as missing, leaving 5,314 sessions. Missing sessions were concentrated in two laboratories, mostly from one unpublished
 project. Leave-one-laboratory-out analyses showed that neither the reliability of the prior weight
 ($w_r$: 0.80--0.85) nor its relation with logit sensory sensitivity ($\rho$ from $-0.28$ to
 $-0.38$) depended on any single laboratory.
@@ -74,9 +75,14 @@ equalise the amount of data:
   \item the last four sessions (matched data, unmatched experience);
   \item four random sessions.
 \end{itemize}
+The random window was drawn with a per-mouse seed derived from Python's string hash, which is
+salted per process; the exact draw of the reported run therefore cannot be reproduced. This
+window serves only as a control and enters none of the conclusions.
 Training experience was the number of sessions of any task, including training stages, before
-each session. In the first window, mean experience was 24.5 sessions for controls and 26.1--28.5
-for the mutant lines (Fig.~\ref{fig:s2}A).
+each session. In the first window, median experience was 24.5 sessions for controls and
+26.1--28.5 for the mutant lines (Fig.~\ref{fig:s2}A). Means were higher and more variable (26.6
+for controls and 29.1--37.6 for the mutant lines), because a few mutants had been trained
+for much longer.
 
 \paragraph{Measures and statistics.} In each window we compared eight measures with controls:
 \begin{itemize}
@@ -88,19 +94,21 @@ for the mutant lines (Fig.~\ref{fig:s2}A).
 \end{itemize}
 Comparisons were made for each line and for all mutants pooled. We report Hedges' $g$ with
 bootstrap 95\% confidence intervals and two-sided permutation $p$-values, and applied BH-FDR
-correction across all 128 tests. A cross-validated classifier (mutants versus controls, using
+correction across all 128 tests (four windows $\times$ four groups $\times$ eight measures;
+Table~S2). A cross-validated classifier (mutants versus controls, using
 all measures) was evaluated by its area under the curve (AUC), with bootstrap confidence
 intervals and permutation $p$-values. The bias shift at 0\% contrast was then examined as a targeted
 measure, because it is the model-free analogue of the blunted prior updating reported by
 \citet{noel2025autism}. It was chosen after the exploratory battery had been run.
 
 \paragraph{Results.} With experience matched, no effect survived FDR correction across the 128
-tests (Fig.~\ref{fig:s2}B). Classifier AUC did not differ from chance in any window: first four
-0.61 [0.46, 0.76], $p=0.10$; sessions five to eight 0.49 [0.31, 0.66]; random 0.54 [0.40,
-0.68]; last four 0.46 [0.29, 0.64].
+tests (Fig.~\ref{fig:s2}B, Table~S2). Classifier AUC did not differ from chance in any window
+(permutation $p$-values): first four 0.61 [0.46, 0.76], $p=0.10$; sessions five to eight 0.49
+[0.31, 0.66], $p=0.56$; random 0.54 [0.40, 0.68], $p=0.34$; last four 0.46 [0.29, 0.64],
+$p=0.71$.
 
-For the targeted measure, pooled mutants showed a smaller bias shift than controls in the first
-window: Hedges' $g=-0.77$ [$-1.55$, $-0.11$], two-sided permutation $p=0.011$. The individual
+For the targeted measure, which was chosen post hoc and is therefore not confirmatory, pooled
+mutants showed a smaller bias shift than controls in the first window: Hedges' $g=-0.77$ [$-1.55$, $-0.11$], two-sided permutation $p=0.011$. The individual
 lines gave:
 \begin{itemize}
   \item \textit{Fmr1}: $g=-0.61$, $p=0.088$;
@@ -132,7 +140,8 @@ all models. Left: fraction of simulations in which each model (columns) was sele
 for each generating model (rows).
 Right: Spearman correlation between generating and recovered parameters, using all sessions or
 only four sessions per mouse. For \emph{win+lose}, simulated outcomes followed the simulated
-choices.}
+choices: a simulated trial was rewarded when the simulated choice matched the actual stimulus
+side.}
 \label{fig:s1}
 \end{figure}
 
@@ -140,12 +149,51 @@ choices.}
 \centering\includegraphics[width=\textwidth]{figS2_genotype.pdf}
 \caption{\textbf{Autism-model lines with matched training experience.}
 (A) Training experience (prior sessions of any task) in the first four biased sessions, per
-mouse; bars show medians. (B) Hedges' $g$ ($\pm$ bootstrap 95\% CI) of each line versus
+mouse; bars show medians (as in the text). (B) Hedges' $g$ ($\pm$ bootstrap 95\% CI) of each line versus
 same-laboratory controls in the first experience-matched window, for five measures; no effect
 survives FDR correction across 128 tests. (C) Cross-validated classifier AUC for mutants versus
 controls in each window ($\pm$ bootstrap 95\% CI); dashed line, chance.}
 \label{fig:s2}
 \end{figure}
+
+\clearpage
+\section*{Supplementary Table S2. All genotype tests}
+Hedges' $g$ of each mutant line, and of all mutants pooled, versus same-laboratory controls in
+each experience-matched window. $n$, mutants/controls; CI, bootstrap 95\% confidence interval;
+$p$, two-sided permutation test; $q$, BH-FDR across all 128 tests. Generated by
+\texttt{scripts/32\_review\_checks.py} from \texttt{results/step10/genotype\_effects.csv}.
+{\small
+\begin{longtable}{lllrrrrr}
+\toprule
+Window & Group & Measure & $n$ & $g$ & 95\% CI & $p$ & $q$ \\
+\midrule
+\endfirsthead
+\toprule
+Window & Group & Measure & $n$ & $g$ & 95\% CI & $p$ & $q$ \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\csname @@input\endcsname tables/tableS2_genotype.tex 
+\end{longtable}
+}
+
+\section*{Supplementary Table S3. Sensory sensitivity and the prior weights of every model}
+Spearman correlations between logit sensory sensitivity and each prior weight (wild-type mice):
+raw ($n=207$), partial for lapse rate and unbiased-trial perseveration ($n=150$), and cross-split
+(mean of odd-session sensitivity versus even-session weight and the reverse). In the two hybrid
+models the choice-trace weight is estimated jointly with a second, partly redundant prior
+trace.
+\begin{table}[h]
+\centering\small
+\begin{tabular}{llrrrrr}
+\toprule
+Model & Weight & raw $\rho$ & $p$ & partial $\rho$ & $p$ & cross-split $\rho$ \\
+\midrule
+\csname @@input\endcsname tables/tableS3_sensitivity_weights.tex 
+\bottomrule
+\end{tabular}
+\end{table}
 
 \bibliographystyle{plainnat}
 \bibliography{refs}

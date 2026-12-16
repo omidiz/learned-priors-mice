@@ -12,11 +12,11 @@ data and no new animal experiments were performed. All experiments were conducte
 laboratories in accordance with their national regulations and were approved by their
 institutional animal care and ethics committees, as described in the original publications.
 
-Of 5,756 listed sessions (368 mice), 5,314 could be downloaded (330 mice). The remaining 439
-sessions were either absent from the public server (396) or lacked trial data (43;
-Table~S1); 416 of them came from two laboratories, mostly from one unpublished project. The
-combined trial table holds three sessions fewer than the download log reports as successful;
-these were treated as missing. Neither the reliability of the prior weight nor its relation
+Of 5,756 listed sessions (368 mice), 439 could not be downloaded: 396 were absent from the
+public server and 43 lacked trial data (Table~S1). Of these, 416 came from two laboratories,
+mostly from one unpublished project. The download log reported the remaining 5,317 sessions as
+successful, but three of them were absent from the combined trial table and were treated as
+missing, leaving 5,314 sessions from 330 mice. Neither the reliability of the prior weight nor its relation
 with sensory sensitivity depended on the inclusion of any single laboratory (see below).
 
 Sessions were retained if they contained at least 300 completed trials, at least 80\% correct
@@ -38,14 +38,15 @@ analyses require at least four good sessions.}
 Step & Sessions & Mice & Criterion \\
 \midrule
 Listed (biased task variants) & 5,756 & 368 & no optogenetics or photometry \\
-Downloaded & 5,314 & 330 & public data available \\
+Downloaded & 5,314 & 330 & trial data available \\
 Behavioural quality control & 4,590 & 316 & $\geq300$ trials, $\geq80\%$ at 100\%, $>100$ biased \\
 Wild type, model fits & 3,118 & 245 & excludes autism-model project \\
 \quad with cross-validation & 3,080 & 207 & $\geq 2$ good sessions \\
 \quad with split halves & 2,938 & 150 & $\geq 4$ good sessions \\
-Neural: probes extracted & 482 & 148 & 722 of 723 probes; 78,193 good units; all wild type \\
+Neural: probes extracted & 482 & 148 & 722 of 723 probes; 78,193 good units \\
 \quad meeting decoding criteria & 473 & 145 & $\geq250$ trials, $\geq5$ units; all neural analyses \\
-\quad prior-decodable & 128 & 77 & coupling analyses \\
+\quad prior-decodable (model null) & 130 & 77 & $p<0.05$; coupling analyses \\
+\quad prior-decodable (permutation null) & 94 & 62 & $p<0.05$; robustness check \\
 \quad cross-validated selection & 53 & 41 & $z>1.645$ on the first half (one-sided) \\
 \bottomrule
 \end{tabular}
@@ -82,7 +83,12 @@ unimodality without grid effects, the hazard rate of the \emph{Bayes} model was 
 continuously, by a bounded search in $\log h$.
 
 Models were compared by five-fold cross-validation over sessions (date-ordered, round-robin
-assignment). A mouse was classified as a prior user if its best prior model beat \emph{none}.
+assignment) in the 207 wild-type mice with at least two good sessions. A mouse was classified as
+a prior user if its best prior model had a lower held-out negative log-likelihood than
+\emph{none}. As a complementary in-sample criterion that applies to all mice, each prior model
+was compared with \emph{none} on the all-session fits by a likelihood-ratio test ($\chi^2$, with
+the number of additional parameters as degrees of freedom); a mouse passed if the smallest
+$p$-value across the six prior models was below 0.001.
 For model and parameter recovery, choices were simulated from each mouse's fitted model on its
 own trial sequence and refitted with all models. The generating model was cycled across mice,
 and for \emph{win+lose} the simulated outcomes followed the simulated choices.
@@ -171,24 +177,36 @@ $z$-scored within each session. Missing values were set to the session mean, and
 omitted for a session with fewer than 50 valid trials.
 
 \subsection{Decoding the prior}
-The decoding target was the session's subjective prior, the choice trace with the learning rate
-fitted to that session \citep{findling2025brainwide}. Activity of all units in a group (all
-units, a Cosmos division or a Beryl region; minimum 5 units and 250 biased-block trials) was
-$z$-scored using the training folds and decoded with ridge regression. We used five contiguous
-folds, with $\lambda\in\{1,10,10^2,10^3,10^4\}$ chosen by cross-validated $R^2$.
+The decoding target was the session's subjective prior, the \emph{choice} trace with its
+learning rate $\alpha$ fitted to that session's choices \citep{findling2025brainwide}. The target
+is the trace itself, scaled to $[-1,1]$; neither reward nor the fitted prior weight enters it.
+It therefore differs from the \emph{win+lose} weight $w_r$ used to describe individual
+behaviour, and the two analyses are linked only through the brain--behaviour comparison
+discussed below. Activity of all units in a group (all units, a Cosmos division or a Beryl
+region; minimum 5 units and 250 biased-block trials) was $z$-scored using the training folds
+and decoded with ridge regression. We used five contiguous folds, with
+$\lambda\in\{1,10,10^2,10^3,10^4\}$ chosen by cross-validated $R^2$ on the same folds.
 
-Significance was assessed against two null distributions of 200 samples each:
+Two simplifications apply to the decoding scores. The learning rate of the target was fitted on
+the whole session, and $\lambda$ was not selected in a nested loop. Both make absolute $R^2$
+values slightly optimistic. Every null sample was processed in exactly the same way, so the
+comparison with the nulls is matched. The coupling analyses below are fully cross-fitted.
+
+Significance was assessed against two null distributions:
 \begin{itemize}
-  \item a model-simulated pseudo-session null, in which block sequences and stimulus sides came
-        from the IBL generator (with the session's contrast magnitudes) and choices were
-        simulated from the session's fitted model
+  \item a model-simulated pseudo-session null (200 samples), in which block sequences and
+        stimulus sides came from the IBL generator (with the session's contrast magnitudes) and
+        choices were simulated from the session's fitted model
         \citep{findling2025brainwide};
   \item a session-permutation null of the actual prior traces of other mice's sessions,
-        truncated to the session length.
+        truncated to the session length (up to 200 samples, median 200). Only traces at least
+        as long as the session could be used, so the 12 longest sessions, with 10 or fewer
+        such traces, were excluded from this test.
 \end{itemize}
 The decoding score was $z=(R^2-\bar R^2_{\text{null}})/\mathrm{SD}_{\text{null}}$. A session was
 called prior-decodable if its all-units $R^2$ exceeded the model-simulated null at $p<0.05$
-(empirical $p$-value from the rank among the null samples). To remove
+(one-sided empirical $p$-value from the rank among the null samples). As a robustness check,
+sessions were also selected with the permutation null, or with both nulls. To remove
 movement-related variance, each unit's spike counts were regressed on the six movement features
 (ordinary least squares with intercept) before decoding. The temporal structure of each null was
 characterised by lag-10 and lag-50 autocorrelations and by the fraction of variance at periods
@@ -224,11 +242,21 @@ residual temporal structure:
 \end{equation}
 where $\hat y$ is the standardised neural decoder output and $k$ is a random circular shift
 between 10 and 90\% of the session length. The shift destroys the alignment of the residual with
-choices, and coupling was expressed relative to this null.
+choices. Coupling was expressed relative to this null as
+\begin{equation}
+z_{\text{syn}}=\big(W-\overline{W}_{\text{syn}}\big)/\mathrm{SD}(W_{\text{syn}}),
+\end{equation}
+where $W$ is the Wald $z$ of the neural decoder and $W_{\text{syn}}$ are the Wald $z$ values of
+the 50 synthetic decoders. Because the target is slowly varying, the shifted residual is not
+exactly orthogonal to it, so the realised correlation of each synthetic decoder with the target
+varies around $\rho$. We therefore recomputed the synthetic decoders for all prior-decodable
+sessions (all units), recorded their realised correlations, and adjusted each session's null to
+zero deviation by a linear regression of $W_{\text{syn}}$ on the deviation.
 
 For cross-validated selection, sessions were selected on the decoding $z$ of all units in the
-first half of the session ($z>1.645$, a one-sided criterion), and coupling was evaluated on the
-second half.
+first half of the session, relative to the model-based null ($z>1.645$, a one-sided
+criterion), and coupling was evaluated on the second half, for all units and for each Cosmos
+division.
 
 For fold diagnostics we recorded, for each fold, the test and training correlations between
 decoder and target, the cosine similarity of the fold's decoder weights with those of the other
@@ -237,11 +265,11 @@ decomposed into a within-fold part (fold means removed) and a between-fold part 
 fold means).
 
 \subsection{Reliability of neural measures}
-Within-session reliability was the correlation across sessions between first-half and
+Within-session reliability was the Spearman correlation across sessions between first-half and
 second-half decoding measures ($z$, or raw $R^2$ after regressing out the log number of units).
 It was stepped up to full-session length with the Spearman--Brown formula.
 
-Between-session reliability was the correlation between the decoding $z$ in the first two
+Between-session reliability was the Spearman correlation between the decoding $z$ in the first two
 sessions of the same mouse, within the same Beryl region, the same Cosmos division, or across all
 units. Before correlating, the log number of units, the number of trials and, for regions, region
 means were regressed out. Following classical attenuation theory \citep{spearman1904proof}, the largest observable
@@ -254,6 +282,24 @@ correlation between a neural and a behavioural measure is
 Unless stated otherwise, session-level measures were averaged per mouse and tested with
 two-sided one-sample or Welch $t$-tests across mice. Correlations are Spearman rank correlations.
 Brain divisions and regions were tested if they were recorded in at least five mice (decoding)
-or ten mice (coupling). Multiple comparisons across them were corrected with the
-Benjamini--Hochberg procedure \citep{benjamini1995fdr} within each test. Confidence intervals were derived from Fisher
-transforms or from bootstrap resampling of mice.
+or ten mice (coupling). Multiple comparisons were corrected with the Benjamini--Hochberg
+procedure \citep{benjamini1995fdr} separately for each test (null and movement condition) and
+level: across the ten Cosmos divisions, or across the 140 Beryl regions recorded in at least
+five mice. In the genotype reanalysis, correction was across all 128 tests. Confidence intervals
+were derived from Fisher transforms or from bootstrap resampling of mice (2,000 resamples).
+
+\subsection{Reproducibility}
+Behavioural trial tables were downloaded from the public IBL data repository (OpenAlyx server
+and the public brain-wide-map data bucket) with the ONE API between 30 November and 1 December
+2026; spike-sorted data and processed video and wheel data of the brain-wide map were extracted
+in the same period. The analyses were run in Python~3 with NumPy, pandas, SciPy, scikit-learn,
+joblib, Matplotlib and the ONE API (listed in \texttt{requirements.txt}); the final checks and
+figures were produced with Python~3.13, NumPy~2.5, pandas~3.0, SciPy~1.18, scikit-learn~1.10,
+Matplotlib~3.11 and ONE~3.6. Random number generators were seeded with fixed values in each script (for example,
+pseudo-sessions, permutations and synthetic decoders with a seed equal to the session's index),
+with one exception noted in Supplementary Note~1. The numbers of resamples were: 2,000 bootstrap resamples for confidence intervals and
+ratio differences, 1,000 parametric bootstrap samples for the dip test, 200 pseudo-sessions and
+up to 200 permuted traces for decoding, 50 synthetic decoders per session for coupling, and two
+simulated replicates per mouse for the noise ceiling. Each script writes its results into the
+repository's \texttt{results/} folder, from which every number in the text can be
+regenerated.

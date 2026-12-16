@@ -48,6 +48,17 @@ def bh(p):
     return q
 
 
+def fmt_p(p):
+    """p-values for figure labels, as in the text: scientific below 0.001, one significant
+    digit below 0.01, otherwise two significant digits."""
+    if not np.isfinite(p):
+        return "p = n/a"
+    if p < 0.001:
+        m, e = f"{p:.0e}".split("e")
+        return f"p = {m}×10$^{{{int(e)}}}$"
+    return f"p = {p:.1g}" if p < 0.01 else f"p = {p:.2g}"
+
+
 def mouse_mean_test(g, col):
     mm = g.groupby("subject")[col].mean().dropna()
     if len(mm) < 5:
@@ -173,7 +184,7 @@ def fig4(root, out, wt):
         ax[0].scatter(np.full(len(mm), i) + np.random.default_rng(i).uniform(-.2, .2, len(mm)), mm.clip(-3, 6),
                       s=4, color=C[i], alpha=.45, lw=0)
         ax[0].errorbar(i, mm.mean(), yerr=1.96 * mm.std() / np.sqrt(len(mm)), fmt="o", color=INK, capsize=3)
-        ax[0].text(i, 6.3, f"p={p:.1g}", ha="center", fontsize=6)
+        ax[0].text(i, 6.3, fmt_p(p), ha="center", fontsize=6)
     ax[0].axhline(0, color=AXIS, lw=0.8)
     ax[0].set_xticks(range(4), [b for _, b in TESTS], fontsize=5.5)
     ax[0].set(ylabel="prior decoding z (per mouse)", title="All units", ylim=(-3, 7))
@@ -205,7 +216,7 @@ def fig4(root, out, wt):
     p1 = stats.wilcoxon(A.lf_true - A.lf_pseudo, nan_policy="omit").pvalue
     p2 = stats.wilcoxon(A.lf_true - A.lf_perm, nan_policy="omit").pvalue
     ax[2].set(ylabel="slow (>100 trials) power fraction", title="Null calibration")
-    ax[2].text(0.5, 0.97, f"true vs model: p={p1:.0e}\ntrue vs other: p={p2:.2f}", transform=ax[2].transAxes,
+    ax[2].text(0.5, 0.97, f"true vs model: {fmt_p(p1)}\ntrue vs other: {fmt_p(p2)}", transform=ax[2].transAxes,
                ha="center", va="top", fontsize=6)
     panel(ax[2], "C")
     fig.tight_layout()
@@ -281,7 +292,7 @@ def fig6(root, out, wt, F):
     ax[0].bar(range(5), r, yerr=[lo, hi], color=[C[3]] + [C[1]] * 4, capsize=3, width=0.6)
     ax[0].axhline(0, color=AXIS, lw=0.8)
     ax[0].set_xticks(range(5), labs, fontsize=6)
-    ax[0].set(ylabel="Spearman r (95% CI)", title="Neural prior encoding: reliability", ylim=(-0.25, 0.75))
+    ax[0].set(ylabel="Spearman ρ (95% CI)", title="Neural prior encoding: reliability", ylim=(-0.25, 0.75))
     panel(ax[0], "A")
     M = pd.read_csv(root / "results/step13/neural_metrics.csv")
     bwm = set(M.subject) & wt

@@ -58,6 +58,9 @@ def job(item):
             good.append((exp, s, d))
     if len(good) < 4:
         return []
+    # NOTE: Python's string hash is salted per process (unless PYTHONHASHSEED is set), so the
+    # 'rand4' draw of the reported run cannot be reproduced exactly. Kept unchanged so that the
+    # code matches the committed results; use zlib.crc32(subject.encode()) in new analyses.
     rng = np.random.default_rng(abs(hash(subject)) % 2 ** 32)
     win = {"first4": good[:4], "mid4": good[4:8] if len(good) >= 8 else None, "last4": good[-4:],
            "rand4": [good[i] for i in sorted(rng.choice(len(good), 4, replace=False))]}

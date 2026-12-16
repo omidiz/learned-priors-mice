@@ -1,7 +1,7 @@
 # Project status
 
-**Manuscript title:** Learned priors in mice: stable individual reliance, inverse scaling with sensory
-sensitivity, and choice-predictive midbrain signals
+**Manuscript title:** Learned priors in mice: stable individual reliance, an inverse association with sensory
+sensitivity, and choice-predictive pre-stimulus signals
 
 **Author:** Hossein Omidi (School of Biology, College of Science, University of Tehran)
 
@@ -42,6 +42,7 @@ sensitivity, and choice-predictive midbrain signals
 | 14 Sensitivity and coupling | Logit/probit sensitivity, cross-split; saturated base + movement removal; fold diagnostics | ρ = −0.35 (logit), cross-split −0.33; coupling 0.53 (p = 8e−5); only MB passes FDR; negative coupling = decoder sign instability |
 | Round 4 checks | Ideal-observer scaling, logit covariate, midbrain nuclei (`scripts/29_round4_checks.py`) | Slope matches observers differing in sensory noise; MB signal mainly from APN and SNr |
 | Final-writing checks | Weight-rate bootstrap (`scripts/30_ratio_bootstrap.py`); leave-one-lab-out sensitivity relation (`scripts/31_lolo_sensitivity.py`) | Gap narrows but remains for win+lose (0.15 [0.00, 0.33]); sensitivity ρ −0.28 to −0.38 with each lab left out |
+| Review round 5 checks | Prior users by CV, error-trace parameters, sensitivity vs every model's weight, coupling under permutation-null selection, midbrain FDR and CV tests, sample flow (`scripts/32_review_checks.py`); synthetic-decoder correlation check (`scripts/33_synthetic_rho_check.py`); outputs in `results/review/` | CV prior users 207/207; decodable 130 sessions; coupling stronger with the permutation null (0.70); synthetic-null adjustment changes nothing (0.55); midbrain CV-selected p = 0.06 (claims tempered) |
 
 Full details of every step, including withdrawn claims: `docs/results_log.md`.
 
@@ -53,7 +54,7 @@ Full details of every step, including withdrawn claims: `docs/results_log.md`.
 | `paper/supplement.tex` | Table S1 (missing sessions), Supplementary Note 1, Figs S1–S2 |
 | `paper/refs.bib` | 38 references; DOIs and bibliographic data checked against Crossref |
 | Figures | `figures/` (built by `scripts/28_figures_v4.py`) |
-| Project report | `reports/project_report.pdf` (version 5, after three review rounds and final proofreading) |
+| Project report | `reports/project_report.pdf` (version 6, after four review rounds and final proofreading) |
 
 ## Next
 

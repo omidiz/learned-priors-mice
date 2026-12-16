@@ -1,0 +1,687 @@
+{
+  "A_prior_users": {
+    "cv_n_mice": 207,
+    "cv_best_prior_beats_none": 207,
+    "cv_gain_mnats_per_trial_median_min": [
+      70.3,
+      6.2
+    ],
+    "cv_winner_frac": {
+      "win+lose": 0.357,
+      "stim+action": 0.304,
+      "action": 0.193,
+      "bayes+action": 0.145
+    },
+    "lrt_in_sample_p_lt_0.001": "242/245"
+  },
+  "B_winlose_loss_trace": {
+    "reliability_w_r": {
+      "n": 150,
+      "r": 0.715,
+      "ci": [
+        0.601,
+        0.798
+      ],
+      "spearman_brown": 0.834,
+      "p": 9.4e-25
+    },
+    "reliability_alpha_r": {
+      "n": 150,
+      "r": 0.47,
+      "ci": [
+        0.299,
+        0.615
+      ],
+      "spearman_brown": 0.639,
+      "p": 1.3e-09
+    },
+    "reliability_w_e": {
+      "n": 150,
+      "r": 0.242,
+      "ci": [
+        0.073,
+        0.396
+      ],
+      "spearman_brown": 0.389,
+      "p": 0.0029
+    },
+    "reliability_alpha_e": {
+      "n": 150,
+      "r": 0.271,
+      "ci": [
+        0.094,
+        0.434
+      ],
+      "spearman_brown": 0.426,
+      "p": 0.0008
+    },
+    "recovery_all": {
+      "n": 220,
+      "w_r": 0.977,
+      "alpha_r": 0.933,
+      "w_e": 0.928,
+      "alpha_e": 0.938
+    },
+    "recovery_first4": {
+      "n": 220,
+      "w_r": 0.942,
+      "alpha_r": 0.819,
+      "w_e": 0.751,
+      "alpha_e": 0.822
+    }
+  },
+  "C_sensitivity_vs_other_weights": {
+    "win+lose:w_r": {
+      "raw": {
+        "n": 207,
+        "rho": -0.347,
+        "p": 3e-07
+      },
+      "partial": {
+        "n": 150,
+        "rho": -0.415,
+        "p": 1.3e-07
+      },
+      "cross_split_mean": -0.334
+    },
+    "win+lose:w_e": {
+      "raw": {
+        "n": 207,
+        "rho": 0.059,
+        "p": 0.39
+      },
+      "partial": {
+        "n": 150,
+        "rho": 0.041,
+        "p": 0.62
+      },
+      "cross_split_mean": 0.038
+    },
+    "action:w_a": {
+      "raw": {
+        "n": 207,
+        "rho": -0.38,
+        "p": 1.6e-08
+      },
+      "partial": {
+        "n": 150,
+        "rho": -0.433,
+        "p": 3.2e-08
+      },
+      "cross_split_mean": -0.364
+    },
+    "stim:w_s": {
+      "raw": {
+        "n": 207,
+        "rho": -0.348,
+        "p": 2.8e-07
+      },
+      "partial": {
+        "n": 150,
+        "rho": -0.411,
+        "p": 1.7e-07
+      },
+      "cross_split_mean": -0.308
+    },
+    "bayes:w_b": {
+      "raw": {
+        "n": 207,
+        "rho": -0.18,
+        "p": 0.0094
+      },
+      "partial": {
+        "n": 150,
+        "rho": -0.306,
+        "p": 0.00014
+      },
+      "cross_split_mean": -0.268
+    },
+    "stim+action:w_a": {
+      "raw": {
+        "n": 207,
+        "rho": 0.322,
+        "p": 2.3e-06
+      },
+      "partial": {
+        "n": 150,
+        "rho": 0.269,
+        "p": 0.00087
+      },
+      "cross_split_mean": 0.158
+    },
+    "bayes+action:w_a": {
+      "raw": {
+        "n": 207,
+        "rho": 0.181,
+        "p": 0.0092
+      },
+      "partial": {
+        "n": 150,
+        "rho": 0.129,
+        "p": 0.12
+      },
+      "cross_split_mean": 0.05
+    },
+    "bayes+action:w_b": {
+      "raw": {
+        "n": 207,
+        "rho": -0.486,
+        "p": 1.1e-13
+      },
+      "partial": {
+        "n": 150,
+        "rho": -0.467,
+        "p": 1.7e-09
+      },
+      "cross_split_mean": -0.385
+    }
+  },
+  "D_coupling_by_selection": {
+    "model_null": {
+      "sessions": 130,
+      "mice": 77,
+      "wald_base": {
+        "mice": 77,
+        "sessions": 130,
+        "mean": 0.61,
+        "p": 1.5e-06
+      },
+      "z_base_vs_syn": {
+        "mice": 77,
+        "sessions": 130,
+        "mean": 0.694,
+        "p": 1.3e-06
+      },
+      "z_sat_vs_syn": {
+        "mice": 77,
+        "sessions": 130,
+        "mean": 0.611,
+        "p": 8.4e-06
+      },
+      "z_sat_vs_syn_moveres": {
+        "mice": 77,
+        "sessions": 130,
+        "mean": 0.525,
+        "p": 7.9e-05
+      },
+      "wald_zero_sat_moveres": {
+        "mice": 71,
+        "sessions": 121,
+        "mean": 0.211,
+        "p": 0.044
+      }
+    },
+    "permutation_null": {
+      "sessions": 94,
+      "mice": 62,
+      "wald_base": {
+        "mice": 62,
+        "sessions": 94,
+        "mean": 0.72,
+        "p": 1.1e-06
+      },
+      "z_base_vs_syn": {
+        "mice": 62,
+        "sessions": 94,
+        "mean": 0.794,
+        "p": 1.4e-06
+      },
+      "z_sat_vs_syn": {
+        "mice": 62,
+        "sessions": 94,
+        "mean": 0.751,
+        "p": 4.7e-06
+      },
+      "z_sat_vs_syn_moveres": {
+        "mice": 62,
+        "sessions": 94,
+        "mean": 0.699,
+        "p": 4.6e-06
+      },
+      "wald_zero_sat_moveres": {
+        "mice": 57,
+        "sessions": 83,
+        "mean": 0.423,
+        "p": 0.00015
+      }
+    },
+    "both_nulls": {
+      "sessions": 78,
+      "mice": 54,
+      "wald_base": {
+        "mice": 54,
+        "sessions": 78,
+        "mean": 0.705,
+        "p": 1.7e-05
+      },
+      "z_base_vs_syn": {
+        "mice": 54,
+        "sessions": 78,
+        "mean": 0.767,
+        "p": 2.7e-05
+      },
+      "z_sat_vs_syn": {
+        "mice": 54,
+        "sessions": 78,
+        "mean": 0.738,
+        "p": 5.1e-05
+      },
+      "z_sat_vs_syn_moveres": {
+        "mice": 54,
+        "sessions": 78,
+        "mean": 0.665,
+        "p": 0.0001
+      },
+      "wald_zero_sat_moveres": {
+        "mice": 49,
+        "sessions": 70,
+        "mean": 0.411,
+        "p": 0.0016
+      }
+    }
+  },
+  "E_decoding_cosmos_fdr": {
+    "z_prior": {
+      "n_divisions_tested": 10,
+      "all_units": {
+        "mice": 145,
+        "sessions": 473,
+        "mean": 0.821,
+        "p": 2.3e-11
+      },
+      "divisions": {
+        "CB": {
+          "mice": 42,
+          "sessions": 89,
+          "mean": 0.631,
+          "p": 0.004,
+          "q_fdr": 0.005
+        },
+        "CNU": {
+          "mice": 60,
+          "sessions": 113,
+          "mean": 0.47,
+          "p": 0.0012,
+          "q_fdr": 0.0017
+        },
+        "CTXsp": {
+          "mice": 33,
+          "sessions": 44,
+          "mean": 0.461,
+          "p": 0.015,
+          "q_fdr": 0.015
+        },
+        "HB": {
+          "mice": 56,
+          "sessions": 119,
+          "mean": 0.544,
+          "p": 0.0011,
+          "q_fdr": 0.0017
+        },
+        "HPF": {
+          "mice": 119,
+          "sessions": 213,
+          "mean": 0.341,
+          "p": 2.6e-05,
+          "q_fdr": 6.5e-05
+        },
+        "HY": {
+          "mice": 37,
+          "sessions": 53,
+          "mean": 0.433,
+          "p": 0.00045,
+          "q_fdr": 0.0009
+        },
+        "Isocortex": {
+          "mice": 114,
+          "sessions": 271,
+          "mean": 0.633,
+          "p": 1.1e-10,
+          "q_fdr": 1.1e-09
+        },
+        "MB": {
+          "mice": 88,
+          "sessions": 163,
+          "mean": 1.102,
+          "p": 4e-06,
+          "q_fdr": 1.3e-05
+        },
+        "OLF": {
+          "mice": 42,
+          "sessions": 64,
+          "mean": 0.386,
+          "p": 0.01,
+          "q_fdr": 0.011
+        },
+        "TH": {
+          "mice": 103,
+          "sessions": 173,
+          "mean": 0.623,
+          "p": 8.8e-09,
+          "q_fdr": 4.4e-08
+        }
+      }
+    },
+    "z_prior_perm": {
+      "n_divisions_tested": 10,
+      "all_units": {
+        "mice": 144,
+        "sessions": 461,
+        "mean": 0.388,
+        "p": 3.2e-08
+      },
+      "divisions": {
+        "CB": {
+          "mice": 42,
+          "sessions": 86,
+          "mean": 0.466,
+          "p": 0.022,
+          "q_fdr": 0.055
+        },
+        "CNU": {
+          "mice": 59,
+          "sessions": 110,
+          "mean": 0.014,
+          "p": 0.94,
+          "q_fdr": 0.94
+        },
+        "CTXsp": {
+          "mice": 32,
+          "sessions": 43,
+          "mean": 0.339,
+          "p": 0.22,
+          "q_fdr": 0.31
+        },
+        "HB": {
+          "mice": 56,
+          "sessions": 115,
+          "mean": 0.229,
+          "p": 0.051,
+          "q_fdr": 0.1
+        },
+        "HPF": {
+          "mice": 118,
+          "sessions": 209,
+          "mean": 0.238,
+          "p": 0.13,
+          "q_fdr": 0.22
+        },
+        "HY": {
+          "mice": 37,
+          "sessions": 53,
+          "mean": 0.139,
+          "p": 0.28,
+          "q_fdr": 0.35
+        },
+        "Isocortex": {
+          "mice": 113,
+          "sessions": 262,
+          "mean": 0.272,
+          "p": 0.0027,
+          "q_fdr": 0.009
+        },
+        "MB": {
+          "mice": 86,
+          "sessions": 158,
+          "mean": 0.435,
+          "p": 0.00049,
+          "q_fdr": 0.0049
+        },
+        "OLF": {
+          "mice": 41,
+          "sessions": 63,
+          "mean": 0.029,
+          "p": 0.86,
+          "q_fdr": 0.94
+        },
+        "TH": {
+          "mice": 101,
+          "sessions": 170,
+          "mean": 0.414,
+          "p": 0.0015,
+          "q_fdr": 0.0075
+        }
+      }
+    },
+    "z_prior_moveres": {
+      "n_divisions_tested": 10,
+      "all_units": {
+        "mice": 145,
+        "sessions": 473,
+        "mean": 0.32,
+        "p": 0.0017
+      },
+      "divisions": {
+        "CB": {
+          "mice": 42,
+          "sessions": 89,
+          "mean": 0.404,
+          "p": 0.044,
+          "q_fdr": 0.073
+        },
+        "CNU": {
+          "mice": 60,
+          "sessions": 113,
+          "mean": 0.272,
+          "p": 0.071,
+          "q_fdr": 0.1
+        },
+        "CTXsp": {
+          "mice": 33,
+          "sessions": 44,
+          "mean": 0.165,
+          "p": 0.26,
+          "q_fdr": 0.29
+        },
+        "HB": {
+          "mice": 56,
+          "sessions": 119,
+          "mean": 0.454,
+          "p": 0.0058,
+          "q_fdr": 0.012
+        },
+        "HPF": {
+          "mice": 119,
+          "sessions": 213,
+          "mean": 0.152,
+          "p": 0.095,
+          "q_fdr": 0.12
+        },
+        "HY": {
+          "mice": 37,
+          "sessions": 53,
+          "mean": 0.366,
+          "p": 0.0011,
+          "q_fdr": 0.0037
+        },
+        "Isocortex": {
+          "mice": 114,
+          "sessions": 271,
+          "mean": 0.301,
+          "p": 0.0041,
+          "q_fdr": 0.01
+        },
+        "MB": {
+          "mice": 88,
+          "sessions": 163,
+          "mean": 0.751,
+          "p": 2.9e-05,
+          "q_fdr": 0.00029
+        },
+        "OLF": {
+          "mice": 42,
+          "sessions": 64,
+          "mean": -0.026,
+          "p": 0.91,
+          "q_fdr": 0.91
+        },
+        "TH": {
+          "mice": 103,
+          "sessions": 173,
+          "mean": 0.389,
+          "p": 0.00043,
+          "q_fdr": 0.0022
+        }
+      }
+    },
+    "z_prior_perm_moveres": {
+      "n_divisions_tested": 10,
+      "all_units": {
+        "mice": 144,
+        "sessions": 461,
+        "mean": 0.086,
+        "p": 0.29
+      },
+      "divisions": {
+        "CB": {
+          "mice": 42,
+          "sessions": 86,
+          "mean": 0.187,
+          "p": 0.43,
+          "q_fdr": 0.61
+        },
+        "CNU": {
+          "mice": 59,
+          "sessions": 110,
+          "mean": -0.11,
+          "p": 0.6,
+          "q_fdr": 0.67
+        },
+        "CTXsp": {
+          "mice": 32,
+          "sessions": 43,
+          "mean": -0.136,
+          "p": 0.52,
+          "q_fdr": 0.65
+        },
+        "HB": {
+          "mice": 56,
+          "sessions": 115,
+          "mean": 0.152,
+          "p": 0.3,
+          "q_fdr": 0.6
+        },
+        "HPF": {
+          "mice": 118,
+          "sessions": 209,
+          "mean": 0.03,
+          "p": 0.72,
+          "q_fdr": 0.72
+        },
+        "HY": {
+          "mice": 37,
+          "sessions": 53,
+          "mean": 0.11,
+          "p": 0.27,
+          "q_fdr": 0.6
+        },
+        "Isocortex": {
+          "mice": 113,
+          "sessions": 262,
+          "mean": 0.076,
+          "p": 0.43,
+          "q_fdr": 0.61
+        },
+        "MB": {
+          "mice": 86,
+          "sessions": 158,
+          "mean": 0.397,
+          "p": 0.0044,
+          "q_fdr": 0.044
+        },
+        "OLF": {
+          "mice": 41,
+          "sessions": 63,
+          "mean": -0.329,
+          "p": 0.13,
+          "q_fdr": 0.43
+        },
+        "TH": {
+          "mice": 101,
+          "sessions": 170,
+          "mean": 0.218,
+          "p": 0.08,
+          "q_fdr": 0.4
+        }
+      }
+    },
+    "beryl_regions_recorded": 246,
+    "beryl_regions_tested_ge5_mice": 140
+  },
+  "F_midbrain_cv_selected_2nd_half": {
+    "wald_sat_h2": {
+      "mice": 18,
+      "sessions": 21,
+      "mean": 0.341,
+      "p": 0.12
+    },
+    "wald_sat_h2_moveres": {
+      "mice": 18,
+      "sessions": 21,
+      "mean": 0.368,
+      "p": 0.059
+    }
+  },
+  "F_midbrain_perm_decodable": {
+    "z_sat_vs_syn": {
+      "mice": 28,
+      "sessions": 30,
+      "mean": 0.877,
+      "p": 0.0042
+    },
+    "z_sat_vs_syn_moveres": {
+      "mice": 28,
+      "sessions": 30,
+      "mean": 0.721,
+      "p": 0.0052
+    }
+  },
+  "G_sample_flow": {
+    "listed": 5756,
+    "status_counts": {
+      "ok": 5314,
+      "failed": 439,
+      "ok_one": 3
+    },
+    "failed_absent_404": 396,
+    "failed_no_trial_data": 43
+  },
+  "H_genotype_auc": {
+    "auc_first4": {
+      "auc": 0.612,
+      "ci": [
+        0.459,
+        0.757
+      ],
+      "p_perm": 0.103,
+      "n": 69
+    },
+    "auc_mid4": {
+      "auc": 0.485,
+      "ci": [
+        0.311,
+        0.655
+      ],
+      "p_perm": 0.562,
+      "n": 66
+    },
+    "auc_last4": {
+      "auc": 0.456,
+      "ci": [
+        0.286,
+        0.64
+      ],
+      "p_perm": 0.706,
+      "n": 69
+    },
+    "auc_rand4": {
+      "auc": 0.536,
+      "ci": [
+        0.403,
+        0.68
+      ],
+      "p_perm": 0.343,
+      "n": 69
+    }
+  }
+}
