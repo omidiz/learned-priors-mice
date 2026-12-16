@@ -7,6 +7,7 @@ authors:
     given-names: Hossein
     affiliation: University of Tehran
 license: MIT
+doi: 10.5281/zenodo.25303948
 repository-code: "https://github.com/omidiz/learned-priors-mice"
 version: 1.0.0
 date-released: 2026-12-16

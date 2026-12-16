@@ -751,3 +751,7 @@ Every comment was checked against the code and the result files; valid points we
 - Code availability: MIT licence (`LICENSE`; results and figures CC BY 4.0), `CITATION.cff`; the availability
   statement now names the licence and the planned Zenodo archive. The repository is still private and must be
   made public (or archived on Zenodo) before submission.
+
+## 2026-12-16: Zenodo archive
+- Release v1.0.0 archived on Zenodo: DOI 10.5281/zenodo.25303948. Added to the code-availability statement,
+  the `omidi2026code` reference, `CITATION.cff` and the README badge. The repository is public.
