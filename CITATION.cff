@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite them as below."
+title: "Analysis code and intermediate results for \"Learned priors in mice\""
+type: software
+authors:
+  - family-names: Omidi
+    given-names: Hossein
+    affiliation: University of Tehran
+license: MIT
+repository-code: "https://github.com/omidiz/learned-priors-mice"
+version: 1.0.0
+date-released: 2026-12-16
+keywords:
+  - Bayesian observer
+  - individual differences
+  - neural decoding
+  - International Brain Laboratory

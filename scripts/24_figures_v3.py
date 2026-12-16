@@ -70,7 +70,7 @@ def mouse_mean_test(g, col):
 def fig1(root, out, meta, wt, F, CV, REC):
     R13 = pd.read_csv(root / "results/step13/winlose_recovery/recovery.csv")
     g = R13[(R13.subset == "all") & (R13.model == "win+lose")]
-    fig, ax = plt.subplots(1, 4, figsize=(11, 2.8), gridspec_kw={"width_ratios": [1.1, 1.4, 1, 1]})
+    fig, ax = f13.layout("AB;CD", (6.5, 5.2))
     _fig1_abc(root, ax, wt, F, CV)
     for col, lab, color, lg in [("alpha_r", "win rate α", C[0], True), ("w_r", "win weight", C[1], False)]:
         d = g[[f"true_{col}", col]].dropna()
@@ -178,7 +178,7 @@ def fig4(root, out, wt):
     M = pd.read_csv(root / "results/step13/neural_metrics.csv")
     M = M[M.subject.isin(wt)]
     A = M[M.level == "all"]
-    fig, ax = plt.subplots(1, 3, figsize=(12.5, 3.3), gridspec_kw={"width_ratios": [1.15, 1.6, 0.9]})
+    fig, ax = f13.layout("AAC;BBB", (6.5, 5.6))
     for i, (c, lab) in enumerate(TESTS):
         mm, p = mouse_mean_test(A, c)
         ax[0].scatter(np.full(len(mm), i) + np.random.default_rng(i).uniform(-.2, .2, len(mm)), mm.clip(-3, 6),
@@ -212,10 +212,10 @@ def fig4(root, out, wt):
     keys = [("lf_true", "true\nprior"), ("lf_pseudo", "model-\nsimulated"), ("lf_perm", "other\nsessions")]
     v = [A[k].dropna() for k, _ in keys]
     ax[2].boxplot(v, showfliers=False, widths=0.5)
-    ax[2].set_xticks(range(1, 4), [b for _, b in keys], fontsize=7)
+    ax[2].set_xticks(range(1, 4), [b for _, b in keys], fontsize=6)
     p1 = stats.wilcoxon(A.lf_true - A.lf_pseudo, nan_policy="omit").pvalue
     p2 = stats.wilcoxon(A.lf_true - A.lf_perm, nan_policy="omit").pvalue
-    ax[2].set(ylabel="slow (>100 trials) power fraction", title="Null calibration")
+    ax[2].set(ylabel="slow (>100 trials) power fraction", title="Null calibration", ylim=(0, 0.95))
     ax[2].text(0.5, 0.97, f"true vs model: {fmt_p(p1)}\ntrue vs other: {fmt_p(p2)}", transform=ax[2].transAxes,
                ha="center", va="top", fontsize=6)
     panel(ax[2], "C")
@@ -248,7 +248,7 @@ def fig5(root, out, wt):
         mm, p = mouse_mean_test(g, c)
         ax[1].errorbar(i, mm.mean(), yerr=1.96 * mm.std() / np.sqrt(len(mm)), fmt="o", color=C[0], capsize=3)
         ax[1].text(i, mm.mean() + 1.96 * mm.std() / np.sqrt(len(mm)) + 0.05, f"p={p:.0e}\nn={len(mm)}",
-                   ha="center", fontsize=5.5)
+                   ha="center", fontsize=6)
     ax[1].axhline(0, color=AXIS, lw=0.8)
     ax[1].set_xticks(range(len(items)), [b for _, _, b in items], fontsize=6, rotation=20)
     ax[1].set(ylabel="Wald z per mouse (±95% CI)", title="Prior-decodable sessions", ylim=(-0.2, 1.25))
@@ -277,7 +277,7 @@ def fig5(root, out, wt):
 def fig6(root, out, wt, F):
     R = jload(root / "results/step12/summary_neural/summary_neural_revision.json")["1_reliability"]
     r13 = jload(root / "results/step13/summary/summary_misspec.json")["F_within_session_raw_r2"]
-    fig, ax = plt.subplots(1, 3, figsize=(11.5, 3.0))
+    fig, ax = f13.layout("AA;BC", (6.5, 5.4))
     keys = [("a_within_session_all_units", "same session,\nsame neurons (z)"),
             ("b_between_sessions_same_beryl_region_resid", "other session,\nsame region"),
             ("b_between_sessions_same_cosmos_region_resid", "other session,\nsame division"),
@@ -308,12 +308,13 @@ def fig6(root, out, wt, F):
         ax[2].plot(rn, rt * np.sqrt(rb * rn), color=SEQ[6 - 2 * i], label=f"true ρ = {rt}")
     for v, lab in ((R["a_within_session_all_units"]["spearman_brown"], "z"), (r13["spearman_brown"], "raw R²")):
         ax[2].axvline(v, color=C[1], lw=1, ls="--")
-        ax[2].text(v + 0.01, 0.93 if lab == "z" else 0.80, f"within-session\n({lab}, S-B)", fontsize=5.5, color=INK2)
+        ax[2].text(v - 0.01 if lab == "z" else v + 0.01, 0.62 if lab == "z" else 0.80, f"within-session\n({lab}, S-B)",
+                   fontsize=6, color=INK2, ha="right" if lab == "z" else "left")
     ax[2].axhline(0.23, color=INK2, ls=":", lw=0.8)
     ax[2].text(0.98, 0.25, "detectable (n=145, 80% power)", ha="right", fontsize=6, color=INK2)
     ax[2].set(xlabel="neural reliability (Spearman–Brown, full session)", ylabel="max. observable ρ",
               xlim=(0, 1), ylim=(0, 1), title="Why individual links are untestable")
-    ax[2].legend(fontsize=6, loc="center right")
+    ax[2].legend(fontsize=6, loc="upper left")
     panel(ax[2], "C")
     fig.tight_layout()
     save(fig, out, "fig6_reliability_decomposition")

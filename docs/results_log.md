@@ -737,3 +737,17 @@ Every comment was checked against the code and the result files; valid points we
 - `scripts/34_crossfit_decomposition.py` (replaces the scratch analysis; Table S4) reproduces the decomposition.
 - Manuscript: the midbrain-coupling and 0%-contrast claims are withdrawn. The midbrain keeps the decoding result
   only (q = 0.044). Abstract, Introduction, Results, Discussion, Methods and the Fig 5 caption are rewritten.
+
+## 2026-12-16: review round 7 (text consistency, figures at print size, code availability)
+- Results: midbrain value under the strictest coupling test added (z = 0.25, p = 0.24, 39 mice); the
+  permutation-null and CV midbrain tests are stated as "after movement removal"; the cosmos bound is the exact
+  value (all q ≥ 0.78; the step-15 summary rounds p before FDR and shows 0.80); ΔP given for both levels
+  (2.2 points above the saturated base, p = 2e-4; 1.3 points after movement removal, p = 0.028); the Table S4
+  re-run (p = 0.010) is distinguished from the main analysis (p = 0.014), and the Table S4 caption now applies
+  this to every row.
+- Fig 5C title now states that no division passes FDR (set from the data).
+- All figures are drawn at print width (6.5 in, the text width) with 2-row layouts (`f13.layout`), so that
+  text prints at 6–9 pt instead of about 3–4 pt; overlapping labels and legends fixed. Figures remain vector PDF.
+- Code availability: MIT licence (`LICENSE`; results and figures CC BY 4.0), `CITATION.cff`; the availability
+  statement now names the licence and the planned Zenodo archive. The repository is still private and must be
+  made public (or archived on Zenodo) before submission.

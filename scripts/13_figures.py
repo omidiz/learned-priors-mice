@@ -46,6 +46,14 @@ def panel(ax, letter):
     ax.text(-0.16, 1.06, letter, transform=ax.transAxes, fontsize=11, fontweight="bold", va="bottom")
 
 
+def layout(mosaic, size):
+    """Figure drawn at print width (6.5 in = text width), panels from a mosaic such as "AB;CD".
+
+    Axes are returned in alphabetical order of their labels, so ax[0] is panel A."""
+    fig, axd = plt.subplot_mosaic(mosaic, figsize=size)
+    return fig, [axd[k] for k in sorted(axd)]
+
+
 def save(fig, out, name):
     for ext in ("png", "pdf"):
         fig.savefig(out / f"{name}.{ext}", dpi=300)
@@ -360,7 +368,7 @@ def fig6(root, out, wt, F):
 
 # ---------------------------------------------------------------- supplementary
 def supp(root, out, REC):
-    fig, ax = plt.subplots(1, 2, figsize=(9, 3.4))
+    fig, ax = plt.subplots(1, 2, figsize=(6.5, 3.0))
     allr = REC[REC.subset == "all"]
     cvr = allr.pivot_table(index=["subject", "gen"], columns="model", values="cv_nll")
     win = cvr.idxmin(axis=1).reset_index(name="winner")

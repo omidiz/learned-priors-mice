@@ -44,7 +44,7 @@ def halves(F, model, col, log=False):
 # ---------------------------------------------------------------- Fig 2: traits + noise ceiling
 def fig2(root, out, wt, F):
     W = F[F.subject.isin(wt)]
-    fig, ax = plt.subplots(1, 4, figsize=(11.5, 2.9), gridspec_kw={"width_ratios": [1, 1, 1.35, 1]})
+    fig, ax = f13.layout("AB;CD", (6.5, 5.4))
     for i, (col, lg) in enumerate((("w_r", False), ("alpha_r", True))):
         p = halves(W, "win+lose", col, lg)
         d = scatter_r(ax[i], p.h1, p.h2, color=C[i])
@@ -127,7 +127,7 @@ def fig3(root, out, wt, F):
 def fig4(root, out, meta):
     E = pd.read_csv(root / "results/step10/genotype_effects.csv")
     S = jload(root / "results/step10/summary_genotype.json")
-    fig, ax = plt.subplots(1, 3, figsize=(11, 3.0), gridspec_kw={"width_ratios": [1, 1.6, 0.9]})
+    fig, ax = f13.layout("AC;BB", (6.5, 5.4))
     D = pd.read_csv(root / "results/step10/genotype_windows.csv")
     order = ["asd_project_wt", "Fmr1", "Cntnap2", "Shank3"]
     for i, g in enumerate(order):
@@ -235,7 +235,7 @@ def fig6(root, out, wt):
     ax[0].axhline(0, color=AXIS, lw=0.8)
     ax[0].set_xticks(range(3), ["0%", "6.25%", ">6.25%"])
     ax[0].set(ylabel="Wald z per mouse (±95% CI)", title=f"Prior-decodable sessions ({D.subject.nunique()} mice)")
-    ax[0].legend(fontsize=5.5, loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=1, frameon=False)
+    ax[0].legend(fontsize=6, loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=1, frameon=False)
     panel(ax[0], "A")
     for i, (sfx, nm) in enumerate((("", "base"), ("_moveres", "movements removed"))):
         dp = D.groupby("subject")[["dP_zero" + sfx, "dP_low6" + sfx, "dP_high" + sfx]].mean() * 100

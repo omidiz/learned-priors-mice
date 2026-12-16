@@ -60,3 +60,7 @@ cd paper && pdflatex main && bibtex main && pdflatex main && pdflatex main
 ## Data
 All data are publicly available from the International Brain Laboratory (https://www.internationalbrainlab.com)
 through `ONE-api` and the public IBL S3 bucket.
+
+## Licence
+Code: MIT (`LICENSE`). Derived results and figures: CC BY 4.0. IBL data remain under the IBL terms.
+Citation metadata: `CITATION.cff`.
