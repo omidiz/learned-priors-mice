@@ -1,0 +1,266 @@
+{
+  "n_mice": {
+    "Cntnap2": 20,
+    "Fmr1": 16,
+    "Shank3": 18,
+    "asd_project_wt": 15
+  },
+  "experience_by_window_group": {
+    "Cntnap2": {
+      "first4": 28.5,
+      "last4": 50.0,
+      "mid4": 32.5,
+      "rand4": 38.9
+    },
+    "Fmr1": {
+      "first4": 26.1,
+      "last4": 56.5,
+      "mid4": 30.5,
+      "rand4": 38.6
+    },
+    "Shank3": {
+      "first4": 27.5,
+      "last4": 43.0,
+      "mid4": 31.8,
+      "rand4": 35.0
+    },
+    "asd_project_wt": {
+      "first4": 24.5,
+      "last4": 47.0,
+      "mid4": 28.5,
+      "rand4": 33.0
+    }
+  },
+  "auc_first4": {
+    "auc": 0.612,
+    "ci": [
+      0.459,
+      0.757
+    ],
+    "p_perm": 0.1028971028971029,
+    "n": 69
+  },
+  "auc_mid4": {
+    "auc": 0.485,
+    "ci": [
+      0.311,
+      0.655
+    ],
+    "p_perm": 0.5624375624375625,
+    "n": 66
+  },
+  "auc_last4": {
+    "auc": 0.456,
+    "ci": [
+      0.286,
+      0.64
+    ],
+    "p_perm": 0.7062937062937062,
+    "n": 69
+  },
+  "auc_rand4": {
+    "auc": 0.574,
+    "ci": [
+      0.411,
+      0.738
+    ],
+    "p_perm": 0.2127872127872128,
+    "n": 69
+  },
+  "n_tests": 128,
+  "effects_p_perm_lt_0.05": [
+    {
+      "window": "first4",
+      "line": "Cntnap2",
+      "feature": "bias_shift_zero",
+      "g": -0.75,
+      "ci": [
+        -1.61,
+        -0.09
+      ],
+      "p_perm": 0.0314,
+      "q_fdr": 0.3856
+    },
+    {
+      "window": "first4",
+      "line": "Shank3",
+      "feature": "action:w_a",
+      "g": 0.92,
+      "ci": [
+        0.48,
+        1.5
+      ],
+      "p_perm": 0.0092,
+      "q_fdr": 0.3541
+    },
+    {
+      "window": "first4",
+      "line": "Shank3",
+      "feature": "action:alpha_a",
+      "g": -1.04,
+      "ci": [
+        -1.83,
+        -0.47
+      ],
+      "p_perm": 0.0034,
+      "q_fdr": 0.3541
+    },
+    {
+      "window": "first4",
+      "line": "Shank3",
+      "feature": "win+lose:alpha_r",
+      "g": -0.7,
+      "ci": [
+        -1.29,
+        -0.2
+      ],
+      "p_perm": 0.0452,
+      "q_fdr": 0.3856
+    },
+    {
+      "window": "first4",
+      "line": "Shank3",
+      "feature": "bias_shift_zero",
+      "g": -0.72,
+      "ci": [
+        -1.55,
+        -0.07
+      ],
+      "p_perm": 0.0436,
+      "q_fdr": 0.3856
+    },
+    {
+      "window": "first4",
+      "line": "all_mutants",
+      "feature": "bias_shift_zero",
+      "g": -0.77,
+      "ci": [
+        -1.55,
+        -0.11
+      ],
+      "p_perm": 0.0114,
+      "q_fdr": 0.3541
+    },
+    {
+      "window": "mid4",
+      "line": "Cntnap2",
+      "feature": "bayes:h",
+      "g": -0.74,
+      "ci": [
+        -1.4,
+        -0.17
+      ],
+      "p_perm": 0.044,
+      "q_fdr": 0.3856
+    },
+    {
+      "window": "mid4",
+      "line": "Cntnap2",
+      "feature": "switch_tau",
+      "g": 0.73,
+      "ci": [
+        0.07,
+        1.51
+      ],
+      "p_perm": 0.0348,
+      "q_fdr": 0.3856
+    },
+    {
+      "window": "last4",
+      "line": "Cntnap2",
+      "feature": "bayes:w_b",
+      "g": -0.67,
+      "ci": [
+        -1.44,
+        -0.1
+      ],
+      "p_perm": 0.049,
+      "q_fdr": 0.3919
+    },
+    {
+      "window": "rand4",
+      "line": "Cntnap2",
+      "feature": "bayes:w_b",
+      "g": -0.75,
+      "ci": [
+        -1.54,
+        -0.17
+      ],
+      "p_perm": 0.0206,
+      "q_fdr": 0.3766
+    },
+    {
+      "window": "rand4",
+      "line": "Cntnap2",
+      "feature": "win+lose:w_r",
+      "g": -0.89,
+      "ci": [
+        -1.62,
+        -0.34
+      ],
+      "p_perm": 0.0106,
+      "q_fdr": 0.3541
+    },
+    {
+      "window": "rand4",
+      "line": "Cntnap2",
+      "feature": "bias_shift_zero",
+      "g": -0.86,
+      "ci": [
+        -1.71,
+        -0.21
+      ],
+      "p_perm": 0.0146,
+      "q_fdr": 0.3541
+    },
+    {
+      "window": "rand4",
+      "line": "Shank3",
+      "feature": "bayes:w_b",
+      "g": -0.71,
+      "ci": [
+        -1.63,
+        -0.02
+      ],
+      "p_perm": 0.0448,
+      "q_fdr": 0.3856
+    },
+    {
+      "window": "rand4",
+      "line": "all_mutants",
+      "feature": "bayes:w_b",
+      "g": -0.62,
+      "ci": [
+        -1.24,
+        -0.05
+      ],
+      "p_perm": 0.034,
+      "q_fdr": 0.3856
+    },
+    {
+      "window": "rand4",
+      "line": "all_mutants",
+      "feature": "win+lose:w_r",
+      "g": -0.6,
+      "ci": [
+        -1.18,
+        -0.06
+      ],
+      "p_perm": 0.0414,
+      "q_fdr": 0.3856
+    },
+    {
+      "window": "rand4",
+      "line": "all_mutants",
+      "feature": "bias_shift_zero",
+      "g": -0.7,
+      "ci": [
+        -1.37,
+        -0.07
+      ],
+      "p_perm": 0.0166,
+      "q_fdr": 0.3541
+    }
+  ],
+  "effects_q_lt_0.05": []
+}
