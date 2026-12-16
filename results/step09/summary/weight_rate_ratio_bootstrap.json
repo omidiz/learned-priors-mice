@@ -1,0 +1,35 @@
+{
+ "win+lose": {
+  "weight": "w_r",
+  "rate": "alpha_r",
+  "n": 150,
+  "diff": 0.151,
+  "ci": [
+   0.003,
+   0.327
+  ],
+  "p_two_sided": 0.045
+ },
+ "action": {
+  "weight": "w_a",
+  "rate": "alpha_a",
+  "n": 150,
+  "diff": 0.091,
+  "ci": [
+   -0.042,
+   0.254
+  ],
+  "p_two_sided": 0.183
+ },
+ "bayes": {
+  "weight": "w_b",
+  "rate": "h",
+  "n": 150,
+  "diff": 0.302,
+  "ci": [
+   0.13,
+   0.528
+  ],
+  "p_two_sided": 0.0
+ }
+}

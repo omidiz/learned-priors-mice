@@ -1,0 +1,415 @@
+{
+  "n_sessions": 473,
+  "n_mice": 145,
+  "n_sessions_with_video": 473,
+  "A_all_units": {
+    "all_sessions": {
+      "wald_base": {
+        "mice": 145,
+        "mean": 0.2,
+        "p": 0.00094
+      },
+      "wald_base_moveres": {
+        "mice": 145,
+        "mean": 0.179,
+        "p": 0.0021
+      },
+      "z_base_vs_syn": {
+        "mice": 145,
+        "mean": 0.213,
+        "p": 0.002
+      },
+      "z_base_vs_syn_moveres": {
+        "mice": 145,
+        "mean": 0.182,
+        "p": 0.0046
+      },
+      "wald_sat": {
+        "mice": 145,
+        "mean": 0.163,
+        "p": 0.0044
+      },
+      "wald_sat_moveres": {
+        "mice": 145,
+        "mean": 0.15,
+        "p": 0.0082
+      },
+      "z_sat_vs_syn": {
+        "mice": 145,
+        "mean": 0.163,
+        "p": 0.013
+      },
+      "z_sat_vs_syn_moveres": {
+        "mice": 145,
+        "mean": 0.111,
+        "p": 0.077
+      },
+      "wald_zero_sat": {
+        "mice": 136,
+        "mean": 0.04,
+        "p": 0.51
+      },
+      "wald_zero_sat_moveres": {
+        "mice": 136,
+        "mean": -0.006,
+        "p": 0.93
+      },
+      "dP_sat": {
+        "mice": 145,
+        "mean": 0.003,
+        "p": 0.33
+      },
+      "dP_sat_moveres": {
+        "mice": 145,
+        "mean": 0.002,
+        "p": 0.55
+      }
+    },
+    "prior_decodable": {
+      "wald_base": {
+        "mice": 77,
+        "mean": 0.61,
+        "p": 1.5e-06
+      },
+      "wald_base_moveres": {
+        "mice": 77,
+        "mean": 0.579,
+        "p": 2.6e-06
+      },
+      "z_base_vs_syn": {
+        "mice": 77,
+        "mean": 0.694,
+        "p": 1.3e-06
+      },
+      "z_base_vs_syn_moveres": {
+        "mice": 77,
+        "mean": 0.643,
+        "p": 2.9e-06
+      },
+      "wald_sat": {
+        "mice": 77,
+        "mean": 0.496,
+        "p": 3.9e-05
+      },
+      "wald_sat_moveres": {
+        "mice": 77,
+        "mean": 0.482,
+        "p": 5.7e-05
+      },
+      "z_sat_vs_syn": {
+        "mice": 77,
+        "mean": 0.611,
+        "p": 8.4e-06
+      },
+      "z_sat_vs_syn_moveres": {
+        "mice": 77,
+        "mean": 0.525,
+        "p": 7.9e-05
+      },
+      "wald_zero_sat": {
+        "mice": 71,
+        "mean": 0.301,
+        "p": 0.0056
+      },
+      "wald_zero_sat_moveres": {
+        "mice": 71,
+        "mean": 0.211,
+        "p": 0.044
+      },
+      "dP_sat": {
+        "mice": 77,
+        "mean": 0.021,
+        "p": 1.5e-05
+      },
+      "dP_sat_moveres": {
+        "mice": 77,
+        "mean": 0.022,
+        "p": 2e-05
+      }
+    },
+    "cv_selected_2nd_half": {
+      "wald_sat_h2": {
+        "mice": 41,
+        "mean": 0.435,
+        "p": 0.002
+      },
+      "wald_sat_h2_moveres": {
+        "mice": 41,
+        "mean": 0.387,
+        "p": 0.0058
+      },
+      "n_sessions": 53
+    }
+  },
+  "B_cosmos_decodable": {
+    "z_sat_vs_syn": {
+      "CB": {
+        "mice": 17,
+        "mean": 0.642,
+        "p": 0.012,
+        "q_fdr": 0.06
+      },
+      "CNU": {
+        "mice": 21,
+        "mean": 0.408,
+        "p": 0.078,
+        "q_fdr": 0.16
+      },
+      "CTXsp": {
+        "mice": 11,
+        "mean": 0.277,
+        "p": 0.52,
+        "q_fdr": 0.64
+      },
+      "HB": {
+        "mice": 22,
+        "mean": 0.372,
+        "p": 0.056,
+        "q_fdr": 0.16
+      },
+      "HPF": {
+        "mice": 45,
+        "mean": -0.017,
+        "p": 0.92,
+        "q_fdr": 0.92
+      },
+      "HY": {
+        "mice": 13,
+        "mean": 0.2,
+        "p": 0.58,
+        "q_fdr": 0.64
+      },
+      "Isocortex": {
+        "mice": 54,
+        "mean": 0.251,
+        "p": 0.1,
+        "q_fdr": 0.17
+      },
+      "MB": {
+        "mice": 39,
+        "mean": 0.843,
+        "p": 0.00057,
+        "q_fdr": 0.0057
+      },
+      "OLF": {
+        "mice": 17,
+        "mean": -0.31,
+        "p": 0.33,
+        "q_fdr": 0.47
+      },
+      "TH": {
+        "mice": 47,
+        "mean": 0.318,
+        "p": 0.081,
+        "q_fdr": 0.16
+      }
+    },
+    "z_sat_vs_syn_moveres": {
+      "CB": {
+        "mice": 17,
+        "mean": 0.462,
+        "p": 0.088,
+        "q_fdr": 0.22
+      },
+      "CNU": {
+        "mice": 21,
+        "mean": 0.203,
+        "p": 0.35,
+        "q_fdr": 0.5
+      },
+      "CTXsp": {
+        "mice": 11,
+        "mean": 0.098,
+        "p": 0.78,
+        "q_fdr": 0.87
+      },
+      "HB": {
+        "mice": 22,
+        "mean": 0.235,
+        "p": 0.16,
+        "q_fdr": 0.27
+      },
+      "HPF": {
+        "mice": 45,
+        "mean": -0.002,
+        "p": 0.99,
+        "q_fdr": 0.99
+      },
+      "HY": {
+        "mice": 13,
+        "mean": 0.114,
+        "p": 0.77,
+        "q_fdr": 0.87
+      },
+      "Isocortex": {
+        "mice": 54,
+        "mean": 0.242,
+        "p": 0.08,
+        "q_fdr": 0.22
+      },
+      "MB": {
+        "mice": 39,
+        "mean": 0.613,
+        "p": 0.0043,
+        "q_fdr": 0.043
+      },
+      "OLF": {
+        "mice": 17,
+        "mean": -0.554,
+        "p": 0.061,
+        "q_fdr": 0.22
+      },
+      "TH": {
+        "mice": 47,
+        "mean": 0.283,
+        "p": 0.14,
+        "q_fdr": 0.27
+      }
+    },
+    "wald_zero_sat_moveres": {
+      "CB": {
+        "mice": 16,
+        "mean": 0.19,
+        "p": 0.44,
+        "q_fdr": 0.88
+      },
+      "CNU": {
+        "mice": 19,
+        "mean": 0.021,
+        "p": 0.91,
+        "q_fdr": 0.91
+      },
+      "CTXsp": {
+        "mice": 11,
+        "mean": 0.063,
+        "p": 0.84,
+        "q_fdr": 0.91
+      },
+      "HB": {
+        "mice": 20,
+        "mean": -0.037,
+        "p": 0.85,
+        "q_fdr": 0.91
+      },
+      "HPF": {
+        "mice": 40,
+        "mean": -0.126,
+        "p": 0.25,
+        "q_fdr": 0.62
+      },
+      "HY": {
+        "mice": 12,
+        "mean": -0.055,
+        "p": 0.79,
+        "q_fdr": 0.91
+      },
+      "Isocortex": {
+        "mice": 48,
+        "mean": 0.252,
+        "p": 0.027,
+        "q_fdr": 0.13
+      },
+      "MB": {
+        "mice": 36,
+        "mean": 0.111,
+        "p": 0.53,
+        "q_fdr": 0.88
+      },
+      "OLF": {
+        "mice": 16,
+        "mean": -0.367,
+        "p": 0.0048,
+        "q_fdr": 0.048
+      },
+      "TH": {
+        "mice": 42,
+        "mean": 0.305,
+        "p": 0.038,
+        "q_fdr": 0.13
+      }
+    }
+  },
+  "C_by_decoding_quintile": {
+    "0": {
+      "z_prior": -1.072,
+      "wald_base": -0.266,
+      "rho_overall": -0.292,
+      "rho_within": 0.079,
+      "rho_between": -0.879,
+      "frac_rho_within_neg": 0.295
+    },
+    "1": {
+      "z_prior": 0.145,
+      "wald_base": 0.1,
+      "rho_overall": -0.069,
+      "rho_within": 0.136,
+      "rho_between": -0.692,
+      "frac_rho_within_neg": 0.149
+    },
+    "2": {
+      "z_prior": 0.686,
+      "wald_base": 0.169,
+      "rho_overall": 0.022,
+      "rho_within": 0.164,
+      "rho_between": -0.663,
+      "frac_rho_within_neg": 0.116
+    },
+    "3": {
+      "z_prior": 1.264,
+      "wald_base": 0.482,
+      "rho_overall": 0.149,
+      "rho_within": 0.207,
+      "rho_between": -0.242,
+      "frac_rho_within_neg": 0.053
+    },
+    "4": {
+      "z_prior": 3.065,
+      "wald_base": 0.629,
+      "rho_overall": 0.318,
+      "rho_within": 0.333,
+      "rho_between": 0.051,
+      "frac_rho_within_neg": 0.011
+    }
+  },
+  "C_session_regression_wald_on_rho": {
+    "n": 473,
+    "b_within": 2.143,
+    "z_within": 7.91,
+    "b_between": 0.285,
+    "z_between": 3.3,
+    "spearman_wald_rho_within": 0.391,
+    "spearman_wald_rho_between": 0.303
+  },
+  "C_fold_level": {
+    "all": {
+      "n_folds": 2345,
+      "frac_r_test_neg": 0.192,
+      "mean_r_train": 0.595,
+      "mean_cos_w": 0.852,
+      "spearman_r_test_vs_fold_wald": 0.236,
+      "p": 5.1e-31,
+      "fold_wald_mean_r_test_neg": -0.152,
+      "fold_wald_mean_r_test_pos": 0.223
+    },
+    "worst_quintile": {
+      "n_folds": 464,
+      "frac_r_test_neg": 0.345,
+      "mean_r_train": 0.551,
+      "mean_cos_w": 0.8,
+      "spearman_r_test_vs_fold_wald": 0.283,
+      "p": 5.8e-10,
+      "fold_wald_mean_r_test_neg": -0.24,
+      "fold_wald_mean_r_test_pos": 0.182
+    },
+    "best_quintile": {
+      "n_folds": 475,
+      "frac_r_test_neg": 0.048,
+      "mean_r_train": 0.675,
+      "mean_cos_w": 0.892,
+      "spearman_r_test_vs_fold_wald": 0.262,
+      "p": 6.5e-09,
+      "fold_wald_mean_r_test_neg": 0.068,
+      "fold_wald_mean_r_test_pos": 0.303
+    }
+  }
+}

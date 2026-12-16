@@ -1,0 +1,31 @@
+n_sessions_total: 5314
+n_sessions_included: 4590
+n_mice: 316
+n_mice_with_halves: 220
+n_bwm_mice: 155
+stimulus_alpha_median_IQR: [0.241, 0.187, 0.291]
+stimulus_tau_trials_median: 3.63
+stimulus_alpha_at_bound_frac: 0.016
+action_alpha_median_IQR: [0.26, 0.216, 0.297]
+action_tau_trials_median: 3.32
+action_alpha_at_bound_frac: 0.003
+tau_mf_median_IQR: [3.93, 2.46, 5.72]
+action_kernel_better_frac_mice: 0.984
+delta_nll_stim_minus_action_median: 143.9
+learned_prior_beats_true_block_frac: 0.997
+icc_session_level: {'stimulus': {'n_mice': 220, 'n_sessions': 4408, 'icc1': 0.087, 'icc1k_mean_sessions': 0.656}, 'action': {'n_mice': 220, 'n_sessions': 4408, 'icc1': 0.088, 'icc1k_mean_sessions': 0.659}}
+lab_effect_kruskal_p: {'stimulus': 1.4e-05, 'action': 0.2}
+spearman_log_alpha_vs_w_stimulus: -0.501
+spearman_log_alpha_vs_w_action: -0.163
+spearman_log_alpha_stimulus_vs_tau_mf: -0.478
+spearman_log_alpha_action_vs_tau_mf: -0.206
+gmm_bic_k1_to_4: [1207.4, 543.2, 563.9, 539.6]
+split-half reliability:
+  log10_alpha_stimulus: {'n': 220, 'r': 0.29, 'ci': [0.147, 0.421], 'spearman_brown': 0.45, 'p': 1.2e-05}
+  log10_alpha_action: {'n': 220, 'r': 0.482, 'ci': [0.354, 0.598], 'spearman_brown': 0.65, 'p': 3.4e-14}
+  log_tau_mf: {'n': 220, 'r': 0.114, 'ci': [-0.03, 0.249], 'spearman_brown': 0.205, 'p': 0.091}
+  w_prior_action: {'n': 220, 'r': 0.631, 'ci': [0.517, 0.725], 'spearman_brown': 0.774, 'p': 7.9e-26}
+  bias_shift_zero (reference): {'n': 220, 'r': 0.68, 'ci': [0.585, 0.758], 'spearman_brown': 0.809, 'p': 3.5e-31}
+  acc_high_contrast (reference): {'n': 220, 'r': 0.787, 'ci': [0.708, 0.847], 'spearman_brown': 0.881, 'p': 1.3e-47}
+  log10_alpha_stimulus | lab+accuracy+n_trials: {'n': 220, 'r': 0.23, 'ci': [0.093, 0.375], 'spearman_brown': 0.374, 'p': 0.00058}
+  log10_alpha_action | lab+accuracy+n_trials: {'n': 220, 'r': 0.521, 'ci': [0.414, 0.622], 'spearman_brown': 0.685, 'p': 1.1e-16}

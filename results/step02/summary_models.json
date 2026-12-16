@@ -1,0 +1,327 @@
+{
+  "n_mice_fitted": 316,
+  "n_mice_cv": 278,
+  "n_mice_halves": 220,
+  "best_model_frac_mice": {
+    "stim+action": 0.612,
+    "action": 0.216,
+    "bayes+action": 0.173
+  },
+  "cv_delta_vs_action_mnats_per_trial_median": {
+    "action": 0.0,
+    "bayes": 31.69,
+    "bayes+action": -1.43,
+    "none": 60.59,
+    "stim": 31.18,
+    "stim+action": -2.09
+  },
+  "cv_delta_vs_action_frac_mice_better": {
+    "action": 0.0,
+    "bayes": 0.0,
+    "bayes+action": 0.737,
+    "none": 0.0,
+    "stim": 0.0,
+    "stim+action": 0.727
+  },
+  "cv_total_delta_vs_action_nats": {
+    "action": 0.0,
+    "bayes": 104873.6,
+    "bayes+action": -8403.6,
+    "none": 199444.7,
+    "stim": 99379.9,
+    "stim+action": -12791.1
+  },
+  "prior_users": "313/316",
+  "non_users": [
+    "KS084",
+    "ZFM-04308",
+    "ibl_witten_32"
+  ],
+  "params_median_IQR_prior_users": {
+    "stim": {
+      "alpha_s": [
+        0.24,
+        0.187,
+        0.291
+      ],
+      "w_s": [
+        1.19,
+        0.891,
+        1.549
+      ]
+    },
+    "action": {
+      "alpha_a": [
+        0.261,
+        0.217,
+        0.297
+      ],
+      "w_a": [
+        1.714,
+        1.477,
+        1.896
+      ]
+    },
+    "bayes": {
+      "h": [
+        0.049,
+        0.027,
+        0.065
+      ],
+      "w_b": [
+        1.555,
+        1.237,
+        1.992
+      ]
+    },
+    "stim+action": {
+      "alpha_s": [
+        0.072,
+        0.053,
+        0.359
+      ],
+      "w_s": [
+        -0.636,
+        -1.06,
+        0.298
+      ],
+      "alpha_a": [
+        0.196,
+        0.145,
+        0.259
+      ],
+      "w_a": [
+        2.033,
+        1.587,
+        2.511
+      ]
+    },
+    "bayes+action": {
+      "h": [
+        0.006,
+        0.002,
+        0.156
+      ],
+      "w_b": [
+        -0.294,
+        -0.605,
+        0.956
+      ],
+      "alpha_a": [
+        0.218,
+        0.186,
+        0.27
+      ],
+      "w_a": [
+        1.865,
+        1.549,
+        2.186
+      ]
+    }
+  },
+  "param_correlations_spearman": {
+    "stim+action": {
+      "alpha_s": {
+        "alpha_s": 1.0,
+        "w_s": 0.54,
+        "alpha_a": 0.35,
+        "w_a": -0.4
+      },
+      "w_s": {
+        "alpha_s": 0.54,
+        "w_s": 1.0,
+        "alpha_a": 0.67,
+        "w_a": -0.82
+      },
+      "alpha_a": {
+        "alpha_s": 0.35,
+        "w_s": 0.67,
+        "alpha_a": 1.0,
+        "w_a": -0.69
+      },
+      "w_a": {
+        "alpha_s": -0.4,
+        "w_s": -0.82,
+        "alpha_a": -0.69,
+        "w_a": 1.0
+      }
+    },
+    "bayes+action": {
+      "h": {
+        "h": 1.0,
+        "w_b": 0.69,
+        "alpha_a": 0.28,
+        "w_a": -0.43
+      },
+      "w_b": {
+        "h": 0.69,
+        "w_b": 1.0,
+        "alpha_a": 0.41,
+        "w_a": -0.58
+      },
+      "alpha_a": {
+        "h": 0.28,
+        "w_b": 0.41,
+        "alpha_a": 1.0,
+        "w_a": -0.53
+      },
+      "w_a": {
+        "h": -0.43,
+        "w_b": -0.58,
+        "alpha_a": -0.53,
+        "w_a": 1.0
+      }
+    }
+  },
+  "model_recovery_confusion": {
+    "action": {
+      "action": 0.63,
+      "bayes": 0.0,
+      "bayes+action": 0.22,
+      "stim": 0.0,
+      "stim+action": 0.15
+    },
+    "bayes": {
+      "action": 0.0,
+      "bayes": 0.71,
+      "bayes+action": 0.22,
+      "stim": 0.04,
+      "stim+action": 0.02
+    },
+    "bayes+action": {
+      "action": 0.0,
+      "bayes": 0.0,
+      "bayes+action": 0.77,
+      "stim": 0.0,
+      "stim+action": 0.23
+    },
+    "stim": {
+      "action": 0.0,
+      "bayes": 0.02,
+      "bayes+action": 0.02,
+      "stim": 0.79,
+      "stim+action": 0.16
+    },
+    "stim+action": {
+      "action": 0.04,
+      "bayes": 0.0,
+      "bayes+action": 0.1,
+      "stim": 0.0,
+      "stim+action": 0.85
+    }
+  },
+  "parameter_recovery": {
+    "all:stim:alpha_s": {
+      "n": 43,
+      "spearman": 0.895
+    },
+    "all:stim:w_s": {
+      "n": 43,
+      "spearman": 0.981
+    },
+    "all:action:alpha_a": {
+      "n": 41,
+      "spearman": 0.946
+    },
+    "all:action:w_a": {
+      "n": 41,
+      "spearman": 0.976
+    },
+    "all:bayes:h": {
+      "n": 45,
+      "spearman": 0.883
+    },
+    "all:bayes:w_b": {
+      "n": 45,
+      "spearman": 0.969
+    },
+    "all:stim+action:alpha_s": {
+      "n": 48,
+      "spearman": 0.734
+    },
+    "all:stim+action:w_s": {
+      "n": 48,
+      "spearman": 0.966
+    },
+    "all:stim+action:alpha_a": {
+      "n": 48,
+      "spearman": 0.983
+    },
+    "all:stim+action:w_a": {
+      "n": 48,
+      "spearman": 0.936
+    },
+    "all:bayes+action:h": {
+      "n": 43,
+      "spearman": 0.787
+    },
+    "all:bayes+action:w_b": {
+      "n": 43,
+      "spearman": 0.974
+    },
+    "all:bayes+action:alpha_a": {
+      "n": 43,
+      "spearman": 0.972
+    },
+    "all:bayes+action:w_a": {
+      "n": 43,
+      "spearman": 0.977
+    },
+    "first4:stim:alpha_s": {
+      "n": 43,
+      "spearman": 0.662
+    },
+    "first4:stim:w_s": {
+      "n": 43,
+      "spearman": 0.955
+    },
+    "first4:action:alpha_a": {
+      "n": 41,
+      "spearman": 0.78
+    },
+    "first4:action:w_a": {
+      "n": 41,
+      "spearman": 0.957
+    },
+    "first4:bayes:h": {
+      "n": 45,
+      "spearman": 0.721
+    },
+    "first4:bayes:w_b": {
+      "n": 45,
+      "spearman": 0.949
+    },
+    "first4:stim+action:alpha_s": {
+      "n": 48,
+      "spearman": 0.468
+    },
+    "first4:stim+action:w_s": {
+      "n": 48,
+      "spearman": 0.889
+    },
+    "first4:stim+action:alpha_a": {
+      "n": 48,
+      "spearman": 0.946
+    },
+    "first4:stim+action:w_a": {
+      "n": 48,
+      "spearman": 0.871
+    },
+    "first4:bayes+action:h": {
+      "n": 43,
+      "spearman": 0.655
+    },
+    "first4:bayes+action:w_b": {
+      "n": 43,
+      "spearman": 0.916
+    },
+    "first4:bayes+action:alpha_a": {
+      "n": 43,
+      "spearman": 0.915
+    },
+    "first4:bayes+action:w_a": {
+      "n": 43,
+      "spearman": 0.833
+    }
+  }
+}

@@ -1,0 +1,16 @@
+n_sessions: 473
+n_mice: 145
+all_units_low_contrast: {'n': 473, 'mean_z': 0.215, 't_p': 3.3e-05, 'wilcoxon_p': 0.00057, 'frac_z_gt_1.96': 0.063, 'frac_z_lt_-1.96': 0.013}
+all_units_high_contrast: {'n': 473, 'mean_z': 0.171, 't_p': 0.00016, 'wilcoxon_p': 0.002, 'frac_z_gt_1.96': 0.051, 'frac_z_lt_-1.96': 0.004}
+all_units_low_minus_high_wilcoxon_p: 0.65
+all_units_prior_decodable_sessions_low: {'n': 128, 'mean_z': 0.676, 't_p': 5.9e-09, 'wilcoxon_p': 4.5e-08, 'frac_z_gt_1.96': 0.141, 'frac_z_lt_-1.96': 0.008}
+all_units_prior_decodable_sessions_high: {'n': 128, 'mean_z': 0.332, 't_p': 0.00088, 'wilcoxon_p': 0.0019, 'frac_z_gt_1.96': 0.078, 'frac_z_lt_-1.96': 0.008}
+all_units_pseudo_null_low: {'n': 473, 'mean_z': 0.134, 't_p': 0.0087, 'wilcoxon_p': 0.019, 'frac_z_gt_1.96': 0.049, 'frac_z_lt_-1.96': 0.03}
+cosmos_regions_tested: 10
+cosmos_regions_q05_positive: ['MB']
+cosmos_regions_q05_negative: ['HPF', 'OLF']
+cosmos_top10: {'HPF': {'n': 213, 'stouffer_low': -3.533, 'p_low': 0.0004, 'q_low': 0.0041}, 'MB': {'n': 163, 'stouffer_low': 2.5829, 'p_low': 0.0098, 'q_low': 0.0442}, 'OLF': {'n': 64, 'stouffer_low': -2.4764, 'p_low': 0.0133, 'q_low': 0.0442}, 'HB': {'n': 119, 'stouffer_low': 2.0244, 'p_low': 0.0429, 'q_low': 0.1073}, 'CTXsp': {'n': 44, 'stouffer_low': -1.1797, 'p_low': 0.2381, 'q_low': 0.4747}, 'TH': {'n': 173, 'stouffer_low': 1.0695, 'p_low': 0.2848, 'q_low': 0.4747}, 'Isocortex': {'n': 271, 'stouffer_low': 0.852, 'p_low': 0.3942, 'q_low': 0.4941}, 'CB': {'n': 89, 'stouffer_low': 0.85, 'p_low': 0.3953, 'q_low': 0.4941}, 'CNU': {'n': 113, 'stouffer_low': 0.3697, 'p_low': 0.7116, 'q_low': 0.7907}, 'HY': {'n': 53, 'stouffer_low': -0.1895, 'p_low': 0.8497, 'q_low': 0.8497}}
+beryl_regions_tested: 151
+beryl_regions_q05_positive: []
+beryl_regions_q05_negative: []
+beryl_top10: {'CA1': {'n': 103, 'stouffer_low': -3.034, 'p_low': 0.0024, 'q_low': 0.3644}, 'BLA': {'n': 10, 'stouffer_low': -2.7477, 'p_low': 0.006, 'q_low': 0.4082}, 'MEA': {'n': 9, 'stouffer_low': -2.6475, 'p_low': 0.0081, 'q_low': 0.4082}, 'BST': {'n': 14, 'stouffer_low': -2.5357, 'p_low': 0.0112, 'q_low': 0.4236}, 'GPe': {'n': 11, 'stouffer_low': 2.4359, 'p_low': 0.0149, 'q_low': 0.4487}, 'PL': {'n': 14, 'stouffer_low': 2.2793, 'p_low': 0.0226, 'q_low': 0.57}, 'ORBvl': {'n': 8, 'stouffer_low': 2.0799, 'p_low': 0.0375, 'q_low': 0.8098}, 'RT': {'n': 20, 'stouffer_low': 1.9447, 'p_low': 0.0518, 'q_low': 0.826}, 'LSv': {'n': 12, 'stouffer_low': -1.9159, 'p_low': 0.0554, 'q_low': 0.826}, 'POST': {'n': 15, 'stouffer_low': -1.8865, 'p_low': 0.0592, 'q_low': 0.826}}

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Project report, version 5 (final writing and proofreading)</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  html { font-family: "DejaVu Sans", "Helvetica", sans-serif; font-size: 9.8pt; line-height: 1.55; color: #191919; }
+  body { margin: 0; }
+  h1 { font-size: 20pt; font-weight: 800; margin: 0 0 6pt; line-height: 1.3; }
+  h2 { font-size: 13.5pt; font-weight: 700; margin: 18pt 0 6pt; padding-bottom: 3pt; border-bottom: 1.5px solid #257de0; page-break-after: avoid; }
+  h3 { font-size: 11pt; font-weight: 700; margin: 12pt 0 4pt; page-break-after: avoid; }
+  p { margin: 4pt 0 6pt; text-align: justify; }
+  ul, ol { margin: 3pt 0 6pt; padding-inline-start: 18pt; }
+  li { margin: 1.5pt 0; }
+  .num { white-space: nowrap; }
+  table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 8.6pt; page-break-inside: avoid; }
+  th { background: #f2f6fc; font-weight: 700; text-align: left; }
+  th, td { border: 1px solid #d9dde3; padding: 3.5pt 5pt; vertical-align: top; }
+  .cover { height: 245mm; display: flex; flex-direction: column; justify-content: center; page-break-after: always; }
+  .cover .sub { font-size: 12pt; color: #444; margin-top: 8pt; }
+  .cover .meta { margin-top: 28pt; font-size: 10pt; color: #666; line-height: 2; }
+  .tag { display: inline-block; padding: 1pt 7pt; border-radius: 9pt; font-size: 8pt; font-weight: 700; color: #fff; white-space: nowrap; }
+  .ok { background: #008a17; } .no { background: #dc3c3d; } .mix { background: #d28e05; } .info { background: #257de0; }
+  .box { border: 1px solid #d9dde3; border-left: 4px solid #257de0; background: #f8fafd; padding: 6pt 9pt; margin: 8pt 0; page-break-inside: avoid; }
+  .warn { border-left-color: #f47230; background: #fff8f3; }
+  figure { margin: 8pt 0 12pt; page-break-inside: avoid; text-align: center; }
+  figure img { width: 100%; }
+  figcaption { font-size: 8.4pt; color: #555; text-align: justify; margin-top: 3pt; }
+  .toc li { margin: 0; }
+  .pb { page-break-before: always; }
+  .small { font-size: 8.8pt; color: #555; }
+  code { font-size: 0.92em; }
+</style>
+</head>
+<body>
+<section class="cover">
+  <div class="small">Project progress report, version 5 (after three review rounds and the final proofreading of the manuscript)</div>
+  <h1>Learned priors in mice: stable individual reliance, inverse scaling with sensory sensitivity, and choice-predictive midbrain signals</h1>
+  <div class="sub">All steps, methods and results, with responses to three review rounds and the corrections made during final writing</div>
+  <div class="meta">
+    Author: Hossein Omidi<br>Date: 16 December 2026 (version 5)<br>
+    Data: International Brain Laboratory (IBL)<br>
+    Repository: omidiz/learned-priors-mice
+  </div>
+</section>
+
+<h2>Contents</h2>
+<ol class="toc">
+  <li>Executive summary</li><li>Changes since version 4</li><li>Sample and data flow</li><li>Methods</li>
+  <li>Behavioural results</li><li>Neural results</li><li>Responses to the second and third review rounds</li><li>Corrections and withdrawn claims (whole project)</li>
+  <li>Limitations and open questions</li><li>Next steps</li><li>Appendices: supplementary figures, missing data, files</li>
+</ol>
+
+<h2>1. Executive summary</h2>
+<p>In the IBL visual decision-making task, mice learn the hidden probabilities of the environment and use them as a prior. Using <span class="num">4,590</span> behavioural sessions (after quality control) from <span class="num">316</span> mice and <span class="num">78,193</span> units from <span class="num">473</span> Neuropixels sessions, this project examined individual differences in prior use and their neural signatures. After three review rounds and a full proofreading of the manuscript against the code and result files, the following results stand:</p>
+<table style="page-break-inside:auto">
+  <tr><th style="width:24%">Finding</th><th>Result</th><th style="width:13%">Status</th></tr>
+  <tr><td><b>Prior weight is a stable trait</b></td><td>Split-half reliability <span class="num">0.76–0.87</span> across single-trace models (<span class="num">w<sub>r</sub></span>: 0.83); relative to the noise ceiling <span class="num">0.82–0.93</span>. Independent of laboratory (<span class="num">0.80–0.85</span> with each lab left out) and distinct from choice repetition; <span class="num">0.59–0.79</span> after controlling for all covariates. The main parameter comes from the win+lose model.</td><td><span class="tag ok">robust</span></td></tr>
+  <tr><td><b>Inverse relation with sensory sensitivity</b></td><td>Sensitivity in logit space (no mechanical dependence on the prior): <span class="num">ρ = −0.35</span> (<span class="num">p = 3×10⁻⁷</span>, 207 mice). Cross-split (sensitivity from odd sessions, weight from even sessions): <span class="num">−0.33</span>. Reliability-corrected: <span class="num">−0.42</span>. Even with sensitivity from trials without a prior: <span class="num">−0.27</span>. Independent of laboratory (<span class="num">−0.28</span> to <span class="num">−0.38</span> with each lab left out). Log–log slope <span class="num">−0.11</span>, within the range of ideal observers that differ only in sensory noise (<span class="num">−0.03</span> to <span class="num">−0.24</span>); decision noise predicts <span class="num">+0.91</span>. Sensitivity explains only about 12–18% of the variance.</td><td><span class="tag ok">main finding</span></td></tr>
+  <tr><td>Updating speed</td><td>Measured less precisely. After correcting for the noise ceiling, the gap to the weight narrows but does not vanish: win+lose <span class="num">0.15 [0.00, 0.33]</span>, choice <span class="num">0.09 [−0.04, 0.25]</span>; it stays large only for the hazard rate h (<span class="num">0.30 [0.13, 0.53]</span>).</td><td><span class="tag mix">tempered</span></td></tr>
+  <tr><td>Continuum</td><td>Distributions are unimodal; the identity of the winning model is not stable (κ = <span class="num">0.27</span>).</td><td><span class="tag ok">robust</span></td></tr>
+  <tr><td>Prior encoding in the brain</td><td>Prior signals are widespread, but most covary with uninstructed movements. With a calibrated null and movements removed, encoding remains significant only in the <b>midbrain</b> (<span class="num">p = 0.004</span>); not significant brain-wide (<span class="num">p = 0.29</span>).</td><td><span class="tag mix">tempered</span></td></tr>
+  <tr><td>Null calibration</td><td>The model-based null (Findling's method) lacks the slow structure of real priors (<span class="num">p = 4×10⁻¹⁵</span>) and is liberal. The permutation null is calibrated.</td><td><span class="tag ok">methodological finding</span></td></tr>
+  <tr><td>Trial-by-trial coupling</td><td>In decoded sessions, the neural prior predicts choices beyond a saturated behavioural model, even after removing movements from neurons and subtracting the synthetic null (<span class="num">p = 8×10⁻⁵</span>; cross-validated selection <span class="num">p = 0.006</span>). The effect is about 2% per SD. Among divisions only the <b>midbrain</b> passes FDR. Negative coupling in weak sessions comes from decoder sign instability.</td><td><span class="tag ok">robust, small</span></td></tr>
+  <tr><td>Individual brain–behaviour link</td><td>The decoding measure has low reliability even within one session (raw R²: <span class="num">0.26</span>). Not testable with these data.</td><td><span class="tag no">untestable</span></td></tr>
+  <tr><td>Genotype (supplementary)</td><td>Targeted test of Noel et al.: with matched experience, mutants show a smaller bias shift (<span class="num">g = −0.77</span>, <span class="num">p = 0.011</span>). The direction is negative in all 12 combinations and the effect shrinks with training. No exploratory test passed FDR.</td><td><span class="tag mix">supplementary</span></td></tr>
+</table>
+
+<h2>2. Changes since version 4 (final writing and proofreading)</h2>
+<p>The manuscript (journal-neutral) was completed, and every section, figure caption and the supplement were checked against the code and the result files. Details: <code>docs/results_log.md</code>.</p>
+<div class="box warn" style="page-break-inside:auto"><ul>
+  <li><b>Beryl regions under the model null:</b> 8 of 140 with the two-sided mouse-level tests used in the paper (APN, CA1, DG, MG, MOs, MRN, TEa, VISa). The earlier value of 23 came from one-sided tests.</li>
+  <li><b>Weight vs rate after the noise ceiling:</b> the bootstrap was made reproducible (<code>scripts/30_ratio_bootstrap.py</code>, 2,000 resamples). The gap narrows but does not disappear; the text no longer says it "largely disappeared".</li>
+  <li><b>New check:</b> leave-one-lab-out for the sensitivity relation (<code>scripts/31_lolo_sensitivity.py</code>): <span class="num">ρ</span> stays between <span class="num">−0.28</span> and <span class="num">−0.38</span>.</li>
+  <li><b>Methods aligned with the code:</b> 2-D learning-rate grid from 0.005; dip test in log space without grid-bound estimates; κ from BIC winners; lapse correction details; definition of prior-decodable sessions; neural reliability procedures; region inclusion criteria (≥5 mice for decoding, ≥10 for coupling).</li>
+  <li><b>Wording tempered where it exceeded the results:</b> attenuation ("near or below" detectability), ideal-observer comparison ("within the range"), Noel et al. (2025) described as "blunted updating of priors" throughout.</li>
+  <li><b>Figures:</b> labels harmonised with the text (stim, stim+choice, Bayes+choice, win+lose, Shank3B, parameter symbols); captions state z-scoring, uncorrected ρ and the behavioural reliability used in Fig 6C. No data changed.</li>
+  <li><b>Supplement:</b> 10 of 128 genotype tests nominally significant (about 6 expected by chance); the Shank3B choice weight (g = 0.92) is now reported next to its update rate.</li>
+</ul></div>
+<h3>Changes in version 4 (third review round)</h3>
+<div class="box"><ul>
+  <li><b>Sensory sensitivity in logit space.</b> Balanced accuracy decreases mechanically with prior weight (a valid point of the review). In logit space the relation holds: <span class="num">−0.35</span>, cross-split <span class="num">−0.33</span>. The earlier values (<span class="num">−0.40</span> and <span class="num">−0.49</span>) were somewhat inflated.</li>
+  <li><b>Coupling under the strictest control</b> (saturated base + movements removed from neurons + synthetic null) remained: <span class="num">0.53</span>, <span class="num">p = 8×10⁻⁵</span>.</li>
+  <li>The <b>cerebellum</b> is not significant after movement removal. The <b>midbrain</b> is the only division that survives both strict tests (encoding and coupling).</li>
+  <li><b>The negative-coupling puzzle was resolved:</b> anti-correlated means across contiguous folds, and decoder sign inversion within folds (35% of folds in the worst quintile).</li>
+  <li>Fixed the Fig 6A error bars and the Fig 5B labels, and explained that the selection threshold is one-sided (<span class="num">z &gt; 1.645</span>).</li>
+</ul></div>
+
+<h2>3. Sample and data flow</h2>
+<table>
+  <tr><th>Stage</th><th>Sessions</th><th>Mice</th><th>Criterion</th></tr>
+  <tr><td>Listed sessions with prior blocks</td><td>5756</td><td>368</td><td>biased/ephys, no opto/FP</td></tr>
+  <tr><td>Downloaded (public)</td><td>5314</td><td>330</td><td>439 unavailable (Appendix B)</td></tr>
+  <tr><td>After behavioural QC</td><td>4590</td><td>316</td><td>at least 300 trials, ≥80% accuracy at high contrast, more than 100 trials in blocks</td></tr>
+  <tr><td>Wild type</td><td>3118</td><td>245</td><td>excluding autism models and their controls</td></tr>
+  <tr><td>Wild type with ≥2 sessions (cross-validation)</td><td>3080</td><td>207</td><td>model comparison, sensitivity</td></tr>
+  <tr><td>Wild type with ≥4 sessions (split-half reliability)</td><td>2938</td><td>150</td><td>reliability, noise ceiling, covariates</td></tr>
+  <tr><td>Sensory sensitivity</td><td>—</td><td>207 (150 with choice repetition)</td><td>≥2 sessions</td></tr>
+  <tr><td>Autism project (supplementary)</td><td>—</td><td>69</td><td>Cntnap2 20, Fmr1 16, Shank3B 18, controls 15</td></tr>
+  <tr><td>Neural: extracted probes</td><td>482</td><td>148</td><td>722 of 723 probes (483 sessions listed), 78,193 good units</td></tr>
+  <tr><td>Neural: decoding criteria (all wild type)</td><td>473</td><td>145</td><td>≥250 trials, ≥5 units; all neural analyses</td></tr>
+  <tr><td>Decoded (p<sub>prior</sub> &lt; 0.05)</td><td>128</td><td>77</td><td>coupling analyses</td></tr>
+  <tr><td>Cross-validated selection (<span class="num">z &gt; 1.645</span> in the first half; one-sided)</td><td>53</td><td>41</td><td>coupling in the second half</td></tr>
+  <tr><td>Behaviour of neural mice with ≥4 sessions</td><td>—</td><td>78</td><td>Fig 6B</td></tr>
+</table>
+
+<h2>4. Methods (summary)</h2>
+<ul>
+  <li><b>Behaviour:</b> seven models with a non-parametric psychometric curve. Session-level CV. Parameter and model recovery.</li>
+  <li><b>Reliability:</b> odd/even and early/late. Noise ceiling (simulations with fixed parameters). Control for choice repetition (90 unbiased trials) and covariates.</li>
+  <li><b>Sensory sensitivity, several definitions:</b>
+    <ul>
+      <li>accuracy at 6.25–12.5% contrast</li>
+      <li><b>sensitivity in logit and probit space</b> (mean logit of congruent and incongruent trials, lapse-corrected; in this space +b and −b cancel)</li>
+      <li>contrast coefficients of the win+lose model; sensitivity on unbiased trials</li>
+      <li>balanced accuracy (for comparison only; in probability space it depends on the prior)</li>
+      <li>psychometric slope</li>
+      <li>slope on unbiased trials</li>
+    </ul>
+    Rank partial correlations after controlling for lapse and choice repetition; cross-split test (sensitivity from odd sessions, weight from even sessions, and vice versa).</li>
+  <li><b>Decoding:</b> cross-validated ridge from pre-stimulus activity. Four tests: (model null | permutation null) × (with | without movement removal). 200 pseudo-sessions. Mouse-level tests with FDR.</li>
+  <li><b>Coupling:</b> Wald z of the neural prior in a choice model containing the fold-wise behavioural prior, win+lose, three previous trials, drift, CV folds and movements. Three misspecification tests:
+    <ul>
+      <li>(1) <b>synthetic null:</b> a decoder with the same correlation with the prior and the same residual autocorrelation, but with its alignment to choices broken</li>
+      <li>(2) <b>saturated base:</b> true block, 4 Bayesian traces, 6 stimulus and choice traces</li>
+      <li>(3) <b>cross-validated selection</b></li>
+    </ul>
+  </li>
+</ul>
+
+<h2 class="pb">5. Behavioural results</h2>
+<figure><img src="FIG/fig1_models.png"><figcaption><b>Figure 1.</b> (A) Tracking of the hidden block. (B) CV error relative to the choice model. (C) Best model per mouse. (D) Recovery of win+lose parameters with the corrected code.</figcaption></figure>
+<figure><img src="FIG/fig2_traits_ceiling.png"><figcaption><b>Figure 2.</b> (A, B) Weight and rate of the win+lose model in odd and even sessions. (C) Observed reliability against the noise ceiling; the number on the right is their ratio. (D) Unimodal distributions, z-scored across mice (dip-test p from a parametric bootstrap).</figcaption></figure>
+<figure><img src="FIG/fig3_trait_sensitivity.png"><figcaption><b>Figure 3.</b> (A) Prior weight is only weakly related to choice repetition on unbiased trials (ρ = 0.21). (B) Mice with lower sensory sensitivity (in logit space) rely more on the prior. (C) The relation for five measures: raw, partial and cross-split. The grey column (balanced accuracy) depends on the prior in probability space and is shown for comparison only. (D) Reliability after controls.</figcaption></figure>
+
+<h2 class="pb">6. Neural results</h2>
+<figure><img src="FIG/fig4_encoding_four_tests.png"><figcaption><b>Figure 4.</b> (A) Brain-wide prior encoding under four tests (two-sided p, mouse level). (B) Brain divisions under four tests (* FDR q &lt; 0.05 within each test). Only MB is significant under the strictest test. (C) Model-simulated priors have less slow structure than real priors, whereas priors from other sessions match.</figcaption></figure>
+<figure><img src="FIG/fig5_coupling_misspecification.png"><figcaption><b>Figure 5.</b> (A) Coupling rises with decoding quality, but the synthetic decoder (misspecification only) is zero at all levels. (B) Decoded sessions under stricter tests (green: after removing movements from neurons). (C) Brain divisions under the strictest test; after FDR only the midbrain. (D) In weak sessions, the within-fold correlation is positive but fold means are anti-correlated. The coupling of each fold follows the sign of that fold's decoder.</figcaption></figure>
+<figure><img src="FIG/fig6_reliability_decomposition.png"><figcaption><b>Figure 6.</b> (A) Reliability of neural encoding. The first column is raw R² for two halves of one session; the rest are z. (B) Behavioural prior weight is stable in the same mice. (C) Ceiling on the observable correlation, given the reliability of w<sub>r</sub> in these mice (0.78). Vertical lines are within-session reliabilities with Spearman–Brown correction to full session length: 0.17 → 0.28 (z) and 0.26 → 0.41 (raw R²).</figcaption></figure>
+
+<h2 class="pb">7. Responses to the second and third review rounds</h2>
+<h3>Third round</h3>
+<table>
+  <tr><th style="width:4%">#</th><th style="width:24%">Point</th><th>What was done and the result</th></tr>
+  <tr><td>1</td><td>"Jensen's inequality" in balanced accuracy</td><td>Correct: after controlling for logit sensitivity, balanced accuracy still correlates with the weight (<span class="num">−0.33</span>), so a mechanical effect exists. But the relation holds in logit space (<span class="num">−0.35</span>), probit (<span class="num">−0.36</span>), model coefficients (<span class="num">−0.28</span>) and trials without a prior (<span class="num">−0.27</span>). Cross-split: <span class="num">−0.33</span>; reliability-corrected: <span class="num">−0.42</span>. Note: the cross-split test removes shared measurement error, not the mechanical effect; logit space was needed for that.</td></tr>
+  <tr><td>2</td><td>Movement removal in coupling, and the cerebellum</td><td>Saturated base + movement removal + synthetic null: <span class="num">0.53</span> (<span class="num">p = 8×10⁻⁵</span>); zero contrast <span class="num">0.21</span> (<span class="num">p = 0.044</span>); CV selection <span class="num">0.39</span> (<span class="num">p = 0.006</span>). The cerebellum does not remain significant (<span class="num">p = 0.09</span>). Only MB passes FDR (<span class="num">q = 0.043</span>), the same division that survives the encoding test. DG came from a different test (permutation null without movement removal).</td></tr>
+  <tr><td>3</td><td>Negative-coupling puzzle</td><td>The reviewer's hypothesis was confirmed at the fold level (<span class="num">ρ = 0.28</span>, <span class="num">p = 6×10⁻¹⁰</span>). A second mechanism was found: anti-correlated means across folds (<span class="num">−0.88</span>) while the within-fold correlation is positive (<span class="num">+0.08</span>).</td></tr>
+  <tr><td>4</td><td>Technical details</td><td>The Fig 6A error bars (bug: set to zero) and the Fig 5B labels were fixed. The 1.645 threshold is one-sided; this was explained. The typo "0.2-0.93" does not exist in our PDF (the correct text is 0.82–0.93); probably a right-to-left rendering issue in the viewer.</td></tr>
+</table>
+<h3>Second round</h3>
+<table>
+  <tr><th style="width:4%">#</th><th style="width:24%">Point</th><th>What was done and the result</th></tr>
+  <tr><td>1</td><td>Inconsistency between 6A and 6C; disappearance of zero contrast</td><td>The subsets (decoded vs all) and levels (all units vs single region) differed. Positive coupling in decoded sessions comes from subcortex and cortex (after FDR only the cerebellum at that stage). Negative hippocampal coupling occurs only in non-decoded sessions. Three misspecification tests and cross-validated selection: the effect remains. With the saturated base, zero contrast <span class="num">p = 0.008</span>.</td></tr>
+  <tr><td>2</td><td>Gap between the two nulls</td><td>Cause found: the model null lacks slow structure. The remaining region is DG. Permutation null + movement removal: not significant brain-wide, significant in MB.</td></tr>
+  <tr><td>3</td><td>Definition of sensitivity and lapse</td><td>Balanced accuracy, psychometric slope and slope on unbiased trials. Partial correlation after lapse and choice repetition. The relation became stronger (−0.49).</td></tr>
+  <tr><td>4</td><td>Inconsistent models</td><td>Figs 1D, 3A, 3B and 6B all use win+lose. The value 0.21 is reported explicitly.</td></tr>
+  <tr><td>5a</td><td>Within-session reliability: Monte Carlo noise?</td><td>Raw R² is also low (<span class="num">0.26</span>). The noise is intrinsic.</td></tr>
+  <tr><td>5b</td><td>Genotype: targeted test and placement</td><td>The targeted test of Noel et al. was separated (g = −0.77, two-sided permutation p = 0.011; negative in all 12 combinations). Moved to the supplement.</td></tr>
+  <tr><td>6</td><td>Numerical inconsistencies</td><td>Two-sided p everywhere; FDR stars per test; explanation of 0.17 → 0.28 in the caption; sample-flow table; "Bayes h 0.30" is the difference of two corrected reliabilities, not a p-value; missing-data table.</td></tr>
+</table>
+
+<h2>8. Corrections and withdrawn claims (whole project)</h2>
+<div class="box warn"><ol>
+  <li><b>CV error:</b> contiguous folds produced spurious negative coupling. Fixed.</li>
+  <li><b>win+lose simulation bug:</b> recovery had been underestimated. Fixed and rerun.</li>
+  <li><b>The main parameter came from the pure Bayes model</b> (the winner in 0% of mice). Corrected.</li>
+  <li><b>Withdrawn or tempered claims:</b>
+    <ul>
+      <li>an autism signature</li>
+      <li>"low contrast greater than high"</li>
+      <li>"how much, not how fast"</li>
+      <li>"31 regions"</li>
+      <li>"6 sessions"</li>
+      <li>"training volume mimics genotype"</li>
+      <li>"brain-wide encoding" (restricted to the midbrain)</li>
+      <li>"coupling originates in MB, TH and CNU", then "only the cerebellum" (under the strictest test only the midbrain)</li>
+      <li>"ρ = −0.49 with balanced accuracy" (−0.35 in logit space)</li>
+      <li>"23 Beryl regions" (8 of 140 with two-sided tests)</li>
+      <li>"the gap between weight and rate largely disappeared" (it narrows; marginal for choice-based models)</li>
+      <li>"no result depended on any single laboratory" (now tested explicitly for reliability and for the sensitivity relation)</li>
+    </ul>
+  </li>
+  <li><b>In Fig 3B of version 2,</b> the Bayes+choice correlation (−0.42) came from two parameter regimes. Replaced with win+lose.</li>
+  <li><b>Pilot tests vs full data:</b> several small pilot tests did not replicate with the full data. Full-data values are reported everywhere.</li>
+</ol></div>
+
+<h2>9. Limitations and open questions</h2>
+<ul>
+  <li><b>The division map</b> is sensitive to the base model. Apart from the midbrain, it should be reported as exploratory.</li>
+  <li><b>Interpreting the sensitivity–prior relation:</b> for a Bayesian observer, the effective prior weight increases with sensory noise even with identical beliefs. Sensory noise explains only about 12–18% of the variance in prior weight; the rest behaves as an independent trait whose origin (beliefs about volatility, learned history strategies) the models cannot resolve.</li>
+  <li><b>Linear movement removal</b> is conservative. DLC paw and snout tracking was not included. Whether the prior is expressed through movements or movements merely correlate with it is not resolved.</li>
+  <li><b>Selecting decoded sessions</b> reduces the neural sample (77 mice). The effect is smaller across all sessions.</li>
+  <li><b>Genotype:</b> inferred from the <code>line</code> field, few controls, and littermate status unknown.</li>
+  <li><b>Missing data:</b> two SWC laboratories have about half of their sessions missing from the public release (Appendix B).</li>
+  <li><b>Individual brain–behaviour links</b> need repeated recordings from the same circuits (for example chronic probes).</li>
+</ul>
+
+<h2>10. Next steps</h2>
+<ul>
+  <li><b>Manuscript:</b> complete and proofread (<code>paper/main.pdf</code>, 22 pages; <code>paper/supplement.pdf</code>, 3 pages). Journal-neutral.</li>
+  <li><b>Dissemination:</b> a preprint first (optional); the journal is chosen later, then formatted to its requirements.</li>
+  <li><b>Optional analyses:</b> DLC pose tracking for finer movement control; a theoretical model with variable sensory noise and individual beliefs.</li>
+</ul>
+
+<h2 class="pb">11. Appendices</h2>
+<h3>A. Supplementary figures</h3>
+<figure><img src="FIG/figS1_recovery.png" style="width:80%"><figcaption><b>Figure S1.</b> Model and parameter recovery (win+lose with the corrected code).</figcaption></figure>
+<figure><img src="FIG/figS2_genotype.png"><figcaption><b>Figure S2.</b> Genotype with matched experience (bars in A: medians). Targeted test (bias shift at zero contrast, all mutants, first window): g = −0.77 [−1.55, −0.11]. Smaller in later windows: −0.21, −0.34, −0.53.</figcaption></figure>
+<h3>B. Missing data (439 sessions)</h3>
+<table>
+  <tr><th>Laboratory</th><th>Sessions</th><th>Missing</th><th>Fraction</th><th>Mice affected</th></tr>
+  <tr><td>hoferlab</td><td>400</td><td>214</td><td>0.54</td><td>20</td></tr>
+  <tr><td>mrsicflogellab</td><td>391</td><td>202</td><td>0.52</td><td>18</td></tr>
+  <tr><td>angelakilab</td><td>2310</td><td>10</td><td>0.004</td><td>7</td></tr>
+  <tr><td>cortexlab</td><td>453</td><td>6</td><td>0.013</td><td>4</td></tr>
+  <tr><td>others</td><td>—</td><td>7</td><td>&lt; 0.04</td><td>—</td></tr>
+</table>
+<p>Causes: 396 sessions are not on the public S3 bucket (mostly the <code>nate_prethalamic_decision</code> project); 43 sessions have no trial data. 21 BWM ephys sessions are missing. Leave-one-lab-out analyses showed that neither the reliability of the prior weight nor its relation with sensory sensitivity depends on any single laboratory.</p>
+<h3>C. Files</h3>
+<p>scripts/01–31 · notebooks/01–14 · results/pilot01, step02–step14, neural · figures/ · paper/ (main.tex, sections/, supplement.tex, refs.bib) · docs/results_log.md (complete log of every analysis, including withdrawn claims and proofreading corrections)</p>
+</body></html>

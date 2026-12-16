@@ -1,0 +1,9 @@
+ONE-api
+numpy
+pandas
+pyarrow
+scipy
+scikit-learn
+joblib
+matplotlib
+requests

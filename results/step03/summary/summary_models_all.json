@@ -1,0 +1,424 @@
+{
+  "n_mice_fitted": 315,
+  "n_mice_cv": 277,
+  "n_mice_halves": 219,
+  "best_model_frac_mice": {
+    "stim+action": 0.372,
+    "win+lose": 0.361,
+    "action": 0.152,
+    "bayes+action": 0.116
+  },
+  "cv_delta_vs_action_mnats_per_trial_median": {
+    "action": 0.0,
+    "bayes": 31.82,
+    "bayes+action": -1.43,
+    "none": 60.59,
+    "stim": 31.45,
+    "stim+action": -2.13,
+    "win+lose": -1.68
+  },
+  "cv_delta_vs_action_frac_mice_better": {
+    "action": 0.0,
+    "bayes": 0.0,
+    "bayes+action": 0.736,
+    "none": 0.0,
+    "stim": 0.0,
+    "stim+action": 0.729,
+    "win+lose": 0.581
+  },
+  "cv_total_delta_vs_action_nats": {
+    "action": 0.0,
+    "bayes": 104760.1,
+    "bayes+action": -8400.9,
+    "none": 199122.3,
+    "stim": 99274.4,
+    "stim+action": -12792.7,
+    "win+lose": -10944.5
+  },
+  "prior_users": "312/315",
+  "non_users": [
+    "KS084",
+    "ZFM-04308",
+    "ibl_witten_32"
+  ],
+  "params_median_IQR_prior_users": {
+    "stim": {
+      "alpha_s": [
+        0.24,
+        0.186,
+        0.29
+      ],
+      "w_s": [
+        1.192,
+        0.89,
+        1.55
+      ]
+    },
+    "action": {
+      "alpha_a": [
+        0.26,
+        0.217,
+        0.297
+      ],
+      "w_a": [
+        1.715,
+        1.477,
+        1.897
+      ]
+    },
+    "bayes": {
+      "h": [
+        0.049,
+        0.027,
+        0.065
+      ],
+      "w_b": [
+        1.553,
+        1.237,
+        1.992
+      ]
+    },
+    "stim+action": {
+      "alpha_s": [
+        0.072,
+        0.053,
+        0.359
+      ],
+      "w_s": [
+        -0.639,
+        -1.061,
+        0.3
+      ],
+      "alpha_a": [
+        0.196,
+        0.145,
+        0.259
+      ],
+      "w_a": [
+        2.033,
+        1.587,
+        2.513
+      ]
+    },
+    "bayes+action": {
+      "h": [
+        0.006,
+        0.002,
+        0.156
+      ],
+      "w_b": [
+        -0.294,
+        -0.605,
+        0.932
+      ],
+      "alpha_a": [
+        0.218,
+        0.186,
+        0.27
+      ],
+      "w_a": [
+        1.867,
+        1.549,
+        2.191
+      ]
+    },
+    "win+lose": {
+      "alpha_r": [
+        0.334,
+        0.286,
+        0.395
+      ],
+      "w_r": [
+        1.269,
+        1.101,
+        1.511
+      ],
+      "alpha_e": [
+        0.087,
+        0.054,
+        0.151
+      ],
+      "w_e": [
+        1.248,
+        0.892,
+        1.471
+      ]
+    }
+  },
+  "param_correlations_spearman": {
+    "stim+action": {
+      "alpha_s": {
+        "alpha_s": 1.0,
+        "w_s": 0.54,
+        "alpha_a": 0.35,
+        "w_a": -0.41
+      },
+      "w_s": {
+        "alpha_s": 0.54,
+        "w_s": 1.0,
+        "alpha_a": 0.67,
+        "w_a": -0.82
+      },
+      "alpha_a": {
+        "alpha_s": 0.35,
+        "w_s": 0.67,
+        "alpha_a": 1.0,
+        "w_a": -0.69
+      },
+      "w_a": {
+        "alpha_s": -0.41,
+        "w_s": -0.82,
+        "alpha_a": -0.69,
+        "w_a": 1.0
+      }
+    },
+    "bayes+action": {
+      "h": {
+        "h": 1.0,
+        "w_b": 0.69,
+        "alpha_a": 0.28,
+        "w_a": -0.43
+      },
+      "w_b": {
+        "h": 0.69,
+        "w_b": 1.0,
+        "alpha_a": 0.41,
+        "w_a": -0.58
+      },
+      "alpha_a": {
+        "h": 0.28,
+        "w_b": 0.41,
+        "alpha_a": 1.0,
+        "w_a": -0.53
+      },
+      "w_a": {
+        "h": -0.43,
+        "w_b": -0.58,
+        "alpha_a": -0.53,
+        "w_a": 1.0
+      }
+    },
+    "win+lose": {
+      "alpha_r": {
+        "alpha_r": 1.0,
+        "w_r": 0.08,
+        "alpha_e": -0.09,
+        "w_e": -0.01
+      },
+      "w_r": {
+        "alpha_r": 0.08,
+        "w_r": 1.0,
+        "alpha_e": -0.14,
+        "w_e": -0.14
+      },
+      "alpha_e": {
+        "alpha_r": -0.09,
+        "w_r": -0.14,
+        "alpha_e": 1.0,
+        "w_e": -0.64
+      },
+      "w_e": {
+        "alpha_r": -0.01,
+        "w_r": -0.14,
+        "alpha_e": -0.64,
+        "w_e": 1.0
+      }
+    }
+  },
+  "model_recovery_confusion": {
+    "action": {
+      "action": 0.63,
+      "bayes": 0.0,
+      "bayes+action": 0.22,
+      "stim": 0.0,
+      "stim+action": 0.15,
+      "win+lose": 0.0
+    },
+    "bayes": {
+      "action": 0.0,
+      "bayes": 0.71,
+      "bayes+action": 0.22,
+      "stim": 0.04,
+      "stim+action": 0.02,
+      "win+lose": 0.0
+    },
+    "bayes+action": {
+      "action": 0.0,
+      "bayes": 0.0,
+      "bayes+action": 0.77,
+      "stim": 0.0,
+      "stim+action": 0.23,
+      "win+lose": 0.0
+    },
+    "stim": {
+      "action": 0.0,
+      "bayes": 0.02,
+      "bayes+action": 0.02,
+      "stim": 0.79,
+      "stim+action": 0.16,
+      "win+lose": 0.0
+    },
+    "stim+action": {
+      "action": 0.04,
+      "bayes": 0.0,
+      "bayes+action": 0.1,
+      "stim": 0.0,
+      "stim+action": 0.85,
+      "win+lose": 0.0
+    },
+    "win+lose": {
+      "action": 0.0,
+      "bayes": 0.0,
+      "bayes+action": 0.0,
+      "stim": 0.0,
+      "stim+action": 0.0,
+      "win+lose": 1.0
+    }
+  },
+  "parameter_recovery": {
+    "all:stim:alpha_s": {
+      "n": 43,
+      "spearman": 0.895
+    },
+    "all:stim:w_s": {
+      "n": 43,
+      "spearman": 0.981
+    },
+    "all:action:alpha_a": {
+      "n": 41,
+      "spearman": 0.946
+    },
+    "all:action:w_a": {
+      "n": 41,
+      "spearman": 0.976
+    },
+    "all:bayes:h": {
+      "n": 45,
+      "spearman": 0.883
+    },
+    "all:bayes:w_b": {
+      "n": 45,
+      "spearman": 0.969
+    },
+    "all:stim+action:alpha_s": {
+      "n": 48,
+      "spearman": 0.734
+    },
+    "all:stim+action:w_s": {
+      "n": 48,
+      "spearman": 0.966
+    },
+    "all:stim+action:alpha_a": {
+      "n": 48,
+      "spearman": 0.983
+    },
+    "all:stim+action:w_a": {
+      "n": 48,
+      "spearman": 0.936
+    },
+    "all:bayes+action:h": {
+      "n": 43,
+      "spearman": 0.787
+    },
+    "all:bayes+action:w_b": {
+      "n": 43,
+      "spearman": 0.974
+    },
+    "all:bayes+action:alpha_a": {
+      "n": 43,
+      "spearman": 0.972
+    },
+    "all:bayes+action:w_a": {
+      "n": 43,
+      "spearman": 0.977
+    },
+    "all:win+lose:alpha_r": {
+      "n": 220,
+      "spearman": 0.792
+    },
+    "all:win+lose:w_r": {
+      "n": 220,
+      "spearman": 0.885
+    },
+    "all:win+lose:alpha_e": {
+      "n": 220,
+      "spearman": 0.464
+    },
+    "all:win+lose:w_e": {
+      "n": 220,
+      "spearman": 0.771
+    },
+    "first4:stim:alpha_s": {
+      "n": 43,
+      "spearman": 0.662
+    },
+    "first4:stim:w_s": {
+      "n": 43,
+      "spearman": 0.955
+    },
+    "first4:action:alpha_a": {
+      "n": 41,
+      "spearman": 0.78
+    },
+    "first4:action:w_a": {
+      "n": 41,
+      "spearman": 0.957
+    },
+    "first4:bayes:h": {
+      "n": 45,
+      "spearman": 0.721
+    },
+    "first4:bayes:w_b": {
+      "n": 45,
+      "spearman": 0.949
+    },
+    "first4:stim+action:alpha_s": {
+      "n": 48,
+      "spearman": 0.468
+    },
+    "first4:stim+action:w_s": {
+      "n": 48,
+      "spearman": 0.889
+    },
+    "first4:stim+action:alpha_a": {
+      "n": 48,
+      "spearman": 0.946
+    },
+    "first4:stim+action:w_a": {
+      "n": 48,
+      "spearman": 0.871
+    },
+    "first4:bayes+action:h": {
+      "n": 43,
+      "spearman": 0.655
+    },
+    "first4:bayes+action:w_b": {
+      "n": 43,
+      "spearman": 0.916
+    },
+    "first4:bayes+action:alpha_a": {
+      "n": 43,
+      "spearman": 0.915
+    },
+    "first4:bayes+action:w_a": {
+      "n": 43,
+      "spearman": 0.833
+    },
+    "first4:win+lose:alpha_r": {
+      "n": 220,
+      "spearman": 0.669
+    },
+    "first4:win+lose:w_r": {
+      "n": 220,
+      "spearman": 0.843
+    },
+    "first4:win+lose:alpha_e": {
+      "n": 220,
+      "spearman": 0.25
+    },
+    "first4:win+lose:w_e": {
+      "n": 220,
+      "spearman": 0.594
+    }
+  }
+}

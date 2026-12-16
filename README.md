@@ -1,1 +1,61 @@
-# learned-priors-mice
+# Learned priors in mice: stable individual reliance, inverse scaling with sensory sensitivity, and choice-predictive midbrain signals
+
+Do individual mice differ stably in how much they rely on learned priors? Do these differences follow the
+precision of their sensory evidence, as Bayesian theory predicts? And how is the prior expressed in brain-wide
+neural activity before a decision? This repository holds the complete analysis code, intermediate results,
+figures and manuscript of a secondary analysis of the open data of the International Brain Laboratory (IBL):
+4,590 behavioural sessions from 316 mice and 78,193 Neuropixels units from 473 sessions.
+
+Main findings:
+- The weight a mouse places on its learned prior is a reliable, continuous individual trait (split-half
+  reliability 0.76–0.87), distinct from choice perseveration and independent of laboratory.
+- Prior weight scales inversely with sensory sensitivity in logit space (ρ = −0.35; cross-split −0.33), as
+  expected for ideal observers that differ in sensory noise; most of its variance is independent of sensitivity.
+- Model-simulated null distributions lack the slow structure of real priors and inflate brain-wide decoding.
+  Under a calibrated null with uninstructed movements removed, the midbrain is the only division in which the
+  prior is both decodable and predictive of upcoming choices beyond a saturated behavioural model.
+- Single-session neural measures are too unreliable to test individual brain–behaviour relations.
+
+Project status: `docs/00_status.md`.
+
+## Layout
+| Path | Content |
+|---|---|
+| `paper/` | Manuscript (LaTeX): `main.tex`, `sections/`, `supplement.tex`, `refs.bib`, compiled PDFs |
+| `figures/` | Current figures (PNG and PDF), built by `scripts/28_figures_v4.py` |
+| `src/priorspeed/` | Library: IBL data access, behavioural models, decoding, neural and video helpers, statistics |
+| `scripts/` | Numbered analysis steps (`01`–`29`) and `push_results.py` |
+| `notebooks/` | Kaggle notebooks that run the heavy steps; `kaggle_runner_cell.py` runs any of them |
+| `results/` | Outputs of every step (`pilot01`, `step02`–`step14`, `neural`) |
+| `reports/` | Project report (`project_report.pdf`, version 5) and its build script |
+| `docs/` | Status, results log, analysis plan, Kaggle guide, figure guide, reference check |
+
+## Analysis steps
+| Steps | Scripts | Content |
+|---|---|---|
+| Behaviour | `01`–`07` | Download trial tables; fit models; reliability; model comparison and recovery; subject metadata and genotype groups |
+| Neural | `08`–`12` | Spike extraction; prior decoding; brain–behaviour link; trial-level coupling; robustness |
+| Revision | `14`–`27` | Noise ceiling and covariates; genotype with matched experience; neural nulls; movement controls from video; sensory sensitivity; misspecification tests; coupling after movement removal |
+| Checks | `29`–`31` | Ideal-observer scaling, logit covariate, midbrain nuclei; weight-rate bootstrap; leave-one-lab-out sensitivity relation |
+| Figures | `13`, `20`, `24`, `28` | Figure versions v1–v4; `28` builds the current set |
+
+## Quick start
+```bash
+pip install -r requirements.txt
+python scripts/01_download_trials.py --out data
+python scripts/02_fit_behavior.py --trials data/all_trials.parquet --out results
+python scripts/03_summarize.py --results results
+```
+The heavy neural steps run on Kaggle; see `docs/04_kaggle_setup.md`. Figures can be rebuilt from the committed
+results in seconds:
+```bash
+python scripts/28_figures_v4.py --out figures
+```
+Manuscript:
+```bash
+cd paper && pdflatex main && bibtex main && pdflatex main && pdflatex main
+```
+
+## Data
+All data are publicly available from the International Brain Laboratory (https://www.internationalbrainlab.com)
+through `ONE-api` and the public IBL S3 bucket.

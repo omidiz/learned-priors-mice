@@ -1,0 +1,30 @@
+n_per_group: {'wt': 245, 'Cntnap2': 21, 'Shank3': 18, 'Fmr1': 16, 'asd_project_wt': 15}
+median_sessions_per_group: {'Cntnap2': 17.0, 'Fmr1': 19.0, 'Shank3': 15.5, 'asd_project_wt': 24.0, 'wt': 5.0}
+frac_negative_w_s_per_group: {'Cntnap2': 0.86, 'Fmr1': 0.69, 'Shank3': 0.72, 'asd_project_wt': 0.67, 'wt': 0.53}
+asd_axis_cv_auc_mutants_vs_samelab_controls: 0.411
+asd_axis_auc_perm_p: 0.8370814592703648
+asd_axis_coefficients_standardised: {'stim+action:alpha_s': 0.18, 'stim+action:w_s': -0.39, 'stim+action:alpha_a': 0.23, 'stim+action:w_a': -0.34, 'bayes+action:h': 0.31, 'bayes+action:w_b': -0.29, 'bayes+action:alpha_a': -0.42, 'bayes+action:w_a': 0.25}
+asd_score_median_per_group: {'Cntnap2': 0.14, 'Fmr1': 0.06, 'Shank3': 0.12, 'asd_project_wt': -0.15, 'wt': -0.1}
+asd_score_split_half_wt: {'n': 150, 'r': 0.18, 'ci': [0.006, 0.35], 'spearman_brown': 0.305, 'p': 0.028}
+asd_score_split_half_all: {'n': 220, 'r': 0.183, 'ci': [0.053, 0.316], 'spearman_brown': 0.31, 'p': 0.0064}
+frac_wt_above_mutant_25th_percentile: 0.608
+wt_modality: {'stim+action:alpha_s': {'n': 245, 'gmm_bic_k123': [488.0, 438.3, 437.1], 'dip': 0.0449, 'dip_p': 0.0011}, 'stim+action:w_s': {'n': 245, 'gmm_bic_k123': [676.0, 682.1, 660.6], 'dip': 0.0495, 'dip_p': 0.00017}, 'bayes+action:h': {'n': 245, 'gmm_bic_k123': [647.6, -252.0, -320.6], 'dip': 0.1294, 'dip_p': 0.0}, 'action:alpha_a': {'n': 245, 'gmm_bic_k123': [-91.4, -221.9, -209.2], 'dip': 0.0143, 'dip_p': 0.99}, 'asd_score': {'n': 245, 'gmm_bic_k123': [333.8, 305.2, 321.9], 'dip': 0.0123, 'dip_p': 1.0}}
+
+group comparison (medians; p and Cliff's delta):
+             feature     wt  asd_project_wt   Fmr1  Cntnap2  Shank3  p_mut_vs_ctrl  cliff_mut_vs_ctrl  p_mut_vs_wt  cliff_mut_vs_wt  p_ctrl_vs_wt  cliff_ctrl_vs_wt
+ stim+action:alpha_s -0.981          -1.196 -1.219   -1.088  -1.225           0.71               0.06     0.033000            -0.18         0.180             -0.21
+     stim+action:w_s -0.244          -0.732 -0.902   -0.854  -0.875           0.30              -0.18     0.000110            -0.33         0.380             -0.13
+ stim+action:alpha_a -0.637          -0.640 -0.665   -0.699  -0.644           0.86              -0.03     0.030000            -0.19         0.270             -0.17
+     stim+action:w_a  1.726           1.854  1.652    1.907   1.985           0.89               0.03     0.031000             0.19         0.270              0.17
+      bayes+action:h -1.311          -1.816 -1.879   -1.942  -1.752           0.70               0.07     0.270000            -0.09         0.350             -0.14
+    bayes+action:w_b  0.359          -0.328 -0.336   -0.537  -0.217           0.80              -0.04     0.000120            -0.33         0.086             -0.26
+bayes+action:alpha_a -0.614          -0.657 -0.635   -0.681  -0.645           0.98              -0.01     0.038000            -0.18         0.170             -0.21
+    bayes+action:w_a  1.677           1.750  1.541    1.863   1.817           0.85               0.03     0.055000             0.17         0.370              0.14
+    win+lose:alpha_r -0.450          -0.481 -0.405   -0.464  -0.470           1.00              -0.00     0.480000            -0.06         0.710             -0.06
+        win+lose:w_r  1.315           1.181  1.227    1.121   1.212           0.68              -0.07     0.000130            -0.33         0.042             -0.31
+    win+lose:alpha_e -1.023          -0.796 -0.737   -0.906  -1.011           0.16              -0.24     0.580000             0.05         0.120              0.24
+        win+lose:w_e  1.061           0.951  0.913    1.150   1.225           0.17               0.23     0.063000             0.16         0.870             -0.03
+      action:alpha_a -0.556          -0.592 -0.580   -0.609  -0.564           0.70              -0.07     0.074000            -0.15         0.550             -0.09
+          action:w_a  1.691           1.498  1.523    1.640   1.635           0.66               0.08     0.100000            -0.14         0.093             -0.26
+             bayes:h -1.311          -1.311 -1.248   -1.437  -1.121           0.73               0.06     0.051000             0.17         0.440              0.12
+           bayes:w_b  1.710           1.485  1.514    1.118   1.387           0.15              -0.25     0.000006            -0.39         0.190             -0.20

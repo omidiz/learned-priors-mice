@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+% Journal-neutral preprint layout.
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{lineno}
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{../figures/}}
+\onehalfspacing
+\linenumbers
+
+
+\title{Learned priors in mice: stable individual reliance, inverse scaling with sensory
+sensitivity, and choice-predictive midbrain signals}
+\author{Hossein Omidi\\[2pt]
+\small School of Biology, College of Science, University of Tehran, Tehran, Iran\\
+\small Correspondence: \texttt{omidi.hossein@ut.ac.ir}; \texttt{hosseinomidi.cv@gmail.com}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Perceptual decisions combine noisy sensory evidence with expectations learned from the
+environment. Normative theory specifies how an ideal observer should weight such priors, but it
+is unclear whether individual animals differ stably in their use of learned priors, whether
+these differences follow sensory precision, and how they relate to neural activity. We analysed
+4,590 behavioural sessions from 316 mice and 78,193 Neuropixels units from the International
+Brain Laboratory visual decision-making task, in which stimulus probabilities alternate in uncued
+blocks.
+
+Across 245 wild-type mice, the weight placed on the learned prior was a reliable, continuous
+individual trait (split-half reliability 0.76--0.87). It generalised across laboratories and was
+distinct from choice perseveration. Measured in logit space, which avoids a mechanical bias of
+accuracy-based measures, prior weight scaled inversely with sensory sensitivity ($\rho=-0.35$;
+cross-split $\rho=-0.33$). The size of this relation lay within the range predicted for ideal observers that differ only in
+sensory noise, whereas differences in decision noise predicted the opposite sign. Yet more than
+80\% of the variance in prior weight was independent of sensitivity.
+
+In pre-stimulus neural activity, model-simulated null distributions lacked the slow structure of
+real priors and inflated apparent brain-wide decoding. In sessions with decodable prior
+information, the decoded prior predicted upcoming choices beyond a saturated behavioural model and a
+model-misspecification null, even after uninstructed movements were removed. Under the strictest
+controls, the midbrain was the only brain division in which both prior decoding and choice
+coupling survived correction. Single-session neural measures were too unreliable to test
+individual brain--behaviour links.
+
+Prior reliance is thus a stable trait that partly reflects Bayesian reweighting by sensory noise,
+and robust neural prior signals that predict choices are concentrated in the midbrain.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Bayesian observer; individual differences; neural decoding;
+Neuropixels; perceptual decision-making; test--retest reliability
+
+\section{Introduction}
+\input{sections/introduction}
+
+\section{Results}
+\input{sections/results}
+
+\section{Discussion}
+\input{sections/discussion}
+
+\section{Methods}
+\input{sections/methods}
+
+\section*{Data and code availability}
+All data are publicly available from the International Brain Laboratory (IBL) open data
+\citep{ibl2021standardized,ibl2025brainwide}. All analysis code, intermediate results and
+figure scripts are available at \url{https://github.com/omidiz/learned-priors-mice}
+\citep{omidi2026code}.
+
+\section*{Acknowledgements}
+I thank the International Brain Laboratory for making their behavioural, electrophysiological
+and video data openly available.
+
+\section*{Competing interests}
+The author declares no competing interests.
+
+\section*{Funding}
+This work received no specific funding.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\clearpage
+\input{sections/figures}
+
+\end{document}

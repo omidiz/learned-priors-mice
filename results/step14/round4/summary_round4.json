@@ -1,0 +1,452 @@
+{
+  "A_mice": {
+    "n": 207,
+    "all_sessions": {
+      "slope": -0.113,
+      "ci": [
+        -0.162,
+        -0.064
+      ]
+    },
+    "cross_split_mean_slope": -0.109,
+    "log_s_half_reliability": 0.677,
+    "cross_split_corrected": -0.162,
+    "logit_s_range_5_95": [
+      0.28,
+      2.09
+    ]
+  },
+  "A_ideal_observer": {
+    "sensory_noise_only_beta_0.5": {
+      "s_range": [
+        0.06,
+        1.16
+      ],
+      "w_range": [
+        0.63,
+        0.68
+      ],
+      "slope": -0.027
+    },
+    "sensory_noise_only_beta_1.0": {
+      "s_range": [
+        0.2,
+        1.91
+      ],
+      "w_range": [
+        1.1,
+        1.22
+      ],
+      "slope": -0.046
+    },
+    "sensory_noise_only_beta_2.0": {
+      "s_range": [
+        0.34,
+        2.71
+      ],
+      "w_range": [
+        1.67,
+        2.09
+      ],
+      "slope": -0.113
+    },
+    "sensory_noise_only_beta_inf": {
+      "s_range": [
+        0.61,
+        3.31
+      ],
+      "w_range": [
+        2.21,
+        3.3
+      ],
+      "slope": -0.242
+    },
+    "decision_noise_only_sigma_0.15": {
+      "slope": 0.912
+    }
+  },
+  "B_reliability_w_r": {
+    "raw": {
+      "n": 149,
+      "r": 0.711,
+      "ci": [
+        0.605,
+        0.794
+      ],
+      "spearman_brown": 0.831,
+      "p": 3.1e-24
+    },
+    "all_covariates_raw_accuracy_v3": {
+      "n": 149,
+      "r": 0.672,
+      "ci": [
+        0.563,
+        0.761
+      ],
+      "spearman_brown": 0.804,
+      "p": 6.7e-21
+    },
+    "all_covariates_logit_sensitivity": {
+      "n": 149,
+      "r": 0.614,
+      "ci": [
+        0.491,
+        0.721
+      ],
+      "spearman_brown": 0.761,
+      "p": 8.8e-17
+    }
+  },
+  "B_all_models_logit_covariates": {
+    "w_r (win+lose)": {
+      "n": 149,
+      "r": 0.614,
+      "ci": [
+        0.482,
+        0.721
+      ],
+      "spearman_brown": 0.761,
+      "p": 8.8e-17
+    },
+    "w_a (action)": {
+      "n": 149,
+      "r": 0.421,
+      "ci": [
+        0.263,
+        0.558
+      ],
+      "spearman_brown": 0.593,
+      "p": 8.8e-08
+    },
+    "w_b (bayes+action)": {
+      "n": 149,
+      "r": 0.468,
+      "ci": [
+        0.325,
+        0.592
+      ],
+      "spearman_brown": 0.638,
+      "p": 1.7e-09
+    },
+    "w_b (bayes)": {
+      "n": 149,
+      "r": 0.647,
+      "ci": [
+        0.526,
+        0.741
+      ],
+      "spearman_brown": 0.786,
+      "p": 5e-19
+    }
+  },
+  "C_midbrain_nuclei": {
+    "MRN": {
+      "units": 2627,
+      "unit_share": 0.3,
+      "sessions": 100,
+      "mice": 65,
+      "z_prior": {
+        "mean": 0.69,
+        "p": 2.7e-05,
+        "mice": 65
+      },
+      "z_prior_perm": {
+        "mean": 0.09,
+        "p": 0.47,
+        "mice": 63
+      }
+    },
+    "SCm": {
+      "units": 1636,
+      "unit_share": 0.187,
+      "sessions": 54,
+      "mice": 36,
+      "z_prior": {
+        "mean": 1.02,
+        "p": 0.014,
+        "mice": 36
+      },
+      "z_prior_perm": {
+        "mean": 0.29,
+        "p": 0.14,
+        "mice": 35
+      }
+    },
+    "APN": {
+      "units": 1562,
+      "unit_share": 0.178,
+      "sessions": 50,
+      "mice": 40,
+      "z_prior": {
+        "mean": 0.83,
+        "p": 0.00027,
+        "mice": 40
+      },
+      "z_prior_perm": {
+        "mean": 0.4,
+        "p": 0.016,
+        "mice": 39
+      }
+    },
+    "PAG": {
+      "units": 705,
+      "unit_share": 0.081,
+      "sessions": 38,
+      "mice": 27,
+      "z_prior": {
+        "mean": 0.35,
+        "p": 0.047,
+        "mice": 27
+      },
+      "z_prior_perm": {
+        "mean": -0.14,
+        "p": 0.55,
+        "mice": 26
+      }
+    },
+    "IC": {
+      "units": 438,
+      "unit_share": 0.05,
+      "sessions": 18,
+      "mice": 16,
+      "z_prior": {
+        "mean": 0.48,
+        "p": 0.17,
+        "mice": 16
+      },
+      "z_prior_perm": {
+        "mean": 0.1,
+        "p": 0.71,
+        "mice": 16
+      }
+    },
+    "RN": {
+      "units": 404,
+      "unit_share": 0.046,
+      "sessions": 18,
+      "mice": 18,
+      "z_prior": {
+        "mean": 0.36,
+        "p": 0.16,
+        "mice": 18
+      },
+      "z_prior_perm": {
+        "mean": 0.2,
+        "p": 0.44,
+        "mice": 16
+      }
+    },
+    "PPN": {
+      "units": 355,
+      "unit_share": 0.041,
+      "sessions": 14,
+      "mice": 11,
+      "z_prior": {
+        "mean": 0.82,
+        "p": 0.17,
+        "mice": 11
+      },
+      "z_prior_perm": {
+        "mean": 0.08,
+        "p": 0.77,
+        "mice": 11
+      }
+    },
+    "SCs": {
+      "units": 167,
+      "unit_share": 0.019,
+      "sessions": 14,
+      "mice": 11,
+      "z_prior": {
+        "mean": 0.29,
+        "p": 0.36,
+        "mice": 11
+      },
+      "z_prior_perm": {
+        "mean": -0.38,
+        "p": 0.49,
+        "mice": 10
+      }
+    },
+    "SNr": {
+      "units": 139,
+      "unit_share": 0.016,
+      "sessions": 11,
+      "mice": 10,
+      "z_prior": {
+        "mean": 3.12,
+        "p": 0.043,
+        "mice": 10
+      },
+      "z_prior_perm": {
+        "mean": 1.4,
+        "p": 0.02,
+        "mice": 9
+      }
+    },
+    "CUN": {
+      "units": 95,
+      "unit_share": 0.011,
+      "sessions": 8,
+      "mice": 8,
+      "z_prior": {
+        "mean": 0.44,
+        "p": 0.3,
+        "mice": 8
+      },
+      "z_prior_perm": {
+        "mean": 0.09,
+        "p": 0.83,
+        "mice": 8
+      }
+    },
+    "CLI": {
+      "units": 89,
+      "unit_share": 0.01,
+      "sessions": 6,
+      "mice": 6,
+      "z_prior": {
+        "mean": 0.22,
+        "p": 0.21,
+        "mice": 6
+      },
+      "z_prior_perm": {
+        "mean": 0.1,
+        "p": 0.65,
+        "mice": 5
+      }
+    },
+    "NOT": {
+      "units": 64,
+      "unit_share": 0.007,
+      "sessions": 9,
+      "mice": 9,
+      "z_prior": {
+        "mean": -0.11,
+        "p": 0.82,
+        "mice": 9
+      },
+      "z_prior_perm": {
+        "mean": -0.21,
+        "p": 0.72,
+        "mice": 9
+      }
+    },
+    "NPC": {
+      "units": 58,
+      "unit_share": 0.007,
+      "sessions": 5,
+      "mice": 5,
+      "z_prior": {
+        "mean": 0.85,
+        "p": 0.27,
+        "mice": 5
+      }
+    },
+    "RR": {
+      "units": 58,
+      "unit_share": 0.007,
+      "sessions": 5,
+      "mice": 3
+    },
+    "PPT": {
+      "units": 57,
+      "unit_share": 0.007,
+      "sessions": 6,
+      "mice": 5,
+      "z_prior": {
+        "mean": 0.39,
+        "p": 0.22,
+        "mice": 5
+      },
+      "z_prior_perm": {
+        "mean": 0.23,
+        "p": 0.37,
+        "mice": 5
+      }
+    },
+    "SAG": {
+      "units": 48,
+      "unit_share": 0.005,
+      "sessions": 3,
+      "mice": 3
+    },
+    "DR": {
+      "units": 42,
+      "unit_share": 0.005,
+      "sessions": 2,
+      "mice": 2
+    },
+    "RPF": {
+      "units": 42,
+      "unit_share": 0.005,
+      "sessions": 4,
+      "mice": 3
+    },
+    "OP": {
+      "units": 39,
+      "unit_share": 0.004,
+      "sessions": 5,
+      "mice": 5,
+      "z_prior": {
+        "mean": 0.6,
+        "p": 0.06,
+        "mice": 5
+      }
+    },
+    "SNc": {
+      "units": 26,
+      "unit_share": 0.003,
+      "sessions": 2,
+      "mice": 2
+    },
+    "NB": {
+      "units": 21,
+      "unit_share": 0.002,
+      "sessions": 2,
+      "mice": 2
+    },
+    "AT": {
+      "units": 19,
+      "unit_share": 0.002,
+      "sessions": 1,
+      "mice": 1
+    },
+    "IF": {
+      "units": 18,
+      "unit_share": 0.002,
+      "sessions": 1,
+      "mice": 1
+    },
+    "PBG": {
+      "units": 12,
+      "unit_share": 0.001,
+      "sessions": 2,
+      "mice": 2
+    },
+    "RL": {
+      "units": 12,
+      "unit_share": 0.001,
+      "sessions": 1,
+      "mice": 1
+    },
+    "IPN": {
+      "units": 9,
+      "unit_share": 0.001,
+      "sessions": 1,
+      "mice": 1
+    },
+    "VTN": {
+      "units": 7,
+      "unit_share": 0.001,
+      "sessions": 1,
+      "mice": 1
+    },
+    "DT": {
+      "units": 5,
+      "unit_share": 0.001,
+      "sessions": 1,
+      "mice": 1
+    }
+  }
+}

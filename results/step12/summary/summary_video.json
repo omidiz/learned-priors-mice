@@ -1,0 +1,337 @@
+{
+  "n_sessions_with_video": 473,
+  "n_mice": 145,
+  "movement_r2_of_neural_activity_median": 0.105,
+  "all_sessions": {
+    "wz_zero": {
+      "sessions_mean": 0.083,
+      "sessions_p": 0.089,
+      "mice": 145,
+      "mice_mean": 0.016,
+      "mice_p": 0.81
+    },
+    "wz_low6": {
+      "sessions_mean": 0.191,
+      "sessions_p": 3.4e-05,
+      "mice": 145,
+      "mice_mean": 0.161,
+      "mice_p": 0.0076
+    },
+    "wz_high": {
+      "sessions_mean": 0.165,
+      "sessions_p": 0.00026,
+      "mice": 145,
+      "mice_mean": 0.185,
+      "mice_p": 0.00079
+    },
+    "dP_zero": {
+      "sessions_mean": 0.004,
+      "sessions_p": 0.4,
+      "mice": 145,
+      "mice_mean": -0.003,
+      "mice_p": 0.66
+    },
+    "dP_low6": {
+      "sessions_mean": 0.012,
+      "sessions_p": 0.00081,
+      "mice": 145,
+      "mice_mean": 0.01,
+      "mice_p": 0.043
+    },
+    "wald_z_low": {
+      "sessions_mean": 0.198,
+      "sessions_p": 0.00013,
+      "mice": 145,
+      "mice_mean": 0.137,
+      "mice_p": 0.045
+    },
+    "wz_zero_move": {
+      "sessions_mean": 0.076,
+      "sessions_p": 0.1,
+      "mice": 145,
+      "mice_mean": 0.008,
+      "mice_p": 0.89
+    },
+    "wz_low6_move": {
+      "sessions_mean": 0.164,
+      "sessions_p": 0.00027,
+      "mice": 145,
+      "mice_mean": 0.144,
+      "mice_p": 0.012
+    },
+    "wz_high_move": {
+      "sessions_mean": 0.115,
+      "sessions_p": 0.0068,
+      "mice": 145,
+      "mice_mean": 0.137,
+      "mice_p": 0.0071
+    },
+    "dP_zero_move": {
+      "sessions_mean": 0.003,
+      "sessions_p": 0.48,
+      "mice": 145,
+      "mice_mean": -0.004,
+      "mice_p": 0.54
+    },
+    "dP_low6_move": {
+      "sessions_mean": 0.01,
+      "sessions_p": 0.004,
+      "mice": 145,
+      "mice_mean": 0.009,
+      "mice_p": 0.067
+    },
+    "wz_zero_moveres": {
+      "sessions_mean": -0.033,
+      "sessions_p": 0.46,
+      "mice": 145,
+      "mice_mean": -0.092,
+      "mice_p": 0.13
+    },
+    "wz_low6_moveres": {
+      "sessions_mean": 0.101,
+      "sessions_p": 0.023,
+      "mice": 145,
+      "mice_mean": 0.117,
+      "mice_p": 0.046
+    },
+    "wz_high_moveres": {
+      "sessions_mean": 0.116,
+      "sessions_p": 0.0043,
+      "mice": 145,
+      "mice_mean": 0.122,
+      "mice_p": 0.011
+    },
+    "dP_zero_moveres": {
+      "sessions_mean": -0.007,
+      "sessions_p": 0.12,
+      "mice": 145,
+      "mice_mean": -0.013,
+      "mice_p": 0.031
+    },
+    "dP_low6_moveres": {
+      "sessions_mean": 0.003,
+      "sessions_p": 0.38,
+      "mice": 145,
+      "mice_mean": 0.003,
+      "mice_p": 0.5
+    },
+    "wald_z_low_moveres": {
+      "sessions_mean": 0.063,
+      "sessions_p": 0.18,
+      "mice": 145,
+      "mice_mean": 0.047,
+      "mice_p": 0.44
+    },
+    "z_prior": {
+      "sessions_mean": 0.818,
+      "sessions_p": 4.7e-25,
+      "mice": 145,
+      "mice_mean": 0.821,
+      "mice_p": 2.3e-11
+    },
+    "z_prior_moveres": {
+      "sessions_mean": 0.365,
+      "sessions_p": 8.9e-06,
+      "mice": 145,
+      "mice_mean": 0.32,
+      "mice_p": 0.0017
+    }
+  },
+  "prior_decodable": {
+    "wz_zero": {
+      "sessions_mean": 0.489,
+      "sessions_p": 3.6e-06,
+      "mice": 77,
+      "mice_mean": 0.441,
+      "mice_p": 0.00021
+    },
+    "wz_low6": {
+      "sessions_mean": 0.436,
+      "sessions_p": 7.2e-06,
+      "mice": 77,
+      "mice_mean": 0.454,
+      "mice_p": 0.00011
+    },
+    "wz_high": {
+      "sessions_mean": 0.33,
+      "sessions_p": 0.0011,
+      "mice": 77,
+      "mice_mean": 0.38,
+      "mice_p": 0.0022
+    },
+    "dP_zero": {
+      "sessions_mean": 0.046,
+      "sessions_p": 2.5e-06,
+      "mice": 77,
+      "mice_mean": 0.042,
+      "mice_p": 3.4e-05
+    },
+    "dP_low6": {
+      "sessions_mean": 0.031,
+      "sessions_p": 1.1e-05,
+      "mice": 77,
+      "mice_mean": 0.032,
+      "mice_p": 0.0001
+    },
+    "wald_z_low": {
+      "sessions_mean": 0.635,
+      "sessions_p": 4.1e-08,
+      "mice": 77,
+      "mice_mean": 0.615,
+      "mice_p": 1.4e-05
+    },
+    "wz_zero_move": {
+      "sessions_mean": 0.506,
+      "sessions_p": 2.5e-07,
+      "mice": 77,
+      "mice_mean": 0.452,
+      "mice_p": 5.8e-05
+    },
+    "wz_low6_move": {
+      "sessions_mean": 0.438,
+      "sessions_p": 2.5e-06,
+      "mice": 77,
+      "mice_mean": 0.452,
+      "mice_p": 6e-05
+    },
+    "wz_high_move": {
+      "sessions_mean": 0.276,
+      "sessions_p": 0.0031,
+      "mice": 77,
+      "mice_mean": 0.323,
+      "mice_p": 0.0047
+    },
+    "dP_zero_move": {
+      "sessions_mean": 0.047,
+      "sessions_p": 2.8e-07,
+      "mice": 77,
+      "mice_mean": 0.042,
+      "mice_p": 1.2e-05
+    },
+    "dP_low6_move": {
+      "sessions_mean": 0.032,
+      "sessions_p": 3.8e-06,
+      "mice": 77,
+      "mice_mean": 0.033,
+      "mice_p": 5e-05
+    },
+    "wz_zero_moveres": {
+      "sessions_mean": 0.198,
+      "sessions_p": 0.022,
+      "mice": 77,
+      "mice_mean": 0.213,
+      "mice_p": 0.023
+    },
+    "wz_low6_moveres": {
+      "sessions_mean": 0.267,
+      "sessions_p": 0.0037,
+      "mice": 77,
+      "mice_mean": 0.279,
+      "mice_p": 0.011
+    },
+    "wz_high_moveres": {
+      "sessions_mean": 0.228,
+      "sessions_p": 0.0096,
+      "mice": 77,
+      "mice_mean": 0.24,
+      "mice_p": 0.026
+    },
+    "dP_zero_moveres": {
+      "sessions_mean": 0.018,
+      "sessions_p": 0.036,
+      "mice": 77,
+      "mice_mean": 0.02,
+      "mice_p": 0.016
+    },
+    "dP_low6_moveres": {
+      "sessions_mean": 0.018,
+      "sessions_p": 0.013,
+      "mice": 77,
+      "mice_mean": 0.019,
+      "mice_p": 0.044
+    },
+    "wald_z_low_moveres": {
+      "sessions_mean": 0.318,
+      "sessions_p": 0.00075,
+      "mice": 77,
+      "mice_mean": 0.349,
+      "mice_p": 0.0016
+    },
+    "z_prior": {
+      "sessions_mean": 2.625,
+      "sessions_p": 5e-36,
+      "mice": 77,
+      "mice_mean": 2.631,
+      "mice_p": 1.5e-24
+    },
+    "z_prior_moveres": {
+      "sessions_mean": 1.483,
+      "sessions_p": 1.3e-11,
+      "mice": 77,
+      "mice_mean": 1.447,
+      "mice_p": 1.4e-07
+    }
+  },
+  "cosmos_prior_decoding_mouse_level": {
+    "CB": {
+      "z_prior": 0.631,
+      "p": 0.004,
+      "z_prior_moveres": 0.404,
+      "p_moveres": 0.044
+    },
+    "CNU": {
+      "z_prior": 0.47,
+      "p": 0.0012,
+      "z_prior_moveres": 0.272,
+      "p_moveres": 0.071
+    },
+    "CTXsp": {
+      "z_prior": 0.461,
+      "p": 0.015,
+      "z_prior_moveres": 0.165,
+      "p_moveres": 0.26
+    },
+    "HB": {
+      "z_prior": 0.544,
+      "p": 0.0011,
+      "z_prior_moveres": 0.454,
+      "p_moveres": 0.0058
+    },
+    "HPF": {
+      "z_prior": 0.341,
+      "p": 2.6e-05,
+      "z_prior_moveres": 0.152,
+      "p_moveres": 0.095
+    },
+    "HY": {
+      "z_prior": 0.433,
+      "p": 0.00045,
+      "z_prior_moveres": 0.366,
+      "p_moveres": 0.0011
+    },
+    "Isocortex": {
+      "z_prior": 0.633,
+      "p": 1.1e-10,
+      "z_prior_moveres": 0.301,
+      "p_moveres": 0.0041
+    },
+    "MB": {
+      "z_prior": 1.102,
+      "p": 4e-06,
+      "z_prior_moveres": 0.751,
+      "p_moveres": 2.9e-05
+    },
+    "OLF": {
+      "z_prior": 0.386,
+      "p": 0.01,
+      "z_prior_moveres": -0.026,
+      "p_moveres": 0.91
+    },
+    "TH": {
+      "z_prior": 0.623,
+      "p": 8.8e-09,
+      "z_prior_moveres": 0.389,
+      "p_moveres": 0.00043
+    }
+  }
+}

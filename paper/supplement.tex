@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{../figures/}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\title{Supplementary Material\\[4pt]\large Learned priors in mice: stable individual reliance, inverse
+scaling with sensory sensitivity, and choice-predictive midbrain signals}
+\author{Hossein Omidi}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{Supplementary Table S1. Sessions missing from the public release}
+Of 5,756 listed sessions of the biased task variants, 439 could not be analysed: 396 were not
+available on the public server and 43 had no trial data. The combined trial table held three
+further sessions fewer than the download log reported as successful; these were treated as
+missing. Missing sessions were concentrated in two laboratories, mostly from one unpublished
+project. Leave-one-laboratory-out analyses showed that neither the reliability of the prior weight
+($w_r$: 0.80--0.85) nor its relation with logit sensory sensitivity ($\rho$ from $-0.28$ to
+$-0.38$) depended on any single laboratory.
+
+\begin{table}[h]
+\centering\small
+\caption{Listed and missing sessions by laboratory.}
+\begin{tabular}{lrrrrr}
+\toprule
+Laboratory & Sessions & Missing & Fraction & Mice & Mice affected \\
+\midrule
+angelakilab & 2,310 & 10 & 0.004 & 101 & 7 \\
+churchlandlab & 551 & 0 & 0.000 & 41 & 0 \\
+churchlandlab\_ucla & 61 & 2 & 0.033 & 27 & 2 \\
+cortexlab & 453 & 6 & 0.013 & 31 & 4 \\
+danlab & 259 & 0 & 0.000 & 15 & 0 \\
+hausserlab & 62 & 0 & 0.000 & 11 & 0 \\
+hoferlab & 400 & 214 & 0.535 & 30 & 20 \\
+mainenlab & 437 & 1 & 0.002 & 29 & 1 \\
+mrsicflogellab & 391 & 202 & 0.517 & 32 & 18 \\
+steinmetzlab & 32 & 0 & 0.000 & 9 & 0 \\
+wittenlab & 583 & 3 & 0.005 & 27 & 3 \\
+zadorlab & 217 & 1 & 0.005 & 15 & 1 \\
+\midrule
+Total & 5,756 & 439 & 0.076 & 368 & 56 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Supplementary Note 1. Reanalysis of autism-model lines}
+\paragraph{Animals.} The public data include an autism-model project with \textit{Fmr1},
+\textit{Cntnap2} and \textit{Shank3B} mutants and same-laboratory C57BL/6J controls
+\citep{noel2025autism}. After behavioural quality control the project contributed 71 mice: 55
+mutants, 15 controls and one mouse of unrecorded genotype. The analyses below use the 54
+mutants with at least four good biased sessions (\textit{Fmr1} 16, \textit{Cntnap2} 20,
+\textit{Shank3B} 18) and the 15 controls.
+
+\paragraph{Matching experience.} Group comparisons of prior-use parameters are confounded by
+the amount of training, because parameters change with experience and the groups differed in
+training history. We therefore fitted models on windows of four good biased sessions that
+equalise the amount of data:
+\begin{itemize}
+  \item the first four sessions (matched early experience);
+  \item sessions five to eight (matched later experience);
+  \item the last four sessions (matched data, unmatched experience);
+  \item four random sessions.
+\end{itemize}
+Training experience was the number of sessions of any task, including training stages, before
+each session. In the first window, mean experience was 24.5 sessions for controls and 26.1--28.5
+for the mutant lines (Fig.~\ref{fig:s2}A).
+
+\paragraph{Measures and statistics.} In each window we compared eight measures with controls:
+\begin{itemize}
+  \item the weight and rate (or hazard rate) of the choice and Bayes models, and the win weight
+        and rate of the \emph{win+lose} model;
+  \item the model-free bias shift at 0\% contrast, $P(\text{left}\mid 0\%,\ \text{left block}) -
+        P(\text{left}\mid 0\%,\ \text{right block})$;
+  \item the speed of switching after block changes.
+\end{itemize}
+Comparisons were made for each line and for all mutants pooled. We report Hedges' $g$ with
+bootstrap 95\% confidence intervals and two-sided permutation $p$-values, and applied BH-FDR
+correction across all 128 tests. A cross-validated classifier (mutants versus controls, using
+all measures) was evaluated by its area under the curve (AUC), with bootstrap confidence
+intervals and permutation $p$-values. The bias shift at 0\% contrast was then examined as a targeted
+measure, because it is the model-free analogue of the blunted prior updating reported by
+\citet{noel2025autism}. It was chosen after the exploratory battery had been run.
+
+\paragraph{Results.} With experience matched, no effect survived FDR correction across the 128
+tests (Fig.~\ref{fig:s2}B). Classifier AUC did not differ from chance in any window: first four
+0.61 [0.46, 0.76], $p=0.10$; sessions five to eight 0.49 [0.31, 0.66]; random 0.54 [0.40,
+0.68]; last four 0.46 [0.29, 0.64].
+
+For the targeted measure, pooled mutants showed a smaller bias shift than controls in the first
+window: Hedges' $g=-0.77$ [$-1.55$, $-0.11$], two-sided permutation $p=0.011$. The individual
+lines gave:
+\begin{itemize}
+  \item \textit{Fmr1}: $g=-0.61$, $p=0.088$;
+  \item \textit{Cntnap2}: $g=-0.75$, $p=0.031$;
+  \item \textit{Shank3B}: $g=-0.72$, $p=0.044$.
+\end{itemize}
+The point estimate was negative in all 12 line-by-window combinations. It was smaller in later
+windows (pooled: sessions five to eight $-0.21$; last four $-0.34$; random $-0.53$).
+
+Ten of the 128 tests were nominally significant ($p<0.05$; about six expected by chance). The
+strongest was a lower choice-trace update rate in \textit{Shank3B} mice in the first window
+($g=-1.04$, $p=0.003$, $q=0.44$), together with a higher choice-trace weight ($g=0.92$,
+$p=0.009$, $q=0.49$).
+
+\paragraph{Interpretation.} The direction of the targeted effect agrees with the blunted prior
+updating reported by \citet{noel2025autism}, and the effect is strongest early in training. With 15
+controls, however, the minimal detectable effect at 80\% power is about $d=0.8$ for all mutants
+pooled and $d=1.0$ for a single line. These data are consistent with the earlier report but cannot
+confirm it strongly. The comparison also shows that the amount of training must be matched,
+because it changes prior-use parameters on its own.
+
+\clearpage
+\section*{Supplementary Figures}
+\begin{figure}[h]
+\centering\includegraphics[width=\textwidth]{figS1_recovery.pdf}
+\caption{\textbf{Model and parameter recovery.} Choices were simulated from each mouse's fitted
+model on its own trial sequence, with the generating model cycled across mice, and refitted with
+all models. Left: fraction of simulations in which each model (columns) was selected by cross-validation
+for each generating model (rows).
+Right: Spearman correlation between generating and recovered parameters, using all sessions or
+only four sessions per mouse. For \emph{win+lose}, simulated outcomes followed the simulated
+choices.}
+\label{fig:s1}
+\end{figure}
+
+\begin{figure}[h]
+\centering\includegraphics[width=\textwidth]{figS2_genotype.pdf}
+\caption{\textbf{Autism-model lines with matched training experience.}
+(A) Training experience (prior sessions of any task) in the first four biased sessions, per
+mouse; bars show medians. (B) Hedges' $g$ ($\pm$ bootstrap 95\% CI) of each line versus
+same-laboratory controls in the first experience-matched window, for five measures; no effect
+survives FDR correction across 128 tests. (C) Cross-validated classifier AUC for mutants versus
+controls in each window ($\pm$ bootstrap 95\% CI); dashed line, chance.}
+\label{fig:s2}
+\end{figure}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

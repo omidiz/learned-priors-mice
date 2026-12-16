@@ -1,0 +1,180 @@
+{
+  "n_sessions": 473,
+  "n_mice": 145,
+  "all_units_low_contrast": {
+    "n": 473,
+    "mean_z": 0.215,
+    "t_p": 3.3e-05,
+    "wilcoxon_p": 0.00057,
+    "frac_z_gt_1.96": 0.061,
+    "frac_z_lt_-1.96": 0.013
+  },
+  "all_units_high_contrast": {
+    "n": 473,
+    "mean_z": 0.171,
+    "t_p": 0.00016,
+    "wilcoxon_p": 0.002,
+    "frac_z_gt_1.96": 0.051,
+    "frac_z_lt_-1.96": 0.004
+  },
+  "all_units_low_minus_high_wilcoxon_p": 0.65,
+  "all_units_prior_decodable_sessions_low": {
+    "n": 128,
+    "mean_z": 0.676,
+    "t_p": 5.8e-09,
+    "wilcoxon_p": 4.6e-08,
+    "frac_z_gt_1.96": 0.133,
+    "frac_z_lt_-1.96": 0.008
+  },
+  "all_units_prior_decodable_sessions_high": {
+    "n": 128,
+    "mean_z": 0.331,
+    "t_p": 0.0009,
+    "wilcoxon_p": 0.0019,
+    "frac_z_gt_1.96": 0.078,
+    "frac_z_lt_-1.96": 0.008
+  },
+  "all_units_pseudo_null_low": {
+    "n": 473,
+    "mean_z": 0.134,
+    "t_p": 0.0088,
+    "wilcoxon_p": 0.019,
+    "frac_z_gt_1.96": 0.049,
+    "frac_z_lt_-1.96": 0.03
+  },
+  "cosmos_regions_tested": 10,
+  "cosmos_regions_q05_positive": [
+    "MB"
+  ],
+  "cosmos_regions_q05_negative": [
+    "HPF",
+    "OLF"
+  ],
+  "cosmos_top10": {
+    "HPF": {
+      "n": 213,
+      "stouffer_low": -3.533,
+      "p_low": 0.0004,
+      "q_low": 0.0041
+    },
+    "MB": {
+      "n": 163,
+      "stouffer_low": 2.581,
+      "p_low": 0.0099,
+      "q_low": 0.0442
+    },
+    "OLF": {
+      "n": 64,
+      "stouffer_low": -2.4768,
+      "p_low": 0.0133,
+      "q_low": 0.0442
+    },
+    "HB": {
+      "n": 119,
+      "stouffer_low": 2.0249,
+      "p_low": 0.0429,
+      "q_low": 0.1072
+    },
+    "CTXsp": {
+      "n": 44,
+      "stouffer_low": -1.1822,
+      "p_low": 0.2371,
+      "q_low": 0.4743
+    },
+    "TH": {
+      "n": 173,
+      "stouffer_low": 1.0688,
+      "p_low": 0.2852,
+      "q_low": 0.4753
+    },
+    "CB": {
+      "n": 89,
+      "stouffer_low": 0.8568,
+      "p_low": 0.3915,
+      "q_low": 0.4922
+    },
+    "Isocortex": {
+      "n": 271,
+      "stouffer_low": 0.8528,
+      "p_low": 0.3938,
+      "q_low": 0.4922
+    },
+    "CNU": {
+      "n": 113,
+      "stouffer_low": 0.3677,
+      "p_low": 0.7131,
+      "q_low": 0.7923
+    },
+    "HY": {
+      "n": 53,
+      "stouffer_low": -0.192,
+      "p_low": 0.8478,
+      "q_low": 0.8478
+    }
+  },
+  "beryl_regions_tested": 151,
+  "beryl_regions_q05_positive": [],
+  "beryl_regions_q05_negative": [],
+  "beryl_top10": {
+    "CA1": {
+      "n": 103,
+      "stouffer_low": -3.0348,
+      "p_low": 0.0024,
+      "q_low": 0.3634
+    },
+    "BLA": {
+      "n": 10,
+      "stouffer_low": -2.7515,
+      "p_low": 0.0059,
+      "q_low": 0.4108
+    },
+    "MEA": {
+      "n": 9,
+      "stouffer_low": -2.6453,
+      "p_low": 0.0082,
+      "q_low": 0.4108
+    },
+    "BST": {
+      "n": 14,
+      "stouffer_low": -2.5377,
+      "p_low": 0.0112,
+      "q_low": 0.4212
+    },
+    "GPe": {
+      "n": 11,
+      "stouffer_low": 2.437,
+      "p_low": 0.0148,
+      "q_low": 0.4473
+    },
+    "PL": {
+      "n": 14,
+      "stouffer_low": 2.2827,
+      "p_low": 0.0225,
+      "q_low": 0.565
+    },
+    "ORBvl": {
+      "n": 8,
+      "stouffer_low": 2.0788,
+      "p_low": 0.0376,
+      "q_low": 0.8118
+    },
+    "RT": {
+      "n": 20,
+      "stouffer_low": 1.9483,
+      "p_low": 0.0514,
+      "q_low": 0.8234
+    },
+    "LSv": {
+      "n": 12,
+      "stouffer_low": -1.918,
+      "p_low": 0.0551,
+      "q_low": 0.8234
+    },
+    "POST": {
+      "n": 15,
+      "stouffer_low": -1.8866,
+      "p_low": 0.0592,
+      "q_low": 0.8234
+    }
+  }
+}

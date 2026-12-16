@@ -1,0 +1,194 @@
+{
+ "s_logit": {
+  "all_labs": {
+   "n": 207,
+   "raw": -0.347,
+   "partial": -0.415,
+   "cross_split": -0.334
+  },
+  "leave_one_lab_out_range": {
+   "raw": [
+    -0.378,
+    -0.276
+   ],
+   "partial": [
+    -0.456,
+    -0.331
+   ],
+   "cross_split": [
+    -0.382,
+    -0.248
+   ]
+  },
+  "leave_one_lab_out": {
+   "angelakilab": {
+    "n": 182,
+    "raw": -0.276,
+    "partial": -0.331,
+    "cross_split": -0.248
+   },
+   "churchlandlab": {
+    "n": 174,
+    "raw": -0.37,
+    "partial": -0.418,
+    "cross_split": -0.32
+   },
+   "churchlandlab_ucla": {
+    "n": 192,
+    "raw": -0.351,
+    "partial": -0.456,
+    "cross_split": -0.378
+   },
+   "cortexlab": {
+    "n": 184,
+    "raw": -0.329,
+    "partial": -0.401,
+    "cross_split": -0.323
+   },
+   "danlab": {
+    "n": 192,
+    "raw": -0.365,
+    "partial": -0.444,
+    "cross_split": -0.365
+   },
+   "hausserlab": {
+    "n": 198,
+    "raw": -0.352,
+    "partial": -0.421,
+    "cross_split": -0.325
+   },
+   "hoferlab": {
+    "n": 197,
+    "raw": -0.357,
+    "partial": -0.42,
+    "cross_split": -0.337
+   },
+   "mainenlab": {
+    "n": 183,
+    "raw": -0.355,
+    "partial": -0.401,
+    "cross_split": -0.324
+   },
+   "mrsicflogellab": {
+    "n": 193,
+    "raw": -0.364,
+    "partial": -0.453,
+    "cross_split": -0.382
+   },
+   "steinmetzlab": {
+    "n": 199,
+    "raw": -0.323,
+    "partial": -0.385,
+    "cross_split": -0.319
+   },
+   "wittenlab": {
+    "n": 190,
+    "raw": -0.378,
+    "partial": -0.41,
+    "cross_split": -0.342
+   },
+   "zadorlab": {
+    "n": 193,
+    "raw": -0.334,
+    "partial": -0.41,
+    "cross_split": -0.316
+   }
+  }
+ },
+ "s_unbiased": {
+  "all_labs": {
+   "n": 207,
+   "raw": -0.269,
+   "partial": -0.324,
+   "cross_split": -0.233
+  },
+  "leave_one_lab_out_range": {
+   "raw": [
+    -0.307,
+    -0.221
+   ],
+   "partial": [
+    -0.379,
+    -0.291
+   ],
+   "cross_split": [
+    -0.28,
+    -0.198
+   ]
+  },
+  "leave_one_lab_out": {
+   "angelakilab": {
+    "n": 182,
+    "raw": -0.221,
+    "partial": -0.291,
+    "cross_split": -0.2
+   },
+   "churchlandlab": {
+    "n": 174,
+    "raw": -0.268,
+    "partial": -0.308,
+    "cross_split": -0.198
+   },
+   "churchlandlab_ucla": {
+    "n": 192,
+    "raw": -0.259,
+    "partial": -0.344,
+    "cross_split": -0.258
+   },
+   "cortexlab": {
+    "n": 184,
+    "raw": -0.264,
+    "partial": -0.318,
+    "cross_split": -0.226
+   },
+   "danlab": {
+    "n": 192,
+    "raw": -0.307,
+    "partial": -0.379,
+    "cross_split": -0.28
+   },
+   "hausserlab": {
+    "n": 198,
+    "raw": -0.276,
+    "partial": -0.337,
+    "cross_split": -0.244
+   },
+   "hoferlab": {
+    "n": 197,
+    "raw": -0.28,
+    "partial": -0.325,
+    "cross_split": -0.235
+   },
+   "mainenlab": {
+    "n": 183,
+    "raw": -0.253,
+    "partial": -0.298,
+    "cross_split": -0.202
+   },
+   "mrsicflogellab": {
+    "n": 193,
+    "raw": -0.276,
+    "partial": -0.329,
+    "cross_split": -0.254
+   },
+   "steinmetzlab": {
+    "n": 199,
+    "raw": -0.255,
+    "partial": -0.295,
+    "cross_split": -0.223
+   },
+   "wittenlab": {
+    "n": 190,
+    "raw": -0.299,
+    "partial": -0.307,
+    "cross_split": -0.226
+   },
+   "zadorlab": {
+    "n": 193,
+    "raw": -0.257,
+    "partial": -0.329,
+    "cross_split": -0.225
+   }
+  }
+ }
+}

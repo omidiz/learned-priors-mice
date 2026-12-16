@@ -1,0 +1,369 @@
+subject,lab,sex,birth_date,strain,line,source,projects,session_projects,asd_line,group,age_weeks_at_first_session
+CSP001,angelakilab,M,2019-02-06,B6.Cg,CSP,Jax,['angelaki_mouseASD'],angelaki_mouseASD,Cntnap2,asd_model,29.0
+CSP003,angelakilab,M,2019-02-06,B6;129S,CSP,Jax,['angelaki_mouseASD'],angelaki_mouseASD,Cntnap2,asd_model,32.9
+CSP004,angelakilab,M,2019-07-26,B6.Cg,CSP,Jax,['angelaki_mouseASD'],angelaki_mouseASD,Cntnap2,asd_model,9.6
+CSP005,angelakilab,M,2019-07-26,B6.Cg,CSP,Jax,['angelaki_mouseASD'],angelaki_mouseASD,Cntnap2,asd_model,9.7
+CSP006,angelakilab,M,2019-07-26,B6.Cg,CSP,Jax,['angelaki_mouseASD'],angelaki_mouseASD,Cntnap2,asd_model,9.6
+CSP011,angelakilab,F,2020-01-21,B6.Cg,CSP,Jax,['angelaki_mouseASD'],angelaki_mouseASD,Cntnap2,asd_model,19.9
+CSP012,angelakilab,F,2020-01-21,B6.Cg,CSP,Jax,['angelaki_mouseASD'],angelaki_mouseASD,Cntnap2,asd_model,31.9
+CSP013,angelakilab,F,2020-01-21,B6.Cg,CSP,Jax,['angelaki_mouseASD'],angelaki_mouseASD,Cntnap2,asd_model,30.3
+CSP015,angelakilab,F,2020-05-05,,CSP,,['angelaki_mouseASD'],angelaki_mouseASD,Cntnap2,asd_model,24.9
+CSP016,angelakilab,F,2020-05-05,,CSP,,['angelaki_mouseASD'],angelaki_mouseASD,Cntnap2,asd_model,16.9
+CSP017,angelakilab,M,2020-06-16,,CSP,,['angelaki_mouseASD'],angelaki_mouseASD,Cntnap2,asd_model,18.9
+CSP018,angelakilab,M,2020-06-16,,CSP,,['angelaki_mouseASD'],angelaki_mouseASD,Cntnap2,asd_model,28.9
+CSP022,angelakilab,M,2020-08-11,,CSP,,['angelaki_mouseASD'],angelaki_mouseASD,Cntnap2,asd_model,10.9
+CSP023,angelakilab,M,2020-08-11,,CSP,,['angelaki_mouseASD'],angelaki_mouseASD,Cntnap2,asd_model,10.9
+CSP025,angelakilab,M,2021-01-26,,CSP,,['angelaki_mouseASD'],angelaki_mouseASD,Cntnap2,asd_model,11.4
+CSP026,angelakilab,M,2021-01-26,,CSP,,['angelaki_mouseASD'],angelaki_mouseASD,Cntnap2,asd_model,11.9
+CSP027,angelakilab,M,2021-01-26,,CSP,,['angelaki_mouseASD'],angelaki_mouseASD,Cntnap2,asd_model,11.9
+CSP028,angelakilab,M,2021-01-26,,CSP,,['angelaki_mouseASD'],angelaki_mouseASD,Cntnap2,asd_model,11.9
+CSP029,angelakilab,M,2021-01-26,,CSP,,['angelaki_mouseASD'],angelaki_mouseASD,Cntnap2,asd_model,14.9
+CSP031,angelakilab,M,2021-09-28,,CSP,,['angelaki_mouseASD'],angelaki_mouseASD,Cntnap2,asd_model,16.0
+CSP032,angelakilab,M,2021-09-28,,CSP,,['angelaki_mouseASD'],angelaki_mouseASD,Cntnap2,asd_model,10.9
+CSP033,angelakilab,M,2021-09-28,,CSP,,['angelaki_mouseASD'],angelaki_mouseASD,Cntnap2,asd_model,17.1
+FMR006,angelakilab,M,2020-09-22,B6;129P2,B6.129P2-Fmr1<tm1Cgr>/J,,['angelaki_mouseASD'],angelaki_mouseASD,Fmr1,asd_model,29.9
+FMR009,angelakilab,M,2020-09-15,B6;129P2,B6.129P2-Fmr1<tm1Cgr>/J,,['angelaki_mouseASD'],angelaki_mouseASD,Fmr1,asd_model,27.9
+FMR010,angelakilab,M,2020-09-15,,,,['angelaki_mouseASD'],angelaki_mouseASD,,asd_project_unk,14.9
+FMR011,angelakilab,M,2020-09-15,B6;129P2,B6.129P2-Fmr1<tm1Cgr>/J,,['angelaki_mouseASD'],angelaki_mouseASD,Fmr1,asd_model,20.9
+FMR012,angelakilab,M,2020-09-15,B6;129P2,B6.129P2-Fmr1<tm1Cgr>/J,,['angelaki_mouseASD'],angelaki_mouseASD,Fmr1,asd_model,22.3
+FMR014,angelakilab,M,2020-09-15,B6;129P2,B6.129P2-Fmr1<tm1Cgr>/J,,['angelaki_mouseASD'],angelaki_mouseASD,Fmr1,asd_model,20.1
+FMR015,angelakilab,F,2020-09-29,B6;129P2,B6.129P2-Fmr1<tm1Cgr>/J,,['angelaki_mouseASD'],angelaki_mouseASD,Fmr1,asd_model,18.0
+FMR019,angelakilab,M,2020-12-08,B6;129P2,B6.129P2-Fmr1<tm1Cgr>/J,,['angelaki_mouseASD'],angelaki_mouseASD,Fmr1,asd_model,15.9
+FMR020,angelakilab,M,2020-12-08,B6;129P2,B6.129P2-Fmr1<tm1Cgr>/J,,['angelaki_mouseASD'],angelaki_mouseASD,Fmr1,asd_model,13.4
+FMR024,angelakilab,M,2020-12-08,B6;129P2,B6.129P2-Fmr1<tm1Cgr>/J,,['angelaki_mouseASD'],angelaki_mouseASD,Fmr1,asd_model,12.3
+FMR025,angelakilab,M,2021-04-13,B6;129P2,B6.129P2-Fmr1<tm1Cgr>/J,,['angelaki_mouseASD'],angelaki_mouseASD,Fmr1,asd_model,13.9
+FMR027,angelakilab,M,2021-04-13,B6;129P2,B6.129P2-Fmr1<tm1Cgr>/J,,['angelaki_mouseASD'],angelaki_mouseASD,Fmr1,asd_model,12.0
+FMR028,angelakilab,F,2021-05-18,B6;129P2,B6.129P2-Fmr1<tm1Cgr>/J,,['angelaki_mouseASD'],angelaki_mouseASD,Fmr1,asd_model,11.9
+FMR029,angelakilab,F,2021-05-18,B6.Cg,B6.129P2-Fmr1<tm1Cgr>/J,,['angelaki_mouseASD'],angelaki_mouseASD,Fmr1,asd_model,16.4
+FMR030,angelakilab,M,2021-11-16,B6;129P2,B6.129P2-Fmr1<tm1Cgr>/J,,['angelaki_mouseASD'],angelaki_mouseASD,Fmr1,asd_model,15.1
+FMR031,angelakilab,M,2021-11-16,B6;129P2,B6.129P2-Fmr1<tm1Cgr>/J,,['angelaki_mouseASD'],angelaki_mouseASD,Fmr1,asd_model,15.0
+FMR032,angelakilab,M,2021-11-16,B6;129P2,B6.129P2-Fmr1<tm1Cgr>/J,,['angelaki_mouseASD'],angelaki_mouseASD,Fmr1,asd_model,15.0
+IBL-T1,angelakilab,M,2018-11-27,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,30.9
+IBL-T2,angelakilab,F,2018-11-27,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,30.9
+IBL-T3,angelakilab,F,2018-11-27,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,30.9
+IBL-T4,angelakilab,F,2018-11-27,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,21.0
+NYU-01,angelakilab,M,2018-12-18,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,25.0
+NYU-02,angelakilab,M,2018-12-18,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,25.0
+NYU-04,angelakilab,M,2018-12-18,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,25.0
+NYU-06,angelakilab,F,2019-02-26,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,15.3
+NYU-07,angelakilab,F,2019-02-26,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,15.9
+NYU-08,angelakilab,F,2019-07-23,C57BL/6J,C57BL/6J,Jax,['angelaki_mouseASD'],"angelaki_mouseASD|angelaki_mouseASD,ibl_neuropixel_brainwide_01",,asd_project_wt,20.9
+NYU-09,angelakilab,F,2019-07-23,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,19.4
+NYU-11,angelakilab,F,2019-07-23,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,25.0
+NYU-12,angelakilab,F,2019-08-27,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,14.4
+NYU-13,angelakilab,F,2019-08-27,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,14.4
+NYU-14,angelakilab,F,2019-08-27,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,19.1
+NYU-20,angelakilab,F,2019-10-15,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,15.0
+NYU-21,angelakilab,F,2019-12-31,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,31.9
+NYU-25,angelakilab,M,2020-01-07,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,38.9
+NYU-26,angelakilab,M,2020-01-07,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,32.0
+NYU-27,angelakilab,F,2020-04-07,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,24.9
+NYU-28,angelakilab,M,2020-05-19,C57BL/6J,C57BL/6J,Jax,['angelaki_mouseASD'],"angelaki_mouseASD|angelaki_mouseASD,ibl_neuropixel_brainwide_01",,asd_project_wt,14.9
+NYU-29,angelakilab,M,2020-05-19,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,17.9
+NYU-30,angelakilab,M,2020-05-19,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,21.9
+NYU-31,angelakilab,M,2020-06-16,C57BL/6J,C57BL/6J,Jax,['angelaki_mouseASD'],"angelaki_mouseASD|angelaki_mouseASD,ibl_neuropixel_brainwide_01",,asd_project_wt,12.9
+NYU-32,angelakilab,M,2020-06-16,C57BL/6J,C57BL/6J,Jax,['angelaki_mouseASD'],"angelaki_mouseASD|angelaki_mouseASD,ibl_neuropixel_brainwide_01",,asd_project_wt,18.9
+NYU-37,angelakilab,M,2020-08-31,C57BL/6J,C57BL/6J,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,21.0
+NYU-38,angelakilab,M,2020-08-31,C57BL/6J,C57BL/6J,,['angelaki_mouseASD'],"angelaki_mouseASD|angelaki_mouseASD,ibl_neuropixel_brainwide_01",,asd_project_wt,16.0
+NYU-39,angelakilab,M,2020-12-08,C57BL/6J,C57BL/6J,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,21.9
+NYU-40,angelakilab,M,2020-12-08,C57BL/6J,C57BL/6J,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,18.0
+NYU-41,angelakilab,M,2020-12-08,C57BL/6J,C57BL/6J,,['angelaki_mouseASD'],angelaki_mouseASD,,asd_project_wt,12.3
+NYU-42,angelakilab,M,2020-12-08,C57BL/6J,C57BL/6J,,['angelaki_mouseASD'],angelaki_mouseASD,,asd_project_wt,15.9
+NYU-43,angelakilab,M,2020-12-08,C57BL/6J,C57BL/6J,,['angelaki_mouseASD'],angelaki_mouseASD,,asd_project_wt,16.0
+NYU-44,angelakilab,M,2020-12-08,C57BL/6J,C57BL/6J,,['angelaki_mouseASD'],angelaki_mouseASD,,asd_project_wt,13.4
+NYU-45,angelakilab,M,2021-02-02,C57BL/6J,C57BL/6J,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,23.9
+NYU-46,angelakilab,M,2021-02-02,C57BL/6J,C57BL/6J,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,19.9
+NYU-47,angelakilab,M,2021-02-02,C57BL/6J,C57BL/6J,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,19.9
+NYU-48,angelakilab,M,2021-02-21,C57BL/6J,C57BL/6J,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,18.1
+NYU-49,angelakilab,M,2021-04-13,C57BL/6J,C57BL/6J,,['angelaki_mouseASD'],angelaki_mouseASD,,asd_project_wt,12.0
+NYU-50,angelakilab,M,2021-04-13,C57BL/6J,C57BL/6J,,['angelaki_mouseASD'],angelaki_mouseASD,,asd_project_wt,13.9
+NYU-52,angelakilab,M,2021-05-25,C57BL/6J,C57BL/6J,,['angelaki_mouseASD'],angelaki_mouseASD,,asd_project_wt,10.9
+NYU-56,angelakilab,F,2021-07-13,C57BL/6J,C57BL/6J,,['angelaki_mouseASD'],"angelaki_mouseASD|angelaki_mouseASD,ibl_neuropixel_brainwide_01",,asd_project_wt,13.9
+NYU-57,angelakilab,F,2021-07-13,C57BL/6J,C57BL/6J,,['angelaki_mouseASD'],"angelaki_mouseASD|angelaki_mouseASD,ibl_neuropixel_brainwide_01",,asd_project_wt,13.9
+NYU-58,angelakilab,F,2021-07-13,C57BL/6J,C57BL/6J,,['angelaki_mouseASD'],"angelaki_mouseASD|angelaki_mouseASD,ibl_neuropixel_brainwide_01",,asd_project_wt,15.4
+NYU-65,angelakilab,M,2022-05-03,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,18.9
+SH002,angelakilab,M,2019-02-06,B6;129S,SHANK3,Jax,['angelaki_mouseASD'],angelaki_mouseASD,Shank3,asd_model,33.7
+SH004,angelakilab,M,2019-09-03,B6;129S,SHANK3,Jax,['angelaki_mouseASD'],angelaki_mouseASD,Shank3,asd_model,19.3
+SH006,angelakilab,F,2019-10-29,B6;129S,SHANK3,Jax,['angelaki_mouseASD'],angelaki_mouseASD,Shank3,asd_model,14.9
+SH008,angelakilab,F,2019-10-29,B6;129S,SHANK3,Jax,['angelaki_mouseASD'],angelaki_mouseASD,Shank3,asd_model,14.9
+SH011,angelakilab,M,2019-09-03,B6;129S,SHANK3,Jax,['angelaki_mouseASD'],angelaki_mouseASD,Shank3,asd_model,18.9
+SH012,angelakilab,M,2019-09-03,B6;129S,SHANK3,Jax,['angelaki_mouseASD'],angelaki_mouseASD,Shank3,asd_model,18.4
+SH013,angelakilab,M,2020-01-21,B6;129S,SHANK3,Jax,['angelaki_mouseASD'],angelaki_mouseASD,Shank3,asd_model,18.0
+SH014,angelakilab,M,2020-01-28,B6;129S,SHANK3,Jax,['angelaki_mouseASD'],angelaki_mouseASD,Shank3,asd_model,19.3
+SH015,angelakilab,M,2020-01-28,B6;129S,SHANK3,Jax,['angelaki_mouseASD'],angelaki_mouseASD,Shank3,asd_model,20.3
+SH016,angelakilab,F,2020-05-12,,SHANK3,,['angelaki_mouseASD'],angelaki_mouseASD,Shank3,asd_model,17.4
+SH017,angelakilab,F,2020-05-12,,SHANK3,,['angelaki_mouseASD'],angelaki_mouseASD,Shank3,asd_model,14.9
+SH020,angelakilab,F,2021-04-20,,SHANK3,,['angelaki_mouseASD'],angelaki_mouseASD,Shank3,asd_model,16.4
+SH022,angelakilab,M,2021-05-25,,SHANK3,,['angelaki_mouseASD'],angelaki_mouseASD,Shank3,asd_model,16.9
+SH023,angelakilab,M,2021-05-25,,SHANK3,,['angelaki_mouseASD'],angelaki_mouseASD,Shank3,asd_model,13.3
+SH024,angelakilab,M,2021-05-25,,SHANK3,,['angelaki_mouseASD'],angelaki_mouseASD,Shank3,asd_model,13.3
+SH025,angelakilab,F,2021-09-14,,SHANK3,,['angelaki_mouseASD'],angelaki_mouseASD,Shank3,asd_model,18.0
+SH026,angelakilab,F,2021-09-14,,SHANK3,,['angelaki_mouseASD'],angelaki_mouseASD,Shank3,asd_model,19.9
+SH027,angelakilab,M,2021-09-21,,SHANK3,,['angelaki_mouseASD'],angelaki_mouseASD,Shank3,asd_model,17.4
+CSHL_001,churchlandlab,M,2018-11-20,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,29.0
+CSHL_002,churchlandlab,M,2018-11-20,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,29.0
+CSHL_003,churchlandlab,M,2018-11-20,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,29.0
+CSHL_005,churchlandlab,M,2018-11-20,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,29.0
+CSHL_007,churchlandlab,F,2018-11-27,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01|practice,,wt,28.0
+CSHL_008,churchlandlab,F,2018-11-27,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,28.0
+CSHL_010,churchlandlab,F,2018-11-27,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,28.0
+CSHL_011,churchlandlab,F,2019-02-19,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01|practice,,wt,29.4
+CSHL_012,churchlandlab,F,2019-02-19,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,23.9
+CSHL_013,churchlandlab,F,2019-02-19,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,20.9
+CSHL_014,churchlandlab,F,2019-02-19,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01|practice,,wt,20.3
+CSHL_015,churchlandlab,F,2019-02-19,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01|practice,,wt,20.9
+CSHL_018,churchlandlab,M,2018-10-10,C57BL/6J,C57BL/6J,CSHL - Woodbury,['churchland_learninglifespan'],churchland_learninglifespan,,wt,74.7
+CSHL_019,churchlandlab,M,2018-10-10,C57BL/6J,C57BL/6J,CSHL - Woodbury,['churchland_learninglifespan'],churchland_learninglifespan,,wt,74.1
+CSHL024,churchlandlab,F,2019-02-19,C57BL/6J,C57BL/6J,Jax,[],churchland_learninglifespan,,wt,81.6
+CSHL025,churchlandlab,F,2019-02-19,C57BL/6J,C57BL/6J,Jax,['churchland_learninglifespan'],churchland_learninglifespan,,wt,85.3
+CSHL029,churchlandlab,M,2019-02-19,C57BL/6J,C57BL/6J,,['churchland_learninglifespan'],churchland_learninglifespan,,wt,74.9
+CSHL045,churchlandlab,M,2019-08-06,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,24.1
+CSHL046,churchlandlab,M,2019-08-06,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],churchland_learninglifespan|ibl_neuropixel_brainwide_01,,wt,26.9
+CSHL047,churchlandlab,M,2019-08-06,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,19.3
+CSHL049,churchlandlab,M,2019-08-06,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,17.4
+CSHL051,churchlandlab,F,2019-08-13,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,17.9
+CSHL052,churchlandlab,F,2019-08-13,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,23.9
+CSHL053,churchlandlab,F,2019-08-13,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,20.3
+CSHL054,churchlandlab,F,2019-08-13,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,18.1
+CSHL055,churchlandlab,F,2019-08-13,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,22.0
+CSHL058,churchlandlab,M,2019-10-15,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,21.4
+CSHL059,churchlandlab,M,2019-10-15,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,17.3
+CSHL060,churchlandlab,M,2019-10-15,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,17.4
+CSHL061,churchlandlab,M,2019-08-13,C57BL/6J,C57BL/6J,Jax,['churchland_learninglifespan'],churchland_learninglifespan,,wt,49.9
+CSHL062,churchlandlab,M,2019-08-13,C57BL/6J,C57BL/6J,Jax,['churchland_learninglifespan'],churchland_learninglifespan,,wt,47.1
+CSHL065,churchlandlab,M,2019-08-13,C57BL/6J,C57BL/6J,Jax,['churchland_learninglifespan'],churchland_learninglifespan,,wt,59.4
+CSHL066,churchlandlab,F,2019-04-16,C57BL/6J,C57BL/6J,Jax,['churchland_learninglifespan'],churchland_learninglifespan,,wt,75.6
+CSHL067,churchlandlab,F,2019-04-16,C57BL/6J,C57BL/6J,Jax,['churchland_learninglifespan'],churchland_learninglifespan,,wt,76.0
+CSHL068,churchlandlab,F,2019-04-16,C57BL/6J,C57BL/6J,Jax,['churchland_learninglifespan'],churchland_learninglifespan,,wt,77.0
+CSHL069,churchlandlab,F,2019-04-16,C57BL/6J,C57BL/6J,Jax,['churchland_learninglifespan'],churchland_learninglifespan,,wt,77.6
+CSHL070,churchlandlab,F,2019-04-16,C57BL/6J,C57BL/6J,Jax,['churchland_learninglifespan'],churchland_learninglifespan,,wt,75.1
+CSHL071,churchlandlab,M,2019-04-02,C57BL/6J,C57BL/6J,Jax,['churchland_learninglifespan'],churchland_learninglifespan,,wt,78.4
+CSHL072,churchlandlab,M,2019-04-02,C57BL/6J,C57BL/6J,Jax,['churchland_learninglifespan'],churchland_learninglifespan,,wt,79.4
+CSHL073,churchlandlab,M,2019-04-02,C57BL/6J,C57BL/6J,Jax,['churchland_learninglifespan'],churchland_learninglifespan,,wt,77.7
+CSHL075,churchlandlab,M,2019-04-02,C57BL/6J,C57BL/6J,Jax,['churchland_learninglifespan'],churchland_learninglifespan,,wt,79.9
+FD_14,churchlandlab_ucla,M,2022-04-24,,,,['churchland_learning_u19'],churchland_learning_u19,,wt,56.4
+FD_21,churchlandlab_ucla,M,2022-11-22,,,,['churchland_learning_u19'],churchland_learning_u19,,wt,22.0
+FD_24,churchlandlab_ucla,F,2022-11-22,,,,['churchland_learning_u19'],churchland_learning_u19,,wt,28.0
+FD_28,churchlandlab_ucla,F,2022-12-08,,,,['churchland_learning_u19'],churchland_learning_u19,,wt,48.7
+FD_36,churchlandlab_ucla,M,2023-03-20,,,,['churchland_learning_u19'],churchland_learning_u19,,wt,34.1
+MFD_05,churchlandlab_ucla,M,2023-02-28,,,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,24.0
+MFD_06,churchlandlab_ucla,M,2023-02-28,,,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,25.0
+MFD_07,churchlandlab_ucla,M,2023-02-28,,,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,26.0
+MFD_08,churchlandlab_ucla,M,2023-02-28,,,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,27.3
+MFD_09,churchlandlab_ucla,M,2023-02-28,,,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,33.3
+UCLA005,churchlandlab_ucla,F,2021-02-02,C57BL/6J,,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,25.9
+UCLA006,churchlandlab_ucla,F,2021-02-02,C57BL/6J,,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,44.1
+UCLA011,churchlandlab_ucla,M,2021-02-02,C57BL/6J,,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,24.0
+UCLA012,churchlandlab_ucla,M,2021-02-02,C57BL/6J,,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,22.1
+UCLA014,churchlandlab_ucla,F,2021-03-16,C57BL/6J,,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,22.1
+UCLA015,churchlandlab_ucla,F,2021-03-16,C57BL/6J,,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,54.3
+UCLA017,churchlandlab_ucla,F,2021-03-16,C57BL/6J,,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,35.0
+UCLA030,churchlandlab_ucla,F,2021-07-06,C57BL/6J,,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,43.0
+UCLA033,churchlandlab_ucla,F,2021-07-06,C57BL/6J,,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,32.0
+UCLA034,churchlandlab_ucla,M,2021-07-28,,,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,25.9
+UCLA035,churchlandlab_ucla,M,2021-07-28,,,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,29.3
+UCLA036,churchlandlab_ucla,M,2021-07-28,,,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,32.0
+UCLA037,churchlandlab_ucla,M,2021-07-28,,,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,27.0
+UCLA044,churchlandlab_ucla,F,2021-10-19,C57BL/6J,,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,25.3
+UCLA048,churchlandlab_ucla,F,2021-12-14,C57BL/6J,,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,35.0
+UCLA049,churchlandlab_ucla,F,2021-12-14,C57BL/6J,,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,33.0
+UCLA052,churchlandlab_ucla,F,2021-12-14,C57BL/6J,,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,30.0
+KS002,cortexlab,M,2018-10-30,C57BL/6J,C57BL/6J,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,33.0
+KS004,cortexlab,F,2018-12-04,C57BL/6J,C57BL/6J,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,28.0
+KS005,cortexlab,F,2018-12-04,C57BL/6J,C57BL/6J,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,27.0
+KS014,cortexlab,M,2019-04-30,C57BL/6J,C57BL/6J,,"['carandiniharris_midbrain_ibl', 'ibl_neuropixel_brainwide_01']","carandiniharris_midbrain_ibl,ibl_neuropixel_brainwide_01|ibl_neuropixel_brainwide_01",,wt,17.0
+KS015,cortexlab,M,2019-04-30,C57BL/6J,C57BL/6J,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,15.0
+KS016,cortexlab,M,2019-04-30,C57BL/6J,C57BL/6J,,"['carandiniharris_midbrain_ibl', 'ibl_neuropixel_brainwide_01']",ibl_neuropixel_brainwide_01,,wt,19.0
+KS017,cortexlab,F,2019-04-30,C57BL/6J,C57BL/6J,,"['practice', 'ibl_neuropixel_brainwide_01']",ibl_neuropixel_brainwide_01,,wt,19.9
+KS018,cortexlab,F,2019-04-30,C57BL/6J,C57BL/6J,,"['practice', 'ibl_neuropixel_brainwide_01']",ibl_neuropixel_brainwide_01|practice,,wt,28.0
+KS019,cortexlab,F,2019-04-30,C57BL/6J,C57BL/6J,,"['carandiniharris_midbrain_ibl', 'ibl_neuropixel_brainwide_01']",carandiniharris_midbrain_ibl|ibl_neuropixel_brainwide_01,,wt,21.1
+KS020,cortexlab,M,2019-06-25,C57BL/6J,C57BL/6J,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,32.3
+KS021,cortexlab,M,2019-06-25,C57BL/6J,C57BL/6J,,"['carandiniharris_midbrain_ibl', 'ibl_neuropixel_brainwide_01']",carandiniharris_midbrain_ibl|ibl_neuropixel_brainwide_01,,wt,19.3
+KS022,cortexlab,M,2019-06-25,C57BL/6J,C57BL/6J,,"['carandiniharris_midbrain_ibl', 'ibl_neuropixel_brainwide_01']",carandiniharris_midbrain_ibl|ibl_neuropixel_brainwide_01,,wt,17.3
+KS023,cortexlab,F,2019-06-25,C57BL/6J,C57BL/6J,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,16.3
+KS024,cortexlab,F,2019-06-25,C57BL/6J,C57BL/6J,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,17.3
+KS025,cortexlab,F,2019-06-25,C57BL/6J,C57BL/6J,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,17.3
+KS042,cortexlab,M,2020-07-08,C57BL/6J,C57BL/6J,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,19.7
+KS043,cortexlab,M,2020-07-08,C57BL/6J,C57BL/6J,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,21.4
+KS044,cortexlab,M,2020-07-08,C57BL/6J,C57BL/6J,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,21.7
+KS045,cortexlab,M,2020-07-08,C57BL/6J,C57BL/6J,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,21.6
+KS046,cortexlab,M,2020-07-08,C57BL/6J,C57BL/6J,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,21.0
+KS051,cortexlab,M,2020-11-24,C57BL/6J,C57BL/6J,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,24.0
+KS052,cortexlab,M,2020-11-24,C57BL/6J,C57BL/6J,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,24.3
+KS055,cortexlab,M,2020-11-24,C57BL/6J,C57BL/6J,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,22.7
+KS074,cortexlab,M,2021-05-18,C57BL/6J,C57BL/6J,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,26.9
+KS075,cortexlab,M,2021-06-29,C57BL/6J,C57BL/6J,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,23.3
+KS084,cortexlab,M,2021-08-17,C57BL/6J,C57BL/6J,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,23.9
+KS086,cortexlab,M,2021-08-17,C57BL/6J,C57BL/6J,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,30.0
+KS089,cortexlab,M,2021-09-14,C57BL/6J,C57BL/6J,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,26.6
+KS091,cortexlab,M,2021-12-14,C57BL/6J,C57BL/6J,,['ibl_neuropixel_brainwide_01'],carandiniharris_midbrain_ibl|ibl_neuropixel_brainwide_01,,wt,28.9
+KS094,cortexlab,M,2022-02-01,C57BL/6J,C57BL/6J,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,19.1
+KS096,cortexlab,M,2022-02-01,C57BL/6J,C57BL/6J,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,19.1
+DY_001,danlab,M,2018-11-30,C57BL/6J,C57BL/6J,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,27.6
+DY_002,danlab,M,2018-12-05,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,26.9
+DY_003,danlab,M,2018-12-05,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,26.9
+DY_005,danlab,M,2018-12-05,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,27.1
+DY_006,danlab,M,2019-02-27,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,14.9
+DY_007,danlab,M,2019-02-27,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,14.9
+DY_008,danlab,M,2019-08-18,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,25.6
+DY_009,danlab,M,2019-08-18,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,25.6
+DY_010,danlab,M,2019-08-18,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,15.4
+DY_011,danlab,M,2019-08-18,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,15.6
+DY_013,danlab,M,2019-10-23,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,16.3
+DY_014,danlab,M,2019-10-28,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,19.0
+DY_016,danlab,M,2020-05-13,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,17.3
+DY_018,danlab,M,2020-05-13,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,22.1
+DY_020,danlab,M,2020-05-13,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,19.9
+PL015,hausserlab,M,2021-05-15,C57BL/6J,,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,40.1
+PL016,hausserlab,M,2021-04-28,C57BL/6J,,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,37.7
+PL017,hausserlab,M,2021-05-15,C57BL/6J,,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,25.1
+PL024,hausserlab,M,2021-05-19,C57BL/6J,,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,28.4
+PL030,hausserlab,M,2021-10-29,C57BL/6J,,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,45.4
+PL031,hausserlab,M,2021-11-12,C57BL/6J,,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,52.6
+PL033,hausserlab,M,2021-11-12,C57BL/6J,,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,46.6
+PL034,hausserlab,M,2022-06-25,,,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,16.4
+PL035,hausserlab,M,2022-07-01,,,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,40.7
+PL037,hausserlab,M,2022-07-01,,,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,39.9
+PL050,hausserlab,M,2023-02-14,,,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,15.9
+SWC_001,hoferlab,F,2019-01-19,C57BL/6J,C57BL/6J,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,25.7
+SWC_002,hoferlab,F,2019-01-19,C57BL/6J,C57BL/6J,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,23.4
+SWC_013,hoferlab,M,2019-06-04,C57BL/6J,C57BL/6J,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,15.9
+SWC_014,hoferlab,M,2019-06-04,C57BL/6J,C57BL/6J,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,15.9
+SWC_015,hoferlab,M,2019-06-04,C57BL/6J,C57BL/6J,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,23.1
+SWC_021,hoferlab,F,2019-06-04,C57BL/6J,C57BL/6J,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,18.1
+SWC_042,hoferlab,M,2019-12-11,C57BL/6J,C57BL/6J,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,30.7
+SWC_043,hoferlab,M,2019-12-11,C57BL/6J,C57BL/6J,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,39.9
+SWC_060,hoferlab,F,2020-07-28,C57BL/6J,C57BL/6J,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,17.0
+SWC_061,hoferlab,F,2020-07-28,C57BL/6J,C57BL/6J,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,16.9
+SWC_066,hoferlab,F,2022-01-25,,,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,13.1
+SWC_AY_002,hoferlab,F,2024-03-29,C57BL/6J,VGAT-Cre,SWC_breeding_colonies,['nate_reverse_contingency'],nate_reverse_contingency,,wt,22.7
+SWC_AY_005,hoferlab,M,2024-07-20,C57BL/6J,VGAT-Cre,SWC_breeding_colonies,['nate_reverse_contingency'],nate_prethalamic_decision,,wt,28.4
+SWC_AY_010,hoferlab,M,2024-08-16,C57BL/6J,VGAT-Cre,SWC_breeding_colonies,['nate_reverse_contingency'],nate_prethalamic_decision|nate_reverse_contingency,,wt,18.0
+SWC_AY_018,hoferlab,F,2024-11-15,C57BL/6J,VGAT-Cre,SWC_breeding_colonies,['nate_reverse_contingency'],nate_prethalamic_decision|nate_reverse_contingency,,wt,21.9
+SWC_AY_020,hoferlab,M,2024-12-31,C57BL/6J,VGAT-Cre,SWC_breeding_colonies,['nate_reverse_contingency'],nate_reverse_contingency,,wt,22.9
+SWC_NM_008,hoferlab,M,2021-02-28,C57BL/6J,VGAT-Cre,SWC_breeding_colonies,['nate_prethalamic_decision'],practice,,wt,27.4
+SWC_NM_023,hoferlab,M,2022-02-08,C57BL/6J,VGAT-Cre,SWC_breeding_colonies,['nate_prethalamic_decision'],nate_prethalamic_decision,,wt,28.3
+SWC_NM_030,hoferlab,F,2022-06-18,C57BL/6J,VGAT-Cre,SWC_breeding_colonies,['nate_prethalamic_decision'],nate_prethalamic_decision,,wt,31.3
+SWC_NM_035,hoferlab,F,2022-08-30,C57BL/6J,Drd1-cre (current),SWC,['nate_prethalamic_decision'],nate_prethalamic_decision,,wt,26.1
+SWC_NM_036,hoferlab,F,2022-11-10,C57BL/6J,Drd1-cre (current),SWC_breeding_colonies,['nate_prethalamic_decision'],nate_prethalamic_decision,,wt,17.0
+SWC_NM_037,hoferlab,F,2022-11-10,C57BL/6J,Drd1-cre (current),SWC_breeding_colonies,['nate_prethalamic_decision'],nate_prethalamic_decision,,wt,35.0
+SWC_NM_042,hoferlab,M,2022-12-07,C57BL/6J,A2A-Cre,SWC_breeding_colonies,['nate_prethalamic_decision'],nate_prethalamic_decision,,wt,24.0
+SWC_NM_043,hoferlab,M,2022-12-07,C57BL/6J,A2A-Cre,SWC_breeding_colonies,['nate_prethalamic_decision'],nate_prethalamic_decision,,wt,34.9
+SWC_NM_049,hoferlab,F,2023-02-05,C57BL/6J,VGAT-Cre,SWC_breeding_colonies,['nate_prethalamic_decision'],nate_prethalamic_decision,,wt,22.6
+SWC_NM_051,hoferlab,M,2023-05-10,C57BL/6J,VGAT-Cre,SWC_breeding_colonies,['nate_prethalamic_decision'],nate_prethalamic_decision,,wt,19.1
+SWC_NM_052,hoferlab,M,2023-05-10,C57BL/6J,VGAT-Cre,SWC_breeding_colonies,['nate_prethalamic_decision'],nate_prethalamic_decision,,wt,36.7
+SWC_NM_053,hoferlab,F,2023-05-30,C57BL/6J,Drd1-cre (current),SWC_breeding_colonies,[],nan,,wt,20.0
+SWC_NM_065,hoferlab,F,2023-09-25,C57BL/6J,,SWC_breeding_colonies,['nate_prethalamic_decision'],nate_prethalamic_decision,,wt,21.0
+SWC_NM_099,hoferlab,F,2025-04-19,C57BL/6J,Dat-Cre,SWC_breeding_colonies,['nate_prethalamic_decision'],nate_prethalamic_decision,,wt,22.6
+ZFM-01576,mainenlab,F,2020-05-26,C57BL/6J,C57BL/6J,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,27.0
+ZFM-01577,mainenlab,F,2020-05-26,C57BL/6J,C57BL/6J,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,22.0
+ZFM-01592,mainenlab,M,2020-06-14,C57BL/6J,C57BL/6J,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,18.3
+ZFM-01935,mainenlab,M,2020-08-23,C57BL/6J,C57BL/6J,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,23.4
+ZFM-01936,mainenlab,F,2020-08-23,C57BL/6J,C57BL/6J,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,21.3
+ZFM-01937,mainenlab,F,2020-08-23,C57BL/6J,C57BL/6J,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,32.6
+ZFM-02368,mainenlab,M,2020-12-20,C57BL/6J,C57BL/6J,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,23.3
+ZFM-02369,mainenlab,M,2020-12-20,C57BL/6J,C57BL/6J,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,21.4
+ZFM-02370,mainenlab,M,2020-12-20,C57BL/6J,C57BL/6J,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,18.3
+ZFM-02372,mainenlab,F,2020-12-20,C57BL/6J,C57BL/6J,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,23.3
+ZFM-02373,mainenlab,M,2020-12-20,C57BL/6J,C57BL/6J,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,26.4
+ZFM-02601,mainenlab,F,2021-03-03,C57BL/6J,Sert-Cre,CCU - Margarida colonies,['serotonin_inference'],serotonin_inference,,wt,37.3
+ZFM-04308,mainenlab,F,2021-12-02,C57BL/6J,C57BL/6J,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,33.7
+ZM_1367,mainenlab,M,2018-12-24,C57BL/6J,C57BL/6J,Charles River,"['test', 'ibl_neuropixel_brainwide_01']",ibl_neuropixel_brainwide_01|test,,wt,24.1
+ZM_1369,mainenlab,M,2018-12-24,C57BL/6J,C57BL/6J,Charles River,"['test', 'ibl_neuropixel_brainwide_01']",ibl_neuropixel_brainwide_01|test,,wt,24.1
+ZM_1371,mainenlab,M,2018-12-24,C57BL/6J,C57BL/6J,Charles River,"['test', 'ibl_neuropixel_brainwide_01']",ibl_neuropixel_brainwide_01|test,,wt,24.1
+ZM_1372,mainenlab,F,2018-12-31,C57BL/6J,C57BL/6J,Charles River,"['test', 'ibl_neuropixel_brainwide_01']",ibl_neuropixel_brainwide_01|test,,wt,23.1
+ZM_1743,mainenlab,F,2019-03-04,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,15.1
+ZM_1745,mainenlab,M,2019-02-24,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,16.4
+ZM_1746,mainenlab,M,2019-02-24,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01|test,,wt,15.3
+ZM_1897,mainenlab,F,2019-06-10,C57BL/6J,C57BL/6J,Charles River,"['mainen_interlabvar', 'ibl_neuropixel_brainwide_01']",ibl_neuropixel_brainwide_01,,wt,17.4
+ZM_1898,mainenlab,F,2019-06-10,C57BL/6J,C57BL/6J,Charles River,"['mainen_interlabvar', 'ibl_neuropixel_brainwide_01']",ibl_neuropixel_brainwide_01,,wt,23.4
+ZM_2107,mainenlab,M,2019-06-10,C57BL/6J,C57BL/6J,Charles River,"['mainen_interlabvar', 'ibl_neuropixel_brainwide_01']",ibl_neuropixel_brainwide_01,,wt,17.4
+ZM_2240,mainenlab,M,2019-08-12,C57BL/6J,C57BL/6J,Charles River,"['mainen_interlabvar', 'ibl_neuropixel_brainwide_01']",ibl_neuropixel_brainwide_01,,wt,16.6
+ZM_2241,mainenlab,F,2019-08-12,C57BL/6J,C57BL/6J,Charles River,"['mainen_interlabvar', 'ibl_neuropixel_brainwide_01']",ibl_neuropixel_brainwide_01,,wt,18.4
+ZM_2245,mainenlab,F,2019-08-12,C57BL/6J,C57BL/6J,Charles River,"['mainen_interlabvar', 'ibl_neuropixel_brainwide_01']",ibl_neuropixel_brainwide_01,,wt,17.6
+ZM_3001,mainenlab,M,2019-11-10,C57BL/6J,C57BL/6J,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,38.4
+ZM_3003,mainenlab,M,2019-11-10,C57BL/6J,C57BL/6J,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,17.7
+ZM_3004,mainenlab,F,2019-11-10,C57BL/6J,C57BL/6J,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,16.6
+IBL_001,mrsicflogellab,F,2019-01-09,C57BL/6J,C57BL/6J,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,24.3
+IBL_002,mrsicflogellab,F,2019-01-09,C57BL/6J,C57BL/6J,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,21.9
+IBL_005,mrsicflogellab,F,2018-12-30,C57BL/6J,C57BL/6J,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,29.3
+SWC_017,mrsicflogellab,F,2019-05-07,C57BL/6J,C57BL/6J,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,28.4
+SWC_018,mrsicflogellab,F,2019-05-07,C57BL/6J,C57BL/6J,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,37.9
+SWC_022,mrsicflogellab,M,2019-06-18,C57BL/6J,C57BL/6J,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,16.4
+SWC_023,mrsicflogellab,M,2019-06-18,C57BL/6J,C57BL/6J,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,13.9
+SWC_029,mrsicflogellab,F,2019-08-16,C57BL/6J,C57BL/6J,Charles River,['churchland_learninglifespan'],churchland_learninglifespan|ibl_neuropixel_brainwide_01,,wt,30.6
+SWC_030,mrsicflogellab,F,2019-08-16,C57BL/6J,C57BL/6J,Charles River,[],ibl_neuropixel_brainwide_01,,wt,29.6
+SWC_038,mrsicflogellab,F,2019-12-11,C57BL/6J,C57BL/6J,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,33.0
+SWC_039,mrsicflogellab,F,2019-12-11,C57BL/6J,C57BL/6J,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,38.7
+SWC_052,mrsicflogellab,F,2020-05-12,C57BL/6J,C57BL/6J,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,22.6
+SWC_053,mrsicflogellab,M,2020-05-12,C57BL/6J,C57BL/6J,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,26.0
+SWC_054,mrsicflogellab,M,2020-05-12,C57BL/6J,C57BL/6J,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,20.9
+SWC_058,mrsicflogellab,M,2020-07-28,C57BL/6J,C57BL/6J,Charles River,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,18.9
+SWC_065,mrsicflogellab,F,2022-01-25,,,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,14.6
+SWC_NM_003,mrsicflogellab,F,2021-01-13,C57BL/6J,VGAT-Cre,SWC_breeding_colonies,['nate_prethalamic_decision'],practice,,wt,36.7
+SWC_NM_004,mrsicflogellab,F,2021-01-13,C57BL/6J,VGAT-Cre,SWC_breeding_colonies,['nate_prethalamic_decision'],practice,,wt,39.9
+SWC_NM_010,mrsicflogellab,F,2021-02-28,C57BL/6J,VGAT-Cre,SWC_breeding_colonies,['nate_prethalamic_decision'],practice,,wt,48.4
+SWC_NM_011,mrsicflogellab,F,2021-02-28,C57BL/6J,VGAT-Cre,SWC_breeding_colonies,['nate_prethalamic_decision'],nate_prethalamic_decision|practice,,wt,35.3
+SWC_NM_012,mrsicflogellab,F,2021-02-28,C57BL/6J,VGAT-Cre,SWC_breeding_colonies,['nate_prethalamic_decision'],practice,,wt,48.4
+SWC_NM_016,mrsicflogellab,F,2021-11-03,,,,['nate_prethalamic_decision'],nate_prethalamic_decision,,wt,22.1
+SWC_NM_018,mrsicflogellab,F,2021-11-03,,,,['nate_prethalamic_decision'],nate_prethalamic_decision,,wt,20.9
+SWC_NM_020,mrsicflogellab,M,2021-12-27,,,,['nate_prethalamic_decision'],nate_prethalamic_decision,,wt,12.3
+SWC_NM_021,mrsicflogellab,M,2021-12-27,,,,['nate_prethalamic_decision'],nate_prethalamic_decision,,wt,12.3
+SWC_NM_022,mrsicflogellab,M,2022-02-08,C57BL/6J,VGAT-Cre,SWC_breeding_colonies,['nate_prethalamic_decision'],nate_prethalamic_decision,,wt,28.1
+SWC_NM_024,mrsicflogellab,M,2022-06-08,C57BL/6J,Vglut2-Cre,SWC_breeding_colonies,['nate_prethalamic_decision'],nate_prethalamic_decision,,wt,27.0
+SWC_NM_025,mrsicflogellab,M,2022-06-08,C57BL/6J,Vglut2-Cre,SWC_breeding_colonies,['nate_prethalamic_decision'],nate_prethalamic_decision,,wt,19.0
+SWC_NM_026,mrsicflogellab,M,2022-06-08,C57BL/6J,Vglut2-Cre,SWC_breeding_colonies,['nate_prethalamic_decision'],nate_prethalamic_decision,,wt,30.7
+SWC_NM_027,mrsicflogellab,M,2022-02-16,C57BL/6J,VGAT-Cre,SWC_breeding_colonies,['nate_prethalamic_decision'],nate_prethalamic_decision,,wt,29.1
+SWC_NM_028,mrsicflogellab,M,2022-02-16,C57BL/6J,VGAT-Cre,SWC_breeding_colonies,['nate_prethalamic_decision'],nate_prethalamic_decision,,wt,32.0
+SWC_NM_032,mrsicflogellab,F,2022-06-18,C57BL/6J,VGAT-Cre,SWC_breeding_colonies,['nate_prethalamic_decision'],nate_prethalamic_decision,,wt,30.3
+NR_0017,steinmetzlab,M,2021-01-17,,,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,61.3
+NR_0019,steinmetzlab,M,2021-08-01,,,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,38.7
+NR_0020,steinmetzlab,M,2021-09-15,,,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,33.6
+NR_0021,steinmetzlab,M,2021-11-12,,,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,31.9
+NR_0024,steinmetzlab,F,2021-11-03,,,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,63.1
+NR_0027,steinmetzlab,M,2022-03-03,,,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,24.1
+NR_0028,steinmetzlab,F,2022-06-08,,,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,38.9
+NR_0029,steinmetzlab,F,2023-02-15,,,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,27.9
+NR_0031,steinmetzlab,F,2022-11-30,,,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,32.0
+dop_47,wittenlab,M,2021-11-23,C57BL/6J,Dat-Cre,Princeton,['witten_dop'],witten_dop,,wt,27.7
+dop_48,wittenlab,M,2021-11-23,C57BL/6J,Dat-Cre,Princeton,['witten_dop'],witten_dop,,wt,29.7
+dop_49,wittenlab,U,2021-11-23,C57BL/6J,Dat-Cre,Princeton,['witten_dop'],witten_dop,,wt,29.0
+dop_50,wittenlab,M,2022-02-17,C57BL/6J,Dat-Cre,Princeton,['witten_dop'],witten_dop,,wt,29.6
+dop_53,wittenlab,F,2022-04-21,C57BL/6J,Dat-Cre,Princeton,['witten_learning_dop'],witten_learning_dop,,wt,23.4
+dop_56,wittenlab,M,2023-03-16,,,,['witten_dop'],witten_dop,,wt,28.3
+dop_57,wittenlab,M,2023-03-16,,,,['witten_dop'],witten_dop,,wt,30.7
+dop_59,wittenlab,F,2023-03-16,,,,['witten_dop'],witten_dop,,wt,31.6
+ibl_witten_04,wittenlab,M,2018-11-06,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,31.1
+ibl_witten_05,wittenlab,M,2018-11-06,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,31.0
+ibl_witten_06,wittenlab,M,2018-11-06,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,31.0
+ibl_witten_07,wittenlab,F,2018-11-13,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,30.0
+ibl_witten_12,wittenlab,F,2019-03-19,C57BL/6J,C57BL/6J,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,17.3
+ibl_witten_13,wittenlab,M,2019-04-23,C57BL/6J,C57BL/6J,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,18.3
+ibl_witten_14,wittenlab,M,2019-04-23,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,16.9
+ibl_witten_15,wittenlab,M,2019-04-23,C57BL/6J,C57BL/6J,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,17.4
+ibl_witten_16,wittenlab,M,2019-04-23,C57BL/6J,C57BL/6J,,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,18.3
+ibl_witten_17,wittenlab,M,2019-11-13,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,17.0
+ibl_witten_18,wittenlab,M,2019-11-13,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,18.1
+ibl_witten_19,wittenlab,M,2019-11-13,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,16.6
+ibl_witten_20,wittenlab,M,2019-11-13,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,41.9
+ibl_witten_23,wittenlab,F,2019-12-03,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,43.3
+ibl_witten_25,wittenlab,M,2020-06-09,C57BL/6J,,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,25.9
+ibl_witten_26,wittenlab,M,2020-06-09,C57BL/6J,,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,33.1
+ibl_witten_27,wittenlab,F,2020-07-14,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,26.1
+ibl_witten_29,wittenlab,M,2020-09-29,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,36.0
+ibl_witten_32,wittenlab,M,2020-09-29,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,42.0
+CSH_ZAD_001,zadorlab,F,2019-04-16,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,20.4
+CSH_ZAD_002,zadorlab,F,2019-04-16,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,20.0
+CSH_ZAD_003,zadorlab,F,2019-04-16,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,20.0
+CSH_ZAD_004,zadorlab,F,2019-04-16,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,20.0
+CSH_ZAD_005,zadorlab,F,2019-04-16,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,20.4
+CSH_ZAD_006,zadorlab,M,2019-05-06,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,18.0
+CSH_ZAD_007,zadorlab,M,2019-05-06,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,17.3
+CSH_ZAD_010,zadorlab,M,2019-05-06,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,17.1
+CSH_ZAD_011,zadorlab,F,2019-09-17,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_certif_neuropix_recording|ibl_neuropixel_brainwide_01,,wt,22.0
+CSH_ZAD_019,zadorlab,F,2019-11-12,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,39.4
+CSH_ZAD_022,zadorlab,M,2019-11-12,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,18.1
+CSH_ZAD_024,zadorlab,M,2019-11-12,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,29.9
+CSH_ZAD_025,zadorlab,M,2020-03-31,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,16.7
+CSH_ZAD_026,zadorlab,M,2020-03-31,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,19.4
+CSH_ZAD_029,zadorlab,M,2020-03-31,C57BL/6J,C57BL/6J,Jax,['ibl_neuropixel_brainwide_01'],ibl_neuropixel_brainwide_01,,wt,23.1

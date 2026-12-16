@@ -1,0 +1,115 @@
+{
+  "n_per_group": {
+    "wt": 245,
+    "Cntnap2": 21,
+    "Shank3": 18,
+    "Fmr1": 16,
+    "asd_project_wt": 15
+  },
+  "median_sessions_per_group": {
+    "Cntnap2": 17.0,
+    "Fmr1": 19.0,
+    "Shank3": 15.5,
+    "asd_project_wt": 24.0,
+    "wt": 5.0
+  },
+  "frac_negative_w_s_per_group": {
+    "Cntnap2": 0.86,
+    "Fmr1": 0.69,
+    "Shank3": 0.72,
+    "asd_project_wt": 0.67,
+    "wt": 0.53
+  },
+  "asd_axis_cv_auc_mutants_vs_samelab_controls": 0.411,
+  "asd_axis_auc_perm_p": 0.8370814592703648,
+  "asd_axis_coefficients_standardised": {
+    "stim+action:alpha_s": 0.18,
+    "stim+action:w_s": -0.39,
+    "stim+action:alpha_a": 0.23,
+    "stim+action:w_a": -0.34,
+    "bayes+action:h": 0.31,
+    "bayes+action:w_b": -0.29,
+    "bayes+action:alpha_a": -0.42,
+    "bayes+action:w_a": 0.25
+  },
+  "asd_score_median_per_group": {
+    "Cntnap2": 0.14,
+    "Fmr1": 0.06,
+    "Shank3": 0.12,
+    "asd_project_wt": -0.15,
+    "wt": -0.1
+  },
+  "asd_score_split_half_wt": {
+    "n": 150,
+    "r": 0.18,
+    "ci": [
+      0.006,
+      0.35
+    ],
+    "spearman_brown": 0.305,
+    "p": 0.028
+  },
+  "asd_score_split_half_all": {
+    "n": 220,
+    "r": 0.183,
+    "ci": [
+      0.053,
+      0.316
+    ],
+    "spearman_brown": 0.31,
+    "p": 0.0064
+  },
+  "frac_wt_above_mutant_25th_percentile": 0.608,
+  "wt_modality": {
+    "stim+action:alpha_s": {
+      "n": 245,
+      "gmm_bic_k123": [
+        488.0,
+        438.3,
+        437.1
+      ],
+      "dip": 0.0449,
+      "dip_p": 0.0011
+    },
+    "stim+action:w_s": {
+      "n": 245,
+      "gmm_bic_k123": [
+        676.0,
+        682.1,
+        660.6
+      ],
+      "dip": 0.0495,
+      "dip_p": 0.00017
+    },
+    "bayes+action:h": {
+      "n": 245,
+      "gmm_bic_k123": [
+        647.6,
+        -252.0,
+        -320.6
+      ],
+      "dip": 0.1294,
+      "dip_p": 0.0
+    },
+    "action:alpha_a": {
+      "n": 245,
+      "gmm_bic_k123": [
+        -91.4,
+        -221.9,
+        -209.2
+      ],
+      "dip": 0.0143,
+      "dip_p": 0.99
+    },
+    "asd_score": {
+      "n": 245,
+      "gmm_bic_k123": [
+        333.8,
+        305.2,
+        321.9
+      ],
+      "dip": 0.0123,
+      "dip_p": 1.0
+    }
+  }
+}

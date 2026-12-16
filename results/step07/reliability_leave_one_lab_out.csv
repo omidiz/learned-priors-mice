@@ -1,0 +1,8 @@
+param,n,sb_full,sb_lolo_min,sb_lolo_max,lab_with_largest_drop
+w_b,150,0.866,0.845,0.881,churchlandlab
+w_a,150,0.778,0.758,0.802,wittenlab
+w_r,150,0.834,0.802,0.852,wittenlab
+w_s,150,0.755,0.721,0.777,churchlandlab
+alpha_a,150,0.655,0.614,0.708,danlab
+alpha_r,150,0.639,0.591,0.694,churchlandlab
+h,150,0.52,0.452,0.575,churchlandlab

@@ -1,0 +1,89 @@
+n_mice_fitted: 315
+n_mice_cv: 277
+n_mice_halves: 219
+best_model_frac_mice: {'stim+action': 0.372, 'win+lose': 0.361, 'action': 0.152, 'bayes+action': 0.116}
+cv_delta_vs_action_mnats_per_trial_median: {'action': 0.0, 'bayes': 31.82, 'bayes+action': -1.43, 'none': 60.59, 'stim': 31.45, 'stim+action': -2.13, 'win+lose': -1.68}
+cv_delta_vs_action_frac_mice_better: {'action': 0.0, 'bayes': 0.0, 'bayes+action': 0.736, 'none': 0.0, 'stim': 0.0, 'stim+action': 0.729, 'win+lose': 0.581}
+cv_total_delta_vs_action_nats: {'action': 0.0, 'bayes': 104760.1, 'bayes+action': -8400.9, 'none': 199122.3, 'stim': 99274.4, 'stim+action': -12792.7, 'win+lose': -10944.5}
+prior_users: 312/315
+non_users: ['KS084', 'ZFM-04308', 'ibl_witten_32']
+params_median_IQR_prior_users: {'stim': {'alpha_s': [0.24, 0.186, 0.29], 'w_s': [1.192, 0.89, 1.55]}, 'action': {'alpha_a': [0.26, 0.217, 0.297], 'w_a': [1.715, 1.477, 1.897]}, 'bayes': {'h': [0.049, 0.027, 0.065], 'w_b': [1.553, 1.237, 1.992]}, 'stim+action': {'alpha_s': [0.072, 0.053, 0.359], 'w_s': [-0.639, -1.061, 0.3], 'alpha_a': [0.196, 0.145, 0.259], 'w_a': [2.033, 1.587, 2.513]}, 'bayes+action': {'h': [0.006, 0.002, 0.156], 'w_b': [-0.294, -0.605, 0.932], 'alpha_a': [0.218, 0.186, 0.27], 'w_a': [1.867, 1.549, 2.191]}, 'win+lose': {'alpha_r': [0.334, 0.286, 0.395], 'w_r': [1.269, 1.101, 1.511], 'alpha_e': [0.087, 0.054, 0.151], 'w_e': [1.248, 0.892, 1.471]}}
+model_recovery_confusion: {'action': {'action': 0.63, 'bayes': 0.0, 'bayes+action': 0.22, 'stim': 0.0, 'stim+action': 0.15, 'win+lose': 0.0}, 'bayes': {'action': 0.0, 'bayes': 0.71, 'bayes+action': 0.22, 'stim': 0.04, 'stim+action': 0.02, 'win+lose': 0.0}, 'bayes+action': {'action': 0.0, 'bayes': 0.0, 'bayes+action': 0.77, 'stim': 0.0, 'stim+action': 0.23, 'win+lose': 0.0}, 'stim': {'action': 0.0, 'bayes': 0.02, 'bayes+action': 0.02, 'stim': 0.79, 'stim+action': 0.16, 'win+lose': 0.0}, 'stim+action': {'action': 0.04, 'bayes': 0.0, 'bayes+action': 0.1, 'stim': 0.0, 'stim+action': 0.85, 'win+lose': 0.0}, 'win+lose': {'action': 0.0, 'bayes': 0.0, 'bayes+action': 0.0, 'stim': 0.0, 'stim+action': 0.0, 'win+lose': 1.0}}
+split-half reliability (prior users):
+  stim:alpha_s: {'n': 219, 'r': 0.287, 'ci': [0.147, 0.426], 'spearman_brown': 0.446, 'p': 1.6e-05}
+  stim:alpha_s | lab: {'n': 219, 'r': 0.219, 'ci': [0.077, 0.363], 'spearman_brown': 0.359, 'p': 0.0011}
+  stim:w_s: {'n': 219, 'r': 0.553, 'ci': [0.417, 0.68], 'spearman_brown': 0.712, 'p': 6.5e-19}
+  stim:w_s | lab: {'n': 219, 'r': 0.53, 'ci': [0.406, 0.65], 'spearman_brown': 0.693, 'p': 2.9e-17}
+  action:alpha_a: {'n': 219, 'r': 0.483, 'ci': [0.354, 0.594], 'spearman_brown': 0.651, 'p': 3.5e-14}
+  action:alpha_a | lab: {'n': 219, 'r': 0.536, 'ci': [0.417, 0.639], 'spearman_brown': 0.697, 'p': 1.2e-17}
+  action:w_a: {'n': 219, 'r': 0.629, 'ci': [0.522, 0.722], 'spearman_brown': 0.772, 'p': 1.7e-25}
+  action:w_a | lab: {'n': 219, 'r': 0.592, 'ci': [0.487, 0.687], 'spearman_brown': 0.743, 'p': 4.7e-22}
+  bayes:h: {'n': 219, 'r': 0.324, 'ci': [0.18, 0.462], 'spearman_brown': 0.489, 'p': 9.8e-07}
+  bayes:h | lab: {'n': 219, 'r': 0.247, 'ci': [0.104, 0.389], 'spearman_brown': 0.396, 'p': 0.00023}
+  bayes:w_b: {'n': 219, 'r': 0.78, 'ci': [0.71, 0.834], 'spearman_brown': 0.876, 'p': 4.9e-46}
+  bayes:w_b | lab: {'n': 219, 'r': 0.738, 'ci': [0.66, 0.801], 'spearman_brown': 0.85, 'p': 5.3e-39}
+  stim+action:alpha_s: {'n': 219, 'r': 0.314, 'ci': [0.169, 0.456], 'spearman_brown': 0.478, 'p': 2.2e-06}
+  stim+action:alpha_s | lab: {'n': 219, 'r': 0.346, 'ci': [0.207, 0.476], 'spearman_brown': 0.514, 'p': 1.5e-07}
+  stim+action:w_s: {'n': 219, 'r': 0.577, 'ci': [0.469, 0.672], 'spearman_brown': 0.732, 'p': 7.3e-21}
+  stim+action:w_s | lab: {'n': 219, 'r': 0.533, 'ci': [0.422, 0.632], 'spearman_brown': 0.695, 'p': 1.8e-17}
+  stim+action:alpha_a: {'n': 219, 'r': 0.507, 'ci': [0.38, 0.617], 'spearman_brown': 0.673, 'p': 9.9e-16}
+  stim+action:alpha_a | lab: {'n': 219, 'r': 0.416, 'ci': [0.281, 0.539], 'spearman_brown': 0.588, 'p': 1.4e-10}
+  stim+action:w_a: {'n': 219, 'r': 0.539, 'ci': [0.428, 0.645], 'spearman_brown': 0.7, 'p': 7.2e-18}
+  stim+action:w_a | lab: {'n': 219, 'r': 0.519, 'ci': [0.402, 0.62], 'spearman_brown': 0.683, 'p': 1.7e-16}
+  bayes+action:h: {'n': 219, 'r': 0.422, 'ci': [0.289, 0.542], 'spearman_brown': 0.594, 'p': 6.8e-11}
+  bayes+action:h | lab: {'n': 219, 'r': 0.417, 'ci': [0.283, 0.537], 'spearman_brown': 0.589, 'p': 1.2e-10}
+  bayes+action:w_b: {'n': 219, 'r': 0.659, 'ci': [0.567, 0.732], 'spearman_brown': 0.795, 'p': 1.1e-28}
+  bayes+action:w_b | lab: {'n': 219, 'r': 0.583, 'ci': [0.475, 0.678], 'spearman_brown': 0.736, 'p': 2.7e-21}
+  bayes+action:alpha_a: {'n': 219, 'r': 0.457, 'ci': [0.329, 0.58], 'spearman_brown': 0.627, 'p': 1.1e-12}
+  bayes+action:alpha_a | lab: {'n': 219, 'r': 0.33, 'ci': [0.188, 0.458], 'spearman_brown': 0.496, 'p': 6e-07}
+  bayes+action:w_a: {'n': 219, 'r': 0.43, 'ci': [0.302, 0.547], 'spearman_brown': 0.601, 'p': 3e-11}
+  bayes+action:w_a | lab: {'n': 219, 'r': 0.395, 'ci': [0.267, 0.511], 'spearman_brown': 0.567, 'p': 1.3e-09}
+  win+lose:alpha_r: {'n': 219, 'r': 0.436, 'ci': [0.309, 0.559], 'spearman_brown': 0.608, 'p': 1.4e-11}
+  win+lose:alpha_r | lab: {'n': 219, 'r': 0.461, 'ci': [0.337, 0.577], 'spearman_brown': 0.631, 'p': 6.2e-13}
+  win+lose:w_r: {'n': 219, 'r': 0.696, 'ci': [0.595, 0.783], 'spearman_brown': 0.821, 'p': 4.4e-33}
+  win+lose:w_r | lab: {'n': 219, 'r': 0.671, 'ci': [0.569, 0.749], 'spearman_brown': 0.803, 'p': 5.4e-30}
+  win+lose:alpha_e: {'n': 219, 'r': 0.33, 'ci': [0.184, 0.462], 'spearman_brown': 0.496, 'p': 5.9e-07}
+  win+lose:alpha_e | lab: {'n': 219, 'r': 0.326, 'ci': [0.182, 0.461], 'spearman_brown': 0.492, 'p': 8e-07}
+  win+lose:w_e: {'n': 219, 'r': 0.325, 'ci': [0.188, 0.45], 'spearman_brown': 0.491, 'p': 8.6e-07}
+  win+lose:w_e | lab: {'n': 219, 'r': 0.34, 'ci': [0.2, 0.47], 'spearman_brown': 0.508, 'p': 2.5e-07}
+parameter recovery (spearman true vs fitted):
+  all:stim:alpha_s: {'n': 43, 'spearman': 0.895}
+  all:stim:w_s: {'n': 43, 'spearman': 0.981}
+  all:action:alpha_a: {'n': 41, 'spearman': 0.946}
+  all:action:w_a: {'n': 41, 'spearman': 0.976}
+  all:bayes:h: {'n': 45, 'spearman': 0.883}
+  all:bayes:w_b: {'n': 45, 'spearman': 0.969}
+  all:stim+action:alpha_s: {'n': 48, 'spearman': 0.734}
+  all:stim+action:w_s: {'n': 48, 'spearman': 0.966}
+  all:stim+action:alpha_a: {'n': 48, 'spearman': 0.983}
+  all:stim+action:w_a: {'n': 48, 'spearman': 0.936}
+  all:bayes+action:h: {'n': 43, 'spearman': 0.787}
+  all:bayes+action:w_b: {'n': 43, 'spearman': 0.974}
+  all:bayes+action:alpha_a: {'n': 43, 'spearman': 0.972}
+  all:bayes+action:w_a: {'n': 43, 'spearman': 0.977}
+  all:win+lose:alpha_r: {'n': 220, 'spearman': 0.792}
+  all:win+lose:w_r: {'n': 220, 'spearman': 0.885}
+  all:win+lose:alpha_e: {'n': 220, 'spearman': 0.464}
+  all:win+lose:w_e: {'n': 220, 'spearman': 0.771}
+  first4:stim:alpha_s: {'n': 43, 'spearman': 0.662}
+  first4:stim:w_s: {'n': 43, 'spearman': 0.955}
+  first4:action:alpha_a: {'n': 41, 'spearman': 0.78}
+  first4:action:w_a: {'n': 41, 'spearman': 0.957}
+  first4:bayes:h: {'n': 45, 'spearman': 0.721}
+  first4:bayes:w_b: {'n': 45, 'spearman': 0.949}
+  first4:stim+action:alpha_s: {'n': 48, 'spearman': 0.468}
+  first4:stim+action:w_s: {'n': 48, 'spearman': 0.889}
+  first4:stim+action:alpha_a: {'n': 48, 'spearman': 0.946}
+  first4:stim+action:w_a: {'n': 48, 'spearman': 0.871}
+  first4:bayes+action:h: {'n': 43, 'spearman': 0.655}
+  first4:bayes+action:w_b: {'n': 43, 'spearman': 0.916}
+  first4:bayes+action:alpha_a: {'n': 43, 'spearman': 0.915}
+  first4:bayes+action:w_a: {'n': 43, 'spearman': 0.833}
+  first4:win+lose:alpha_r: {'n': 220, 'spearman': 0.669}
+  first4:win+lose:w_r: {'n': 220, 'spearman': 0.843}
+  first4:win+lose:alpha_e: {'n': 220, 'spearman': 0.25}
+  first4:win+lose:w_e: {'n': 220, 'spearman': 0.594}
+parameter correlations across mice:
+  stim+action: {'alpha_s': {'alpha_s': 1.0, 'w_s': 0.54, 'alpha_a': 0.35, 'w_a': -0.41}, 'w_s': {'alpha_s': 0.54, 'w_s': 1.0, 'alpha_a': 0.67, 'w_a': -0.82}, 'alpha_a': {'alpha_s': 0.35, 'w_s': 0.67, 'alpha_a': 1.0, 'w_a': -0.69}, 'w_a': {'alpha_s': -0.41, 'w_s': -0.82, 'alpha_a': -0.69, 'w_a': 1.0}}
+  bayes+action: {'h': {'h': 1.0, 'w_b': 0.69, 'alpha_a': 0.28, 'w_a': -0.43}, 'w_b': {'h': 0.69, 'w_b': 1.0, 'alpha_a': 0.41, 'w_a': -0.58}, 'alpha_a': {'h': 0.28, 'w_b': 0.41, 'alpha_a': 1.0, 'w_a': -0.53}, 'w_a': {'h': -0.43, 'w_b': -0.58, 'alpha_a': -0.53, 'w_a': 1.0}}
+  win+lose: {'alpha_r': {'alpha_r': 1.0, 'w_r': 0.08, 'alpha_e': -0.09, 'w_e': -0.01}, 'w_r': {'alpha_r': 0.08, 'w_r': 1.0, 'alpha_e': -0.14, 'w_e': -0.14}, 'alpha_e': {'alpha_r': -0.09, 'w_r': -0.14, 'alpha_e': 1.0, 'w_e': -0.64}, 'w_e': {'alpha_r': -0.01, 'w_r': -0.14, 'alpha_e': -0.64, 'w_e': 1.0}}

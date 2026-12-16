@@ -1,0 +1,258 @@
+{
+  "n_sessions": 473,
+  "n_mice": 145,
+  "A_by_decoding_quintile": {
+    "0": {
+      "z_prior": -1.072,
+      "wald": -0.341,
+      "synthetic": -0.001,
+      "excess": -0.34,
+      "rho": -0.348
+    },
+    "1": {
+      "z_prior": 0.145,
+      "wald": 0.093,
+      "synthetic": -0.0,
+      "excess": 0.093,
+      "rho": -0.126
+    },
+    "2": {
+      "z_prior": 0.686,
+      "wald": 0.073,
+      "synthetic": -0.022,
+      "excess": 0.095,
+      "rho": -0.041
+    },
+    "3": {
+      "z_prior": 1.264,
+      "wald": 0.408,
+      "synthetic": 0.009,
+      "excess": 0.4,
+      "rho": 0.115
+    },
+    "4": {
+      "z_prior": 3.065,
+      "wald": 0.719,
+      "synthetic": 0.005,
+      "excess": 0.714,
+      "rho": 0.305
+    }
+  },
+  "A_excess_over_synthetic_null": {
+    "all_sessions": {
+      "wald": {
+        "mice": 145,
+        "mean": 0.174,
+        "p": 0.0035
+      },
+      "z_vs_synthetic": {
+        "mice": 145,
+        "mean": 0.174,
+        "p": 0.0074
+      }
+    },
+    "prior_decodable": {
+      "wald": {
+        "mice": 77,
+        "mean": 0.615,
+        "p": 4.9e-06
+      },
+      "z_vs_synthetic": {
+        "mice": 77,
+        "mean": 0.701,
+        "p": 6.2e-06
+      }
+    }
+  },
+  "B_saturated_base": {
+    "all_sessions": {
+      "wald": {
+        "mice": 145,
+        "mean": 0.156,
+        "p": 0.0074
+      },
+      "z_vs_synthetic": {
+        "mice": 145,
+        "mean": 0.143,
+        "p": 0.033
+      },
+      "zero_contrast": {
+        "mice": 136,
+        "mean": 0.059,
+        "p": 0.31
+      }
+    },
+    "prior_decodable": {
+      "wald": {
+        "mice": 77,
+        "mean": 0.519,
+        "p": 6.5e-05
+      },
+      "z_vs_synthetic": {
+        "mice": 77,
+        "mean": 0.597,
+        "p": 4.7e-05
+      },
+      "zero_contrast": {
+        "mice": 71,
+        "mean": 0.287,
+        "p": 0.0083
+      }
+    }
+  },
+  "C_cv_selection": {
+    "n_sessions_selected": 53,
+    "selected_wald_2nd_half": {
+      "mice": 41,
+      "mean": 0.428,
+      "p": 0.0085
+    },
+    "selected_wald_sat_2nd_half": {
+      "mice": 41,
+      "mean": 0.369,
+      "p": 0.02
+    },
+    "not_selected_wald_2nd_half": {
+      "mice": 142,
+      "mean": 0.117,
+      "p": 0.027
+    }
+  },
+  "D_null_diagnostics_medians": {
+    "r2_pseudo_mean": -0.086,
+    "r2_perm_mean": -0.0709,
+    "r2_pseudo_sd": 0.0735,
+    "r2_perm_sd": 0.0913,
+    "ac10_true": 0.4732,
+    "ac10_pseudo": 0.4249,
+    "ac10_perm": 0.4663,
+    "ac50_true": -0.1894,
+    "ac50_pseudo": -0.1459,
+    "ac50_perm": -0.2102,
+    "lf_true": 0.4131,
+    "lf_pseudo": 0.385,
+    "lf_perm": 0.4283,
+    "r2_pseudo_mean_minus_r2_perm_mean_wilcoxon_p": 9.5e-17,
+    "r2_pseudo_sd_minus_r2_perm_sd_wilcoxon_p": 1.2e-15,
+    "lf_pseudo_minus_lf_perm_wilcoxon_p": 1.1e-12,
+    "lf_true_minus_lf_pseudo_wilcoxon_p": 3.6e-15,
+    "lf_true_minus_lf_perm_wilcoxon_p": 0.33,
+    "ac50_true_minus_ac50_pseudo_wilcoxon_p": 3.6e-15
+  },
+  "E_decoding_perm_null_after_movement_removal": {
+    "all_units": {
+      "mice": 144,
+      "mean": 0.086,
+      "p": 0.29
+    },
+    "cosmos": {
+      "CB": {
+        "mice": 42,
+        "mean": 0.187,
+        "p": 0.43
+      },
+      "CNU": {
+        "mice": 59,
+        "mean": -0.11,
+        "p": 0.6
+      },
+      "CTXsp": {
+        "mice": 32,
+        "mean": -0.136,
+        "p": 0.52
+      },
+      "HB": {
+        "mice": 56,
+        "mean": 0.152,
+        "p": 0.3
+      },
+      "HPF": {
+        "mice": 118,
+        "mean": 0.03,
+        "p": 0.72
+      },
+      "HY": {
+        "mice": 37,
+        "mean": 0.11,
+        "p": 0.27
+      },
+      "Isocortex": {
+        "mice": 113,
+        "mean": 0.076,
+        "p": 0.43
+      },
+      "MB": {
+        "mice": 86,
+        "mean": 0.397,
+        "p": 0.0044
+      },
+      "OLF": {
+        "mice": 41,
+        "mean": -0.329,
+        "p": 0.13
+      },
+      "TH": {
+        "mice": 101,
+        "mean": 0.218,
+        "p": 0.08
+      }
+    }
+  },
+  "F_within_session_raw_r2": {
+    "n": 473,
+    "r": 0.256,
+    "spearman_brown": 0.408
+  },
+  "G_cosmos_decodable_z_vs_synthetic": {
+    "CB": {
+      "mice": 17,
+      "mean": 1.121,
+      "p": 0.00094
+    },
+    "CNU": {
+      "mice": 21,
+      "mean": 0.474,
+      "p": 0.029
+    },
+    "CTXsp": {
+      "mice": 11,
+      "mean": 0.136,
+      "p": 0.76
+    },
+    "HB": {
+      "mice": 22,
+      "mean": 0.274,
+      "p": 0.18
+    },
+    "HPF": {
+      "mice": 45,
+      "mean": 0.05,
+      "p": 0.78
+    },
+    "HY": {
+      "mice": 13,
+      "mean": 0.048,
+      "p": 0.89
+    },
+    "Isocortex": {
+      "mice": 54,
+      "mean": 0.336,
+      "p": 0.052
+    },
+    "MB": {
+      "mice": 39,
+      "mean": 0.553,
+      "p": 0.025
+    },
+    "OLF": {
+      "mice": 17,
+      "mean": -0.297,
+      "p": 0.34
+    },
+    "TH": {
+      "mice": 47,
+      "mean": 0.472,
+      "p": 0.02
+    }
+  }
+}
