@@ -755,3 +755,15 @@ Every comment was checked against the code and the result files; valid points we
 ## 2026-12-16: Zenodo archive
 - Release v1.0.0 archived on Zenodo: DOI 10.5281/zenodo.25303948. Added to the code-availability statement,
   the `omidi2026code` reference, `CITATION.cff` and the README badge. The repository is public.
+
+## 2026-12-16: review round 8 (presentation and reproducibility)
+- Affiliation: Department of Neuroscience and Endocrinology, School of Biology, College of Science, University
+  of Tehran, Tehran, Iran (paper, CITATION.cff, status).
+- Fig 6 / Results: the behavioural split-half reliability (0.64; 0.78 after Spearman–Brown) comes from the 78 of
+  the 145 neural mice with enough sessions for an odd–even split; detectable correlation 0.23 with all 145 mice,
+  0.31 with the 78.
+- Supplement: the later-window wording separates the two ordered windows (−0.21, −0.34) from the random window
+  (−0.70); Table S4 starts on a new page.
+- Code reference printed with its DOI like the other references; PDF title and author metadata set.
+- README: 78,193 units from 482 sessions (473 meet the decoding criteria). `requirements.txt` pinned to the
+  versions in the Methods.

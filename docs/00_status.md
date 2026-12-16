@@ -3,7 +3,7 @@
 **Manuscript title:** Learned priors in mice: stable individual reliance, an inverse association with sensory
 sensitivity, and choice-predictive pre-stimulus signals
 
-**Author:** Hossein Omidi (School of Biology, College of Science, University of Tehran)
+**Author:** Hossein Omidi (Department of Neuroscience and Endocrinology, School of Biology, College of Science, University of Tehran)
 
 **Data:** International Brain Laboratory (IBL) open data. Behaviour: 4,590 sessions after QC from 316 mice
 (5,314 downloaded), 12 laboratories. Neural: 722 probes, 78,193 good units, 473 analysed sessions, 145 mice.

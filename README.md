@@ -6,7 +6,7 @@ Do individual mice differ stably in how much they rely on learned priors? Do the
 precision of their sensory evidence, as Bayesian theory predicts? And how is the prior expressed in brain-wide
 neural activity before a decision? This repository holds the complete analysis code, intermediate results,
 figures and manuscript of a secondary analysis of the open data of the International Brain Laboratory (IBL):
-4,590 behavioural sessions from 316 mice and 78,193 Neuropixels units from 473 sessions.
+4,590 behavioural sessions from 316 mice and 78,193 Neuropixels units from 482 sessions (473 sessions from 145 mice met the decoding criteria).
 
 Main findings:
 - The weight a mouse places on its learned prior is a reliable, continuous individual trait (split-half

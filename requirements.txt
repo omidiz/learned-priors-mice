@@ -1,9 +1,10 @@
-ONE-api
-numpy
-pandas
-pyarrow
-scipy
-scikit-learn
-joblib
-matplotlib
-requests
+# Versions used for the analyses and figures reported in the manuscript (Python 3.13)
+ONE-api==3.6.2
+numpy==2.5.3
+pandas==3.0.5
+pyarrow==26.0.1
+scipy==1.18.1
+scikit-learn==1.10.0
+joblib==1.6.0
+matplotlib==3.11.2
+requests==2.34.2
