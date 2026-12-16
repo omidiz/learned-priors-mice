@@ -43,6 +43,7 @@ sensitivity, and choice-predictive pre-stimulus signals
 | Round 4 checks | Ideal-observer scaling, logit covariate, midbrain nuclei (`scripts/29_round4_checks.py`) | Slope matches observers differing in sensory noise; MB signal mainly from APN and SNr |
 | Final-writing checks | Weight-rate bootstrap (`scripts/30_ratio_bootstrap.py`); leave-one-lab-out sensitivity relation (`scripts/31_lolo_sensitivity.py`) | Gap narrows but remains for win+lose (0.15 [0.00, 0.33]); sensitivity ρ −0.28 to −0.38 with each lab left out |
 | Review round 5 checks | Prior users by CV, error-trace parameters, sensitivity vs every model's weight, coupling under permutation-null selection, midbrain FDR and CV tests, sample flow (`scripts/32_review_checks.py`); synthetic-decoder correlation check (`scripts/33_synthetic_rho_check.py`); outputs in `results/review/` | CV prior users 207/207; decodable 130 sessions; coupling stronger with the permutation null (0.70); synthetic-null adjustment changes nothing (0.55); midbrain CV-selected p = 0.06 (claims tempered) |
+| Step 15 and cross-fit (primary coupling) | Genotype with a stable seed; fully cross-fitted coupling decoder (`notebooks/15_round6_review.ipynb`, `results/step15/`); decoder decomposition (`scripts/34_crossfit_decomposition.py`, Table S4); `32`/`33` rerun on the cross-fitted decoder | Genotype unchanged (min q 0.35). Coupling: base − synthetic 0.62 (p = 2e−5); strictest 0.32 (p = 0.014); 0% contrast n.s.; permutation-null selection strictest 0.25 (p = 0.11); no Cosmos division passes. Decrease reflects a weaker decoder, not leakage. Midbrain coupling claim removed |
 
 Full details of every step, including withdrawn claims: `docs/results_log.md`.
 
@@ -51,10 +52,10 @@ Full details of every step, including withdrawn claims: `docs/results_log.md`.
 | Item | State |
 |---|---|
 | `paper/main.tex` + `paper/sections/` | Full journal-neutral draft: Abstract, Introduction, Results, Discussion, Methods, figure captions |
-| `paper/supplement.tex` | Table S1 (missing sessions), Supplementary Note 1, Figs S1–S2 |
+| `paper/supplement.tex` | Tables S1–S4, Supplementary Note 1, Figs S1–S2 |
 | `paper/refs.bib` | 38 references; DOIs and bibliographic data checked against Crossref |
 | Figures | `figures/` (built by `scripts/28_figures_v4.py`) |
-| Project report | `reports/project_report.pdf` (version 6, after four review rounds and final proofreading) |
+| Project report | `reports/project_report.pdf` (version 7, with the fully cross-fitted coupling analysis) |
 
 ## Next
 

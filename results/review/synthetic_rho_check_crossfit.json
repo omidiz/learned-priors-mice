@@ -1,0 +1,42 @@
+{
+  "n_sessions": 130,
+  "n_mice": 77,
+  "base": {
+    "realised_minus_target_rho": {
+      "median_of_session_mean": -0.0098,
+      "median_of_session_sd": 0.0915,
+      "median_abs_dev": 0.0757,
+      "median_rho": 0.215
+    },
+    "median_slope_wald_on_dev": 2.152,
+    "z_vs_null": {
+      "mice": 77,
+      "mean": 0.593,
+      "p": 1.8e-05
+    },
+    "z_vs_null_adjusted": {
+      "mice": 77,
+      "mean": 0.604,
+      "p": 4e-05
+    }
+  },
+  "satmv": {
+    "realised_minus_target_rho": {
+      "median_of_session_mean": 0.0012,
+      "median_of_session_sd": 0.0807,
+      "median_abs_dev": 0.0682,
+      "median_rho": 0.072
+    },
+    "median_slope_wald_on_dev": 1.673,
+    "z_vs_null": {
+      "mice": 77,
+      "mean": 0.301,
+      "p": 0.017
+    },
+    "z_vs_null_adjusted": {
+      "mice": 77,
+      "mean": 0.316,
+      "p": 0.016
+    }
+  }
+}

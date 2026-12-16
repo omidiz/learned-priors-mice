@@ -162,16 +162,22 @@ def main():
     S13 = pd.read_csv(ROOT / "results/step13/neural_metrics.csv")
     S13 = S13[S13.subject.isin(wt)]
     a13 = S13[S13.level == "all"].set_index("eid")[["p_prior", "p_prior_perm", "z_prior_h1"]]
-    K = pd.read_csv(ROOT / "results/step14/coupling_metrics.csv")
-    K = K[K.subject.isin(wt)].join(a13, on="eid")
-    A = K[(K.level == "all") & K.has_video]
-    sels = {"model_null": A.p_prior < 0.05, "permutation_null": A.p_prior_perm < 0.05,
-            "both_nulls": (A.p_prior < 0.05) & (A.p_prior_perm < 0.05)}
-    R["D_coupling_by_selection"] = {
-        k: {"sessions": int(s.sum()), "mice": int(A[s].subject.nunique()),
-            **{c: mtest(A[s], c) for c in ("wald_base", "z_base_vs_syn", "z_sat_vs_syn", "z_sat_vs_syn_moveres",
-                                            "wald_zero_sat_moveres")}}
-        for k, s in sels.items()}
+    # primary: fully cross-fitted decoder (step 15); previous decoder (step 14) kept for comparison
+    COUP = {"": ROOT / "results/step15/coupling_crossfit/coupling_metrics.csv",
+            "_previous_decoder": ROOT / "results/step14/coupling_metrics.csv"}
+    KK = {}
+    for tag, path in COUP.items():
+        K = pd.read_csv(path)
+        K = K[K.subject.isin(wt)].join(a13, on="eid")
+        KK[tag] = K
+        A = K[(K.level == "all") & K.has_video]
+        sels = {"model_null": A.p_prior < 0.05, "permutation_null": A.p_prior_perm < 0.05,
+                "both_nulls": (A.p_prior < 0.05) & (A.p_prior_perm < 0.05)}
+        R["D_coupling_by_selection" + tag] = {
+            k: {"sessions": int(s.sum()), "mice": int(A[s].subject.nunique()),
+                **{c: mtest(A[s], c) for c in ("wald_base", "z_base_vs_syn", "z_sat_vs_syn",
+                                                "z_sat_vs_syn_moveres", "wald_zero_sat_moveres")}}
+            for k, s in sels.items()}
 
     E = {}
     Cm = S13[S13.level == "cosmos"]
@@ -187,11 +193,13 @@ def main():
     E["beryl_regions_tested_ge5_mice"] = int((nb >= 5).sum())
     R["E_decoding_cosmos_fdr"] = E
 
-    sel = set(A[A.z_prior_h1 > 1.645].eid)
-    MB = K[(K.level == "cosmos") & (K.region == "MB") & K.eid.isin(sel) & K.has_video]
-    R["F_midbrain_cv_selected_2nd_half"] = {c: mtest(MB, c) for c in ("wald_sat_h2", "wald_sat_h2_moveres")}
-    MBd = K[(K.level == "cosmos") & (K.region == "MB") & K.eid.isin(set(A[sels["permutation_null"]].eid))]
-    R["F_midbrain_perm_decodable"] = {c: mtest(MBd, c) for c in ("z_sat_vs_syn", "z_sat_vs_syn_moveres")}
+    for tag, K in KK.items():
+        A = K[(K.level == "all") & K.has_video]
+        sel = set(A[A.z_prior_h1 > 1.645].eid)
+        MB = K[(K.level == "cosmos") & (K.region == "MB") & K.eid.isin(sel) & K.has_video]
+        R["F_midbrain_cv_selected_2nd_half" + tag] = {c: mtest(MB, c) for c in ("wald_sat_h2", "wald_sat_h2_moveres")}
+        MBd = K[(K.level == "cosmos") & (K.region == "MB") & K.eid.isin(set(A[A.p_prior_perm < 0.05].eid))]
+        R["F_midbrain_perm_decodable" + tag] = {c: mtest(MBd, c) for c in ("z_sat_vs_syn", "z_sat_vs_syn_moveres")}
 
     # G. sample flow
     log = pd.read_csv(ROOT / "results/step02/download_log_shard0.csv")

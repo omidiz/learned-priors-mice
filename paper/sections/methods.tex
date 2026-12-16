@@ -199,12 +199,15 @@ the whole session, and $\lambda$ was not selected in a nested loop. Both make ab
 values slightly optimistic. Every null sample was processed in exactly the same way, so the
 comparison with the nulls is matched.
 
-In the coupling analyses below, the decoded target and all behavioural regressors were computed
-with parameters fitted without the test fold. The decoder itself retained two weak dependencies
-on the test fold: $\lambda$ was chosen by cross-validated $R^2$ over all folds, and the training
-targets for a given test fold used learning rates fitted on data that included it. Units were
-scaled with whole-session statistics in this step, which uses no choice or target
-information.
+For the coupling analyses below, the decoder was fully cross-fitted: for each test fold, the
+training target was the choice trace with a learning rate fitted without that fold, units were
+standardised with training-fold statistics, and $\lambda$ was chosen by inner cross-validation
+(leave one training fold out) over the training folds only. The decoded target and all
+behavioural regressors of the coupling model were likewise computed with parameters fitted
+without the test fold. An earlier version of the decoder scaled units with whole-session
+statistics, chose $\lambda$ over all folds and trained every fold on the target fitted on the
+whole session; it is reported for comparison, together with a decomposition of the difference
+(Table~S4).
 
 Significance was assessed against two null distributions:
 \begin{itemize}

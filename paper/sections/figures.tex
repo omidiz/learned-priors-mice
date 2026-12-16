@@ -52,7 +52,8 @@ pseudo-session priors and other sessions' priors: the model-based null lacks slo
 \begin{figure}[p]
 \centering\includegraphics[width=\textwidth]{fig5_coupling_misspecification.pdf}
 \caption{\textbf{The neural prior predicts choices beyond the behavioural model.}
-(A) Coupling (Wald $z$ of the decoded prior in the choice model) against decoding quality, for
+All panels use the fully cross-fitted decoder.
+(A) Coupling (Wald $z$ of the decoded prior above the saturated base) against decoding quality, for
 the neural decoder and for synthetic decoders that reproduce its correlation with the
 behavioural prior and its residual temporal structure, but not its alignment with choices. (B) Prior-decodable sessions (130 sessions, 77 mice) under
 increasingly strict tests (green: movements removed from the neural activity). The first column
@@ -63,7 +64,7 @@ saturated base with movements removed, on 0\%-contrast trials and in sessions se
 first half and tested on the second half (all contrasts). Mouse-level means $\pm$ 95\% CI;
 two-sided $t$-tests across mice; $n$, mice.
 (C) Cosmos divisions under the strictest test (saturated base, movements removed, relative to
-the synthetic null; green: FDR $q<0.05$; number of mice in parentheses).
+the synthetic null; number of mice in parentheses). No division passed FDR correction.
 (D) Decoder--prior correlation split into within-fold and between-fold parts across decoding
 quintiles; inset numbers give the mean fold-level coupling in the worst quintile for folds with
 negative and positive decoder sign.}

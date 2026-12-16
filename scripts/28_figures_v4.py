@@ -86,17 +86,18 @@ def fig3(root, out, wt, F):
 def fig5(root, out, wt):
     S13 = pd.read_csv(root / "results/step13/neural_metrics.csv")
     s13 = S13[S13.level == "all"].set_index("eid")[["p_prior", "z_prior", "z_prior_h1"]]
-    K = pd.read_csv(root / "results/step14/coupling_metrics.csv")
+    # primary analysis: fully cross-fitted decoder (step 15)
+    CF = root / "results/step15/coupling_crossfit"
+    K = pd.read_csv(CF / "coupling_metrics.csv")
     K = K[K.subject.isin(wt)].join(s13, on="eid")
     A = K[K.level == "all"].copy()
     dec, sel = A.p_prior < 0.05, A.z_prior_h1 > 1.645
+    A["q"] = pd.qcut(A.z_prior, 5, labels=False)
     fig, ax = plt.subplots(1, 4, figsize=(14.5, 3.25), gridspec_kw={"width_ratios": [1.05, 1.45, 1.3, 1.05]})
-    # A: coupling vs decoding quality, neural vs synthetic (step 13)
-    tab = pd.read_csv(root / "results/step13/summary/coupling_by_decoding_quintile.csv")
-    if "z_prior.1" in tab:
-        tab = tab.drop(columns="z_prior").rename(columns={"z_prior.1": "z_prior"})
-    ax[0].plot(tab.z_prior, tab.wald, "o-", color=C[0], label="neural decoder")
-    ax[0].plot(tab.z_prior, tab.synthetic, "s--", color=C[1], label="synthetic decoder\n(misspecification only)")
+    # A: coupling vs decoding quality, neural vs synthetic decoders (saturated model)
+    tab = A.groupby("q")[["z_prior", "wald_sat", "syn_sat_mean"]].mean()
+    ax[0].plot(tab.z_prior, tab.wald_sat, "o-", color=C[0], label="neural decoder")
+    ax[0].plot(tab.z_prior, tab.syn_sat_mean, "s--", color=C[1], label="synthetic decoder\n(misspecification only)")
     ax[0].axhline(0, color=AXIS, lw=0.8)
     ax[0].set(xlabel="prior decoding z (quintile mean)", ylabel="coupling Wald z (session mean)",
               title="Not model misspecification")
@@ -136,19 +137,18 @@ def fig5(root, out, wt):
     for i, (r, m, e, p, n) in enumerate(rows):
         ax[2].bar(i, m, yerr=e, color=C[2] if q[i] < 0.05 else "#c2c2c2", capsize=2, width=0.6)
     ax[2].axhline(0, color=AXIS, lw=0.8)
-    ax[2].set_xticks(range(len(rows)), [f"{t[0]}\n({t[4]})" for t in rows], fontsize=6)
+    ax[2].set_xticks(range(len(rows)), [f"{t[0].replace('Isocortex', 'Iso-\ncortex')}\n({t[4]})" for t in rows], fontsize=6)
     ax[2].set(ylabel="saturated − synthetic (z),\nmovements removed",
               title="By division (green: FDR q < 0.05; n mice)")
     ax[2].grid(axis="x", visible=False)
     panel(ax[2], "C")
     # D: why poorly decoded sessions show negative coupling
-    A["q"] = pd.qcut(A.z_prior, 5, labels=False)
     g = A.groupby("q")[["rho_decoder_prior", "rho_within", "rho_between", "z_prior"]].mean()
     ax[3].plot(g.z_prior, g.rho_decoder_prior, "o-", color=INK2, label="overall")
     ax[3].plot(g.z_prior, g.rho_within, "s-", color=C[0], label="within folds")
     ax[3].plot(g.z_prior, g.rho_between, "^--", color=C[1], label="between fold means")
     ax[3].axhline(0, color=AXIS, lw=0.8)
-    Fl = pd.read_csv(root / "results/step14/summary/fold_level.csv")
+    Fl = pd.read_csv(CF / "summary/fold_level.csv")
     w0 = Fl[Fl.quintile == 0]
     ax[3].text(0.97, 0.30, "worst quintile, fold coupling:\n"
                f"decoder sign − : {w0.wald[w0.r_test < 0].mean():+.2f}\n"

@@ -203,56 +203,69 @@ destroyed. Synthetic decoders produced no coupling at any level of decoding qual
 (Fig.~\ref{fig:coupling}A).
 
 In the 130 sessions (77 mice) in which the prior was decodable, coupling exceeded this
-misspecification null and survived every progressively stricter control
-(Fig.~\ref{fig:coupling}B): relative to the synthetic null above the base model ($z=0.69$,
-$p=1\times10^{-6}$), above a saturated behavioural base that added the true block side and ten
-multi-timescale history regressors ($z=0.61$, $p=8\times10^{-6}$), and after additionally
-regressing movements out of the neural activity ($z=0.53$, $p=8\times10^{-5}$). Significant
-coupling persisted on 0\%-contrast trials, where there is no visual evidence (Wald $z=0.21$ above the saturated base, movements removed;
-$p=0.044$, 71 mice), and under cross-validated session selection, in which sessions were
+misspecification null (Fig.~\ref{fig:coupling}B): relative to the synthetic null above the base
+model ($z=0.62$, $p=2\times10^{-5}$), and above a saturated behavioural base that added the true
+block side and ten multi-timescale history regressors ($z=0.50$, $p=3\times10^{-4}$). It weakened
+but remained significant after movements were additionally regressed out of the neural activity
+($z=0.32$, $p=0.014$), and under cross-validated session selection, in which sessions were
 selected on decoding in the first half (one-sided $z>1.645$ relative to the model-based null) and
-tested on the held-out second half (Wald $z=0.39$, $p=0.006$, 53 sessions, 41 mice).
+tested on the held-out second half (Wald $z=0.29$, $p=0.03$, 53 sessions, 41 mice). On
+0\%-contrast trials alone, where there is no visual evidence, coupling above the saturated base
+after movement removal was positive but not significant (Wald $z=0.13$, $p=0.16$, 71 mice).
 
 Because the model-based null used to select these sessions is liberal, we repeated the analysis
-on sessions selected with the calibrated permutation null. Coupling was, if anything, stronger
-(94 sessions, 62 mice; relative to the synthetic null above the base model, $z=0.79$,
-$p=1\times10^{-6}$; saturated base with movements removed, $z=0.70$, $p=5\times10^{-6}$), and
-also when both nulls were required (78 sessions, 54 mice; $z=0.77$ and $0.67$,
-$p\leq1\times10^{-4}$). Finally, because the target is slowly varying, the circular shift does not
-keep each synthetic decoder's correlation with the behavioural prior exactly equal to that of
-the neural decoder. The deviation was unbiased on average (median absolute deviation 0.06), and
-adjusting each session's null to zero deviation left coupling unchanged ($z=0.71$ and $0.55$ for
-the two tests above, both $p<1\times10^{-4}$).
+on sessions selected with the calibrated permutation null (94 sessions, 62 mice). Coupling relative
+to the synthetic null was stronger above the base model ($z=0.76$, $p=4\times10^{-6}$) and above the
+saturated base ($z=0.69$, $p=7\times10^{-6}$), but after movement removal it was no longer
+significant ($z=0.25$, $p=0.11$), whereas the 0\%-contrast test was ($z=0.26$, $p=0.010$, 57 mice).
+Requiring both nulls (78 sessions, 54 mice) gave the same pattern ($z=0.79$, $p=6\times10^{-6}$
+above the base model; $z=0.28$, $p=0.10$ after movement removal). Because the target is slowly
+varying, the circular shift does not keep each synthetic decoder's correlation with the behavioural
+prior exactly equal to that of the neural decoder. The deviation was unbiased on average (median
+absolute deviation 0.07), and adjusting each session's null to zero deviation left coupling
+unchanged ($z=0.60$, $p=4\times10^{-5}$, and $z=0.32$, $p=0.016$, for the base model and the
+saturated base with movements removed).
 
 The effect was modest: one standard deviation of the decoded prior shifted the probability of a
-leftward choice by about 2.2 percentage points ($p=2\times10^{-5}$). Across all 473 sessions,
-including those without decodable prior information, coupling was not significant ($z=0.11$,
-$p=0.08$).
+leftward choice by about 2.2 percentage points ($p=2\times10^{-4}$). Across all 473 sessions,
+including those without decodable prior information, coupling was not significant ($z=-0.02$,
+$p=0.71$). Coupling above the behavioural model is therefore robust to misspecification of that
+model, but it is partly shared with pre-stimulus movements, and the part that is independent of
+movements is small and depends on how sessions are selected.
 
-Among the ten Cosmos divisions, only the midbrain passed false-discovery correction under the
-strictest coupling test (saturated base, movements removed, relative to the synthetic null;
-$z=0.61$, $p=0.004$, $q=0.043$, 39 mice; Fig.~\ref{fig:coupling}C). Cerebellar coupling, which
-passed correction with the standard base model before movement removal, did not survive
-movement regression ($p=0.09$, 17 mice). Midbrain coupling remained significant in sessions
-selected with the permutation null ($z=0.72$, $p=0.005$, 28 mice). Under cross-validated
-session selection it was positive but not significant ($z=0.37$, $p=0.06$, 21 sessions, 18
-mice). The midbrain was therefore the only division in which pre-stimulus prior activity was
-both decodable and coupled to choices under the strictest controls, although this regional
-result rests on modest samples.
+These estimates come from a fully cross-fitted decoder, in which each test fold's training
+target, unit scaling and ridge penalty were all estimated without that fold (Methods). An
+earlier version of the decoder scaled units with whole-session statistics and chose the penalty
+over all folds; it gave larger estimates (strictest test $z=0.53$, $p=8\times10^{-5}$;
+0\%-contrast test $p=0.044$). Changing the three ingredients one at a time showed that the
+difference did not reflect leakage of the target: fitting each fold's target without the test
+fold left the strictest test unchanged ($z=0.55$ to $0.56$), whereas training-fold scaling and
+nested penalty selection weakened the decoder (median decoder--prior correlation $0.21$ to
+$0.07$) and with it the coupling ($z=0.32$, $p=0.01$; Table~S4).
+
+No Cosmos division passed false-discovery correction under the strictest coupling test
+(saturated base, movements removed, relative to the synthetic null; all $q\geq0.80$;
+Fig.~\ref{fig:coupling}C). Before movement removal, coupling relative to the synthetic null above
+the saturated base passed correction in the cerebellum ($z=1.04$, $q=0.015$, 17 mice) but not in
+the midbrain ($z=0.51$, $p=0.028$, $q=0.12$, 39 mice). Midbrain coupling was not significant in
+sessions selected with the permutation null ($z=0.37$, $p=0.12$, 28 mice) or under
+cross-validated session selection ($z=0.39$, $p=0.06$, 21 sessions, 18 mice). Choice-predictive
+prior signals could therefore be established only for the pooled population, not for any single
+division.
 
 Finally, we examined the negative coupling in the most poorly decoded sessions
 (Fig.~\ref{fig:coupling}A), which the synthetic null did not reproduce. We decomposed the
-decoder--prior correlation in these sessions. The overall correlation was negative ($-0.29$),
-but the within-fold correlation was weakly positive ($+0.08$), and the correlation between fold
-means was strongly negative ($-0.88$; Fig.~\ref{fig:coupling}D). Under contiguous
+decoder--prior correlation in these sessions. The overall correlation was negative ($-0.34$),
+the within-fold correlation was close to zero ($+0.01$), and the correlation between fold means
+was strongly negative ($-0.84$; Fig.~\ref{fig:coupling}D). Under contiguous
 cross-validation with a slowly varying target, a decoder without signal predicts the training
 mean, which is anti-correlated with the mean of the held-out fold. The fold indicators of the
 coupling model absorb this component.
 
-Within folds, the sign of the decoder was unstable. In the worst-decoded quintile, 35\% of folds
-had a negative test correlation, compared with 5\% in the best quintile. Within the worst quintile,
-fold-level coupling followed the fold's decoder sign ($\rho=0.28$, $p=6\times10^{-10}$; mean coupling $-0.24$ in
-negative-sign folds versus $+0.18$ in positive-sign folds). Negative coupling therefore reflects
+Within folds, the sign of the decoder was unstable. In the worst-decoded quintile, 40\% of folds
+had a negative test correlation, compared with 7\% in the best quintile. Within the worst quintile,
+fold-level coupling followed the fold's decoder sign ($\rho=0.29$, $p=2\times10^{-10}$; mean coupling $-0.20$ in
+negative-sign folds versus $+0.19$ in positive-sign folds). Negative coupling therefore reflects
 decoders with flipped signs rather than a neural signal that opposes the prior.
 
 \subsection{Individual brain--behaviour links cannot be tested with these data}

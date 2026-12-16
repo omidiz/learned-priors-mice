@@ -9,7 +9,8 @@ It then compares the coupling z against (i) the original null and (ii) a null ad
 correlation deviation (per-session regression of synthetic Wald z on the deviation, evaluated
 at zero), for the base model and for the saturated base after movement removal.
 
-    python scripts/33_synthetic_rho_check.py --out results/review
+    python scripts/33_synthetic_rho_check.py --out results/review               # previous decoder
+    python scripts/33_synthetic_rho_check.py --crossfit --out results/review    # fully cross-fitted
 """
 import argparse
 import glob
@@ -21,6 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 os.environ["PRIORSPEED_N_PSEUDO"] = "0"
+CROSSFIT = "--crossfit" in sys.argv
 
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
@@ -59,6 +61,12 @@ def null_with_rho(tg, yhat, target, levels, rng, extra):
             "slope_wald_on_dev": float(b[0])}
 
 
+def fit(X, tg, target):
+    if CROSSFIT:
+        return decode.cv_ridge_crossfit(X, tg["prior_fold"], target)[0]
+    return decode.cv_ridge_folds(X, target)[0]
+
+
 def job(item):
     i, eid, trials, files, move = item
     probes = []
@@ -85,13 +93,13 @@ def job(item):
         Mv = decode.movement_matrix(move, tid)
         target = tg["prior_cv"]
         out = {"eid": eid}
-        yh = decode.cv_ridge_folds(X, target)[0]
+        yh = fit(X, tg, target)
         for k, v in null_with_rho(tg, yh, target, lev, rng, Mv).items():
             out[f"base_{k}"] = v
         M1 = np.column_stack([np.ones(n), Mv])
         Xr = X - M1 @ np.linalg.lstsq(M1, X, rcond=None)[0] + X.mean(0)
         Xr = Xr[:, Xr.std(0) > 0]
-        yh = decode.cv_ridge_folds(Xr, target)[0]
+        yh = fit(Xr, tg, target)
         sat = np.column_stack([tg["sat"], Mv])
         for k, v in null_with_rho(tg, yh, target, lev, rng, sat).items():
             out[f"satmv_{k}"] = v
@@ -114,6 +122,7 @@ def main():
     ap.add_argument("--step13", default=str(ROOT / "results/step13/neural_metrics.csv"))
     ap.add_argument("--out", required=True)
     ap.add_argument("--max-sessions", type=int, default=None)
+    ap.add_argument("--crossfit", action="store_true", help="fully cross-fitted decoder (primary)")
     args = ap.parse_args()
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -136,7 +145,8 @@ def main():
     res = pmap(job, items, desc="synthetic-null check")
     D = pd.DataFrame([r for x in res for r in x])
     D = D.join(T.groupby("eid")[["subject"]].first(), on="eid")
-    D.to_csv(out / "synthetic_rho_check.csv", index=False)
+    stem = "synthetic_rho_check_crossfit" if args.crossfit else "synthetic_rho_check"
+    D.to_csv(out / f"{stem}.csv", index=False)
     R = {"n_sessions": int(len(D)), "n_mice": int(D.subject.nunique())}
     for p in ("base", "satmv"):
         R[p] = {"realised_minus_target_rho": {
@@ -146,7 +156,7 @@ def main():
                     "median_rho": round(float(D[f"{p}_rho"].median()), 3)},
                 "median_slope_wald_on_dev": round(float(D[f"{p}_slope_wald_on_dev"].median()), 3),
                 "z_vs_null": mtest(D, f"{p}_z"), "z_vs_null_adjusted": mtest(D, f"{p}_z_adj")}
-    (out / "synthetic_rho_check.json").write_text(json.dumps(R, indent=2))
+    (out / f"{stem}.json").write_text(json.dumps(R, indent=2))
     print(json.dumps(R, indent=2))
 
 

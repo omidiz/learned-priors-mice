@@ -722,3 +722,18 @@ Every comment was checked against the code and the result files; valid points we
   0.32. The median decoder–prior correlation falls from 0.21 to 0.07. The decrease therefore reflects a weaker
   decoder (scaling under non-stationary firing and smaller training sets for λ), not leakage of choice
   information through the target's learning rate.
+
+## 2026-12-16: cross-fitted decoder adopted as the primary coupling analysis
+- Fig 5 is rebuilt from `results/step15/coupling_crossfit/` (`scripts/28_figures_v4.py`); panel A now shows the
+  saturated-base Wald z and the mean synthetic Wald z per decoding quintile from the same run.
+- `scripts/32_review_checks.py` now reports coupling by selection and the midbrain tests for the cross-fitted
+  decoder (primary) and the previous decoder (suffix `_previous_decoder`). Cross-fitted, permutation-null
+  selection (94 sessions, 62 mice): base − synthetic 0.76 (p = 4e-6); saturated − synthetic 0.69 (p = 7e-6);
+  with movements removed 0.25 (p = 0.11, n.s.); 0% contrast with movements removed 0.26 (p = 0.010). Both nulls
+  (78/54): 0.79 (p = 6e-6) and 0.28 (p = 0.10). Midbrain: permutation-selected 0.37 (p = 0.12); CV-selected 0.39
+  (p = 0.06).
+- `scripts/33_synthetic_rho_check.py --crossfit`: median |deviation| 0.07; adjusted null leaves coupling
+  unchanged (base 0.60, p = 4e-5; strictest 0.32, p = 0.016).
+- `scripts/34_crossfit_decomposition.py` (replaces the scratch analysis; Table S4) reproduces the decomposition.
+- Manuscript: the midbrain-coupling and 0%-contrast claims are withdrawn. The midbrain keeps the decoding result
+  only (q = 0.044). Abstract, Introduction, Results, Discussion, Methods and the Fig 5 caption are rewritten.

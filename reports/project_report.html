@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Project report, version 6 (fourth review round)</title>
+<title>Project report, version 7 (cross-fitted coupling)</title>
 <style>
   @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
   html { font-family: "DejaVu Sans", "Helvetica", sans-serif; font-size: 9.8pt; line-height: 1.55; color: #191919; }
@@ -35,11 +35,11 @@
 </head>
 <body>
 <section class="cover">
-  <div class="small">Project progress report, version 6 (after four review rounds and the final proofreading of the manuscript)</div>
+  <div class="small">Project progress report, version 7 (after the review rounds, the stable-seed genotype rerun and the fully cross-fitted coupling analysis)</div>
   <h1>Learned priors in mice: stable individual reliance, an inverse association with sensory sensitivity, and choice-predictive pre-stimulus signals</h1>
   <div class="sub">All steps, methods and results, with responses to three review rounds and the corrections made during final writing</div>
   <div class="meta">
-    Author: Hossein Omidi<br>Date: 16 December 2026 (version 6)<br>
+    Author: Hossein Omidi<br>Date: 16 December 2026 (version 7)<br>
     Data: International Brain Laboratory (IBL)<br>
     Repository: omidiz/learned-priors-mice
   </div>
@@ -47,7 +47,7 @@
 
 <h2>Contents</h2>
 <ol class="toc">
-  <li>Executive summary</li><li>Changes since version 5</li><li>Sample and data flow</li><li>Methods</li>
+  <li>Executive summary</li><li>Changes since version 5 (with version 7: cross-fitted coupling)</li><li>Sample and data flow</li><li>Methods</li>
   <li>Behavioural results</li><li>Neural results</li><li>Responses to the second and third review rounds</li><li>Corrections and withdrawn claims (whole project)</li>
   <li>Limitations and open questions</li><li>Next steps</li><li>Appendices: supplementary figures, missing data, files</li>
 </ol>
@@ -62,12 +62,13 @@
   <tr><td>Continuum</td><td>Distributions are unimodal; the identity of the winning model is not stable (κ = <span class="num">0.27</span>).</td><td><span class="tag ok">robust</span></td></tr>
   <tr><td>Prior encoding in the brain</td><td>Prior signals are widespread, but most covary with uninstructed movements. With a calibrated null and movements removed, encoding remains significant only in the <b>midbrain</b> (<span class="num">p = 0.004</span>, <span class="num">q = 0.044</span>); not significant brain-wide (<span class="num">p = 0.29</span>).</td><td><span class="tag mix">tempered</span></td></tr>
   <tr><td>Null calibration</td><td>The model-based null (Findling's method) lacks the slow structure of real priors (<span class="num">p = 4×10⁻¹⁵</span>) and is liberal. The permutation null is calibrated.</td><td><span class="tag ok">methodological finding</span></td></tr>
-  <tr><td>Trial-by-trial coupling</td><td>In decoded sessions (130 sessions, 77 mice), the neural prior predicts choices beyond a saturated behavioural model, even after removing movements from neurons and subtracting the synthetic null (<span class="num">p = 8×10⁻⁵</span>; cross-validated selection <span class="num">p = 0.006</span>). The effect is about 2% per SD. Selecting sessions with the calibrated permutation null gives a stronger effect (94 sessions; <span class="num">0.70</span>, <span class="num">p = 5×10⁻⁶</span>), and adjusting the synthetic null for its correlation variability changes nothing. Among divisions only the <b>midbrain</b> passes FDR (<span class="num">q = 0.043</span>), but under cross-validated selection the midbrain alone is not significant (<span class="num">p = 0.06</span>, 18 mice): a candidate, not a settled locus. Negative coupling in weak sessions comes from decoder sign instability.</td><td><span class="tag ok">robust, small</span></td></tr>
+  <tr><td>Trial-by-trial coupling</td><td>Fully cross-fitted decoder (primary). In decoded sessions (130 sessions, 77 mice), the neural prior predicts choices beyond the synthetic misspecification null (<span class="num">0.62</span>, <span class="num">p = 2×10⁻⁵</span>) and a saturated behavioural model (<span class="num">0.50</span>, <span class="num">p = 3×10⁻⁴</span>). After removing movements from neurons the effect is small: <span class="num">0.32</span>, <span class="num">p = 0.014</span> (cross-validated selection <span class="num">p = 0.03</span>); with the permutation-null selection it is not significant (<span class="num">0.25</span>, <span class="num">p = 0.11</span>). Zero contrast after movement removal: n.s. (<span class="num">p = 0.16</span>). About 2% per SD. No division passes FDR under the strictest test; the midbrain-coupling claim is withdrawn. Negative coupling in weak sessions comes from decoder sign instability.</td><td><span class="tag mix">small, partly movement-related</span></td></tr>
   <tr><td>Individual brain–behaviour link</td><td>The decoding measure has low reliability even within one session (raw R²: <span class="num">0.26</span>). Not testable with these data.</td><td><span class="tag no">untestable</span></td></tr>
   <tr><td>Genotype (supplementary)</td><td>Targeted test of Noel et al.: with matched experience, mutants show a smaller bias shift (<span class="num">g = −0.77</span>, <span class="num">p = 0.011</span>). The direction is negative in all 12 combinations and the effect shrinks with training. No exploratory test passed FDR.</td><td><span class="tag mix">supplementary</span></td></tr>
 </table>
 
 <h2>2. Changes since version 5 (fourth review round)</h2>
+<div class="box warn" style="page-break-inside:auto"><b>Version 7: fully cross-fitted coupling is now the primary analysis.</b> The coupling decoder previously scaled units on the whole session, chose λ over all folds and trained every fold on a target fitted on the whole session. A fully cross-fitted decoder (Kaggle, <code>results/step15/coupling_crossfit/</code>) gives smaller estimates: strictest test <span class="num">0.32</span> (<span class="num">p = 0.014</span>) instead of <span class="num">0.53</span>; zero contrast no longer significant; no Cosmos division passes (midbrain <span class="num">p = 0.24</span>). A decomposition (<code>scripts/34_crossfit_decomposition.py</code>, Table S4) shows that the fold-wise target alone changes nothing (<span class="num">0.55 → 0.56</span>); training-fold scaling and nested λ weaken the decoder (decoder–prior correlation <span class="num">0.21 → 0.07</span>). The earlier result was not caused by leakage, but the manuscript now reports the conservative estimate. Fig 5 is rebuilt from the cross-fitted run; the midbrain keeps only the decoding result (<span class="num">q = 0.044</span>). The genotype random window was rerun with a stable per-mouse seed; the three other windows reproduced exactly and no test passes FDR (minimum q 0.35). Numbers in the sections below that predate this change (for example coupling 0.53, midbrain coupling q = 0.043) are superseded.</div>
 <p>Two rounds of reviewer comments were checked one by one against the code and the result files. Valid points were fixed; new numbers come from <code>scripts/32_review_checks.py</code> and <code>scripts/33_synthetic_rho_check.py</code> (<code>results/review/</code>).</p>
 <div class="box warn" style="page-break-inside:auto"><ul>
   <li><b>Title and claims tempered:</b> “inverse scaling” became “an inverse association”; “midbrain signals” became “pre-stimulus signals”. The midbrain is described as a candidate locus (both FDR tests pass only narrowly, q = 0.044 and 0.043; under cross-validated selection p = 0.06, 18 mice).</li>
@@ -150,7 +151,7 @@
 
 <h2 class="pb">6. Neural results</h2>
 <figure><img src="FIG/fig4_encoding_four_tests.png"><figcaption><b>Figure 4.</b> (A) Brain-wide prior encoding under four tests (two-sided p, mouse level). (B) Brain divisions under four tests (* FDR q &lt; 0.05 within each test). Only MB is significant under the strictest test. (C) Model-simulated priors have less slow structure than real priors, whereas priors from other sessions match.</figcaption></figure>
-<figure><img src="FIG/fig5_coupling_misspecification.png"><figcaption><b>Figure 5.</b> (A) Coupling rises with decoding quality, but the synthetic decoder (misspecification only) is zero at all levels. (B) Decoded sessions under stricter tests (green: after removing movements from neurons). (C) Brain divisions under the strictest test; after FDR only the midbrain. (D) In weak sessions, the within-fold correlation is positive but fold means are anti-correlated. The coupling of each fold follows the sign of that fold's decoder.</figcaption></figure>
+<figure><img src="FIG/fig5_coupling_misspecification.png"><figcaption><b>Figure 5.</b> (A) Coupling rises with decoding quality, but the synthetic decoder (misspecification only) is zero at all levels. (B) Decoded sessions under stricter tests (green: after removing movements from neurons). (C) Brain divisions under the strictest test; none passes FDR. All panels use the fully cross-fitted decoder. (D) In weak sessions, the within-fold correlation is positive but fold means are anti-correlated. The coupling of each fold follows the sign of that fold's decoder.</figcaption></figure>
 <figure><img src="FIG/fig6_reliability_decomposition.png"><figcaption><b>Figure 6.</b> (A) Reliability of neural encoding. The first column is raw R² for two halves of one session; the rest are z. (B) Behavioural prior weight is stable in the same mice. (C) Ceiling on the observable correlation, given the reliability of w<sub>r</sub> in these mice (0.78). Vertical lines are within-session reliabilities with Spearman–Brown correction to full session length: 0.17 → 0.28 (z) and 0.26 → 0.41 (raw R²).</figcaption></figure>
 
 <h2 class="pb">7. Responses to the second and third review rounds</h2>

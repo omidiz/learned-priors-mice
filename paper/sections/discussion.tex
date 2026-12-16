@@ -11,8 +11,9 @@ roughly the size expected from Bayesian reweighting by sensory noise. Most of it
 however, is unrelated to sensitivity.
 
 Third, once decoding is tested against a temporally calibrated null and controlled for
-uninstructed movements, the most robust pre-stimulus prior encoding and trial-by-trial
-coupling with choices are found in the midbrain.
+uninstructed movements, pre-stimulus prior encoding survives correction only in the midbrain.
+The decoded prior predicts choices beyond the behavioural model, but after movement removal this
+coupling is small, depends on how sessions are selected and cannot be localised to a division.
 
 Along the way we identified several methodological pitfalls that affect how such data should be
 analysed. We discuss these findings in turn.
@@ -99,9 +100,21 @@ Analyses of slowly varying latent variables should report both.
 The same logic applies to trial-by-trial coupling. A decoded prior can predict choices beyond a
 behavioural model simply because the model is misspecified. Synthetic decoders that preserved,
 on average, the correlation with the behavioural prior and its temporal structure produced no
-coupling. The neural coupling survived this null (also after adjusting it for the variability of
-the synthetic correlations), a saturated behavioural basis, movement removal, selection of
-sessions with the calibrated null and cross-validated session selection. The negative coupling in poorly decoded sessions had two
+coupling. The neural coupling exceeded this null (also after adjusting it for the variability of
+the synthetic correlations) and a saturated behavioural basis, under both session selections.
+Movement removal reduced it to a small effect that remained significant under the model-based
+and cross-validated selections but not under the calibrated permutation null, where only the
+0\%-contrast test was significant. The choice-predictive part of the prior signal is therefore
+largely shared with pre-stimulus movements, and its movement-independent part is at the edge of
+what these data can resolve.
+
+The decoder itself matters. A fully cross-fitted decoder, in which scaling and penalty were also
+estimated without the test fold, gave smaller coupling than an earlier version. The difference
+did not come from leakage of the target: it came from a weaker decoder, whose correlation with
+the prior fell from 0.21 to 0.07. Coupling estimates of this kind are bounded by decoder quality,
+and studies should report how the decoder was cross-fitted.
+
+The negative coupling in poorly decoded sessions had two
 sources:
 \begin{itemize}
   \item anti-correlation between training and held-out fold means under contiguous
@@ -112,11 +125,10 @@ Fold indicators in the coupling model absorb the first, and fold-level diagnosti
 second.
 
 \subsection*{A candidate midbrain locus for the prior}
-The midbrain was the only division in which the prior was both decodable under the strictest
-test and coupled to upcoming choices. This regional result should be regarded as provisional.
-Both tests survived correction only narrowly ($q=0.044$ and $0.043$), and under cross-validated
-session selection midbrain coupling was positive but not significant ($p=0.06$, 18 mice).
-Within the midbrain, the signal was carried mainly by the anterior pretectal nucleus and the
+The midbrain was the only division in which the prior was decodable under the strictest test.
+This regional result should be regarded as provisional. It survived correction only narrowly
+($q=0.044$), and midbrain coupling with choices was not significant under any session selection
+once movements were removed (for example, $p=0.24$, 39 mice). Within the midbrain, the signal was carried mainly by the anterior pretectal nucleus and the
 substantia nigra pars reticulata. These analyses are descriptive, uncorrected and, for the
 substantia nigra, based on few animals.
 
@@ -126,7 +138,7 @@ target probability before stimulus onset, and they bias upcoming orienting respo
 \citep{basso1998modulation,hikosaka2000role,lauwereyns2002neural}. In rodents, the superior
 colliculus participates in flexible sensorimotor choices \citep{duan2021collicular}. A
 pre-stimulus prior expressed in this output pathway would be well placed to bias the forthcoming
-wheel turn. We note, however, that midbrain motor structures are also closely related to
+wheel turn, although our data do not show that the midbrain signal itself predicts choices. We note, however, that midbrain motor structures are also closely related to
 movement preparation. Although movements were regressed out, finer postural or preparatory
 signals not captured by our six features could contribute.
 
@@ -166,11 +178,11 @@ This is a secondary analysis of public data, with the following limitations.
         weights of the other models.
   \item The primary selection of prior-decodable sessions for the coupling analyses used the
         model-based null, which we showed to be liberal. Selection with the calibrated
-        permutation null gave equal or stronger coupling, and cross-validated selection gave a
-        consistent result.
-  \item The learning rate of the decoding target was fitted on the whole session, and the
-        ridge penalty was not selected in a nested loop. Both apply equally to the null samples,
-        but absolute decoding $R^2$ values are slightly optimistic.
+        permutation null gave stronger coupling before movement removal but not after it.
+  \item For the decoding maps, the learning rate of the decoding target was fitted on the whole
+        session, and the ridge penalty was not selected in a nested loop. Both apply equally to
+        the null samples, but absolute decoding $R^2$ values are slightly optimistic. The
+        coupling analyses used a fully cross-fitted decoder.
   \item Movement control was linear and limited to six features. Pose tracking
         \citep{mathis2018deeplabcut} could capture finer movements.
   \item Two laboratories contributed most of the sessions missing from the public release.
@@ -181,7 +193,8 @@ This is a secondary analysis of public data, with the following limitations.
 \subsection*{Conclusion}
 Mice differ stably and continuously in how strongly they rely on learned priors. This reliance
 partly follows the precision of their senses, as Bayesian theory predicts, and is partly an
-independent individual trait. In the brain, prior information that predicts choices beyond
-behaviour is found most consistently in the midbrain once decoding nulls are calibrated and
-movements are controlled, a regional result that warrants confirmation. These results provide a calibrated basis for studying individual
+independent individual trait. In the brain, pre-stimulus prior information survives calibrated
+nulls and movement control most consistently in the midbrain, a regional result that warrants
+confirmation. The decoded prior predicts choices beyond behaviour, but largely together with
+movements. These results provide a calibrated basis for studying individual
 differences in probabilistic decision-making and their neural substrates.

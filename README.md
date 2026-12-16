@@ -12,8 +12,9 @@ Main findings:
 - Prior weight scales inversely with sensory sensitivity in logit space (ρ = −0.35; cross-split −0.33), as
   expected for ideal observers that differ in sensory noise; most of its variance is independent of sensitivity.
 - Model-simulated null distributions lack the slow structure of real priors and inflate brain-wide decoding.
-  Under a calibrated null with uninstructed movements removed, the midbrain is the only division in which the
-  prior is both decodable and predictive of upcoming choices beyond a saturated behavioural model.
+  Under a calibrated null with uninstructed movements removed, only midbrain decoding survives correction.
+  A fully cross-fitted decoded prior predicts upcoming choices beyond a saturated behavioural model, but after
+  movement removal the effect is small, depends on session selection and is not localised to any division.
 - Single-session neural measures are too unreliable to test individual brain–behaviour relations.
 
 Project status: `docs/00_status.md`.
@@ -27,7 +28,7 @@ Project status: `docs/00_status.md`.
 | `scripts/` | Numbered analysis steps (`01`–`33`) and `push_results.py` |
 | `notebooks/` | Kaggle notebooks that run the heavy steps; `kaggle_runner_cell.py` runs any of them |
 | `results/` | Outputs of every step (`pilot01`, `step02`–`step14`, `neural`) |
-| `reports/` | Project report (`project_report.pdf`, version 6) and its build script |
+| `reports/` | Project report (`project_report.pdf`, version 7) and its build script |
 | `docs/` | Status, results log, analysis plan, Kaggle guide, figure guide, reference check |
 
 ## Analysis steps
@@ -36,7 +37,7 @@ Project status: `docs/00_status.md`.
 | Behaviour | `01`–`07` | Download trial tables; fit models; reliability; model comparison and recovery; subject metadata and genotype groups |
 | Neural | `08`–`12` | Spike extraction; prior decoding; brain–behaviour link; trial-level coupling; robustness |
 | Revision | `14`–`27` | Noise ceiling and covariates; genotype with matched experience; neural nulls; movement controls from video; sensory sensitivity; misspecification tests; coupling after movement removal |
-| Checks | `29`–`31` | Ideal-observer scaling, logit covariate, midbrain nuclei; weight-rate bootstrap; leave-one-lab-out sensitivity relation |
+| Checks | `29`–`34` | Ideal-observer scaling, logit covariate, midbrain nuclei; weight-rate bootstrap; leave-one-lab-out sensitivity relation; review checks; synthetic-null check; decoder decomposition |
 | Figures | `13`, `20`, `24`, `28` | Figure versions v1–v4; `28` builds the current set |
 
 ## Quick start
