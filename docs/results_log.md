@@ -688,3 +688,21 @@ Every comment was checked against the code and the result files; valid points we
   ≥5 mice"; Fig 3C measures listed (probit not shown); "The author thanks"; duplicate Harris DOI removed.
 - **Figures:** Fig 2D legend no longer overlaps the bars; Fig 2C legend moved clear of the data; p-values in
   Figs 4 and 5 formatted as in the text (0.29, 0.044, 0.006, 2×10⁻¹¹); Fig 5B margins; Fig 6A ylabel ρ.
+
+## 2026-12-16: review round 6 (text and figures; computations prepared for Kaggle)
+- LRT for prior users described as approximate (unpenalised likelihood at ridge estimates, learning rate not
+  identified under the null, minimum of six p-values); it matters only near the threshold (statistic < 18.5 in 6
+  mice, median 438). Cross-validation is the primary criterion.
+- Cross-validation folds: five, or the number of sessions when fewer (78 mice; leave-one-session-out for 29).
+- "Fully cross-fitted" was overstated for the coupling decoder: lambda was chosen on all folds, the training
+  targets used learning rates fitted with the test fold, and units were scaled on the whole session. Methods now
+  says so. A fully cross-fitted mode was added (`src/priorspeed/decode.py`, `PRIORSPEED_CROSSFIT=1`;
+  `scripts/25_coupling_moveres.py --crossfit`), to be run on Kaggle (`notebooks/15_round6_review.ipynb`).
+- Genotype random window: stable per-mouse seed (`zlib.crc32`) in `scripts/16`; rerun on Kaggle in the same
+  notebook (windows 1–4, 5–8 and last 4 must reproduce step 10 exactly).
+- Cerebellum wording (p = 0.022 before correction, q = 0.056); partial ρ −0.415 shown as −0.42 in text and
+  Table S3 (half-up rounding); Table S3 gains the stimulus weight of stim+choice (ρ = −0.49, partial −0.48,
+  cross-split −0.40); Table 1 row "In combined trial table"; Table S2 caption explains 51 mutants in window
+  5–8; Results cite Table S2; Fig 1D caption (only w_r and α_r plotted).
+- Abstract shortened to 249 words.
+- Figures 4 and 5: larger text; Fig 5B marks the columns on the synthetic-null scale; Fig 4A labels wrapped.

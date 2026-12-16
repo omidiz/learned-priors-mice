@@ -32,6 +32,10 @@ from . import hybrid, models
 
 LAMBDAS = np.array([1.0, 10.0, 100.0, 1e3, 1e4])
 N_PSEUDO = int(os.environ.get("PRIORSPEED_N_PSEUDO", 100))
+# Fully cross-fitted coupling (review round 6): for each test fold, the decoder's training target
+# uses the learning rate fitted without that fold, units are scaled on the training folds only,
+# and lambda is chosen by an inner cross-validation over the training folds.
+CROSSFIT = os.environ.get("PRIORSPEED_CROSSFIT", "0") == "1"
 N_FOLDS = 5
 MIN_UNITS = 5
 MIN_TRIALS = 250
@@ -171,18 +175,21 @@ def session_targets(trials: pd.DataFrame, rng: np.random.Generator, common=None)
     for k, idx in enumerate(np.array_split(np.arange(n_use), N_FOLDS)):
         fold[idx] = k
     prior_cv = np.zeros(n_use)
+    prior_fold = np.zeros((n_use, N_FOLDS))  # column k: trace with alpha fitted without fold k
     wl_cv = np.zeros((n_use, 2))
     for k in range(N_FOLDS):
         test_rows = np.zeros(len(prep), bool)
         test_rows[use_idx[fold == k]] = True
         f_a = hybrid.fit_model(m, "action", m.fit_rows & ~test_rows)
         f_w = hybrid.fit_model(m, "win+lose", m.fit_rows & ~test_rows)
-        prior_cv[fold == k] = m.delta("a", f_a["alpha_a"])[use][fold == k]
+        prior_fold[:, k] = m.delta("a", f_a["alpha_a"])[use]
+        prior_cv[fold == k] = prior_fold[fold == k, k]
         wl_cv[fold == k] = np.column_stack([m.delta("r", f_w["alpha_r"]), m.delta("e", f_w["alpha_e"])])[use][fold == k]
     tg = {"block": (2 * (prep.pLeft.to_numpy() - 0.5) / 0.6)[use],
           "pseudo": np.column_stack(pseudo_b) if pseudo_b else np.zeros((n_use, 0)),
           "prior": m.delta("a", fit["alpha_a"])[use],
           "prior_cv": prior_cv,
+          "prior_fold": prior_fold,
           "pseudo_prior": np.column_stack(pseudo_p) if pseudo_p else np.zeros((n_use, 0)),
           "action": np.column_stack([m.delta("a", a)[use] for a in hybrid.A_GRID]),
           "bayes": m.bayes()[use]}
@@ -555,6 +562,53 @@ def cv_ridge_folds(X: np.ndarray, y: np.ndarray, n_folds: int = N_FOLDS):
     return pred[b], float(r2[b]), r_te, r_tr[b], np.array(cos), folds
 
 
+def cv_ridge_crossfit(X: np.ndarray, Yf: np.ndarray, y_cv: np.ndarray, n_folds: int = N_FOLDS):
+    """Fully cross-fitted version of cv_ridge_folds. For outer fold k, the training target is
+    Yf[:, k] (learning rate fitted without fold k), units are z-scored with training-fold
+    statistics, and lambda is chosen by an inner contiguous cross-validation over the remaining
+    folds. Diagnostics are computed against y_cv, the out-of-fold target used for coupling.
+    Returns the same tuple as cv_ridge_folds."""
+    n = len(X)
+    folds = np.array_split(np.arange(n), n_folds)
+    pred = np.zeros(n)
+    W = np.zeros((n_folds, X.shape[1]))
+    r_tr = np.zeros(n_folds)
+
+    def ridge(Xa, ya, lam):
+        U, s, Vt = np.linalg.svd(Xa, full_matrices=False)
+        return Vt.T @ ((s / (s ** 2 + lam)) * (U.T @ ya))
+
+    for k, te in enumerate(folds):
+        inner = [f for j, f in enumerate(folds) if j != k]
+        tr = np.concatenate(inner)
+        y = Yf[:, k]
+        score = np.zeros(len(LAMBDAS))
+        for j, vf in enumerate(inner):  # inner CV: leave one training fold out
+            it = np.concatenate([f for i, f in enumerate(inner) if i != j])
+            mu, sd = X[it].mean(0), X[it].std(0) + 1e-6
+            ym = y[it].mean()
+            U, s, Vt = np.linalg.svd((X[it] - mu) / sd, full_matrices=False)
+            Uty = U.T @ (y[it] - ym)
+            Xv = (X[vf] - mu) / sd
+            for i, lam in enumerate(LAMBDAS):
+                score[i] += ((Xv @ (Vt.T @ ((s / (s ** 2 + lam)) * Uty)) + ym - y[vf]) ** 2).sum()
+        lam = LAMBDAS[int(np.argmin(score))]
+        mu, sd = X[tr].mean(0), X[tr].std(0) + 1e-6
+        Xtr = (X[tr] - mu) / sd
+        ym = y[tr].mean()
+        w = ridge(Xtr, y[tr] - ym, lam)
+        W[k] = w
+        pred[te] = (X[te] - mu) / sd @ w + ym
+        r_tr[k] = np.corrcoef(Xtr @ w, y[tr])[0, 1]
+    r2 = 1 - ((pred - y_cv) ** 2).sum() / (((y_cv - y_cv.mean()) ** 2).sum() + 1e-12)
+    r_te = np.array([np.corrcoef(pred[te], y_cv[te])[0, 1] if y_cv[te].std() > 0 else np.nan for te in folds])
+    cos = []
+    for k in range(n_folds):
+        o = W[np.arange(n_folds) != k].mean(0)
+        cos.append(float(W[k] @ o / (np.linalg.norm(W[k]) * np.linalg.norm(o) + 1e-12)))
+    return pred, float(r2), r_te, r_tr, np.array(cos), folds
+
+
 def analyse_coupling(eid: str, trials: pd.DataFrame, probes: list, seed: int = 0, move: pd.DataFrame | None = None):
     """Coupling only (no pseudo-session decoding), levels 'all' and 'cosmos':
     base and saturated behavioural models, each with the synthetic-decoder null, on the
@@ -602,7 +656,10 @@ def analyse_coupling(eid: str, trials: pd.DataFrame, probes: list, seed: int = 0
             Xr = X - M1 @ np.linalg.lstsq(M1, X, rcond=None)[0] + X.mean(0)
             variants.append(("_moveres", Xr[:, Xr.std(0) > 0]))
         for sfx, Xv in variants:
-            yh, r2, r_te, r_tr, cs, folds = cv_ridge_folds(Xv, target)
+            if CROSSFIT:
+                yh, r2, r_te, r_tr, cs, folds = cv_ridge_crossfit(Xv, tg["prior_fold"], target)
+            else:
+                yh, r2, r_te, r_tr, cs, folds = cv_ridge_folds(Xv, target)
             t0, m0, s0, rho = synthetic_coupling_null(tg, yh, target, lev, rng, extra=extra_b)
             t1, m1, s1, _ = synthetic_coupling_null(tg, yh, target, lev, rng, extra=sat)
             _, b1 = coupling_single(tg, yh, lev, sat)

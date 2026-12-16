@@ -4,6 +4,10 @@ with the synthetic-decoder (misspecification) null, for all units and each Cosmo
 division; plus fold-level decoder-sign diagnostics for the negative coupling in poorly
 decoded sessions. No pseudo-session decoding (decodability/selection come from step 13).
 
+With --crossfit, each test fold's decoder is trained on a target whose learning rate was fitted
+without that fold, units are scaled on the training folds only, and lambda is chosen by inner
+cross-validation (no information from the test fold).
+
 Example (Kaggle):
     python scripts/25_coupling_moveres.py --neural results/neural --video results/step12/video_features.parquet \\
         --out /kaggle/working/results/step14 --shard 0 --n-shards 2
@@ -16,6 +20,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 os.environ["PRIORSPEED_N_PSEUDO"] = "0"  # read by priorspeed.decode at import (also in workers)
+if "--crossfit" in sys.argv:  # fully cross-fitted decoder (target, scaling and lambda per test fold)
+    os.environ["PRIORSPEED_CROSSFIT"] = "1"
 
 from priorspeed.parallel import n_cores, pmap, shard  # noqa: E402
 
@@ -46,6 +52,7 @@ def main():
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--n-shards", type=int, default=1)
     ap.add_argument("--max-sessions", type=int, default=None)
+    ap.add_argument("--crossfit", action="store_true", help="fully cross-fitted decoder (review round 6)")
     args = ap.parse_args()
     T = pd.concat([pd.read_parquet(f) for f in glob.glob(f"{args.neural}/trials_shard*.parquet")])
     T = T.drop_duplicates(["eid", "trial"])

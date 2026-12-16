@@ -65,6 +65,12 @@ MODEL = {"win+lose": r"\emph{win+lose}", "action": r"\emph{choice}", "stim": r"\
          "bayes": r"\emph{Bayes}", "stim+action": r"\emph{stim+choice}", "bayes+action": r"\emph{Bayes+choice}"}
 
 
+def _r(v):
+    """two decimals, rounding halves away from zero (as in the text: -0.415 -> -0.42)"""
+    from decimal import ROUND_HALF_UP, Decimal
+    return str(Decimal(str(v)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+
+
 def _p(p):
     return f"{p:.3f}" if p >= 0.001 else "$<0.001$"
 
@@ -86,8 +92,8 @@ def write_tables(R, d):
     for k, v in R["C_sensitivity_vs_other_weights"].items():
         m, w = k.split(":")
         sym = {"w_a": "$w_a$", "w_s": "$w_s$", "w_b": "$w_b$", "w_r": "$w_r$", "w_e": "$w_e$"}[w]
-        rows.append(f"{MODEL[m]} & {sym} & {v['raw']['rho']:.2f} & {_p(v['raw']['p'])} & "
-                    f"{v['partial']['rho']:.2f} & {_p(v['partial']['p'])} & {v['cross_split_mean']:.2f} \\\\")
+        rows.append(f"{MODEL[m]} & {sym} & {_r(v['raw']['rho'])} & {_p(v['raw']['p'])} & "
+                    f"{_r(v['partial']['rho'])} & {_p(v['partial']['p'])} & {_r(v['cross_split_mean'])} \\\\")
     (d / "tableS3_sensitivity_weights.tex").write_text("\n".join(rows) + "\n")
 
 
@@ -144,7 +150,7 @@ def main():
     FA = FA[FA.subject.isin(wt)]
     C = {}
     for model, w in (("win+lose", "w_r"), ("win+lose", "w_e"), ("action", "w_a"), ("stim", "w_s"),
-                     ("bayes", "w_b"), ("stim+action", "w_a"), ("bayes+action", "w_a"), ("bayes+action", "w_b")):
+                     ("bayes", "w_b"), ("stim+action", "w_s"), ("stim+action", "w_a"), ("bayes+action", "w_a"), ("bayes+action", "w_b")):
         W = FA[FA.model == model].pivot_table(index="subject", columns="subset", values=w)
         A = pd.concat([W["all"].rename("w"), S["all"].rename("s"), lapse, pers], axis=1).dropna(subset=["w", "s"])
         c1, c2 = spear(S["h1"], W["h2"]), spear(S["h2"], W["h1"])

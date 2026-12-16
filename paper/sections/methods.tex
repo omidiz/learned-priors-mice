@@ -38,7 +38,7 @@ analyses require at least four good sessions.}
 Step & Sessions & Mice & Criterion \\
 \midrule
 Listed (biased task variants) & 5,756 & 368 & no optogenetics or photometry \\
-Downloaded & 5,314 & 330 & trial data available \\
+In combined trial table & 5,314 & 330 & trial data available \\
 Behavioural quality control & 4,590 & 316 & $\geq300$ trials, $\geq80\%$ at 100\%, $>100$ biased \\
 Wild type, model fits & 3,118 & 245 & excludes autism-model project \\
 \quad with cross-validation & 3,080 & 207 & $\geq 2$ good sessions \\
@@ -82,13 +82,20 @@ in log space. Hazard rates were selected from 20 log-spaced values between 0.002
 unimodality without grid effects, the hazard rate of the \emph{Bayes} model was also refined
 continuously, by a bounded search in $\log h$.
 
-Models were compared by five-fold cross-validation over sessions (date-ordered, round-robin
-assignment) in the 207 wild-type mice with at least two good sessions. A mouse was classified as
+Models were compared by cross-validation over sessions (date-ordered, round-robin assignment)
+in the 207 wild-type mice with at least two good sessions. The number of folds was five, or the
+number of sessions for mice with fewer than five (78 mice; for the 29 mice with two sessions this
+is leave-one-session-out). A mouse was classified as
 a prior user if its best prior model had a lower held-out negative log-likelihood than
 \emph{none}. As a complementary in-sample criterion that applies to all mice, each prior model
 was compared with \emph{none} on the all-session fits by a likelihood-ratio test ($\chi^2$, with
 the number of additional parameters as degrees of freedom); a mouse passed if the smallest
-$p$-value across the six prior models was below 0.001.
+$p$-value across the six prior models was below 0.001. This test is approximate: the
+likelihoods are unpenalised but evaluated at the ridge estimates (the penalty is negligible
+with thousands of trials per mouse), the learning rate is not identified under the null model,
+and the smallest of six $p$-values is taken. It mattered only near the threshold (the
+likelihood-ratio statistic was below 18.5 in 6 mice and had a median of 438), and the
+cross-validated criterion is the primary one.
 For model and parameter recovery, choices were simulated from each mouse's fitted model on its
 own trial sequence and refitted with all models. The generating model was cycled across mice,
 and for \emph{win+lose} the simulated outcomes followed the simulated choices.
@@ -190,7 +197,14 @@ $\lambda\in\{1,10,10^2,10^3,10^4\}$ chosen by cross-validated $R^2$ on the same 
 Two simplifications apply to the decoding scores. The learning rate of the target was fitted on
 the whole session, and $\lambda$ was not selected in a nested loop. Both make absolute $R^2$
 values slightly optimistic. Every null sample was processed in exactly the same way, so the
-comparison with the nulls is matched. The coupling analyses below are fully cross-fitted.
+comparison with the nulls is matched.
+
+In the coupling analyses below, the decoded target and all behavioural regressors were computed
+with parameters fitted without the test fold. The decoder itself retained two weak dependencies
+on the test fold: $\lambda$ was chosen by cross-validated $R^2$ over all folds, and the training
+targets for a given test fold used learning rates fitted on data that included it. Units were
+scaled with whole-session statistics in this step, which uses no choice or target
+information.
 
 Significance was assessed against two null distributions:
 \begin{itemize}

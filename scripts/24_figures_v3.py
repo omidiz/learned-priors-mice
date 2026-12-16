@@ -184,9 +184,9 @@ def fig4(root, out, wt):
         ax[0].scatter(np.full(len(mm), i) + np.random.default_rng(i).uniform(-.2, .2, len(mm)), mm.clip(-3, 6),
                       s=4, color=C[i], alpha=.45, lw=0)
         ax[0].errorbar(i, mm.mean(), yerr=1.96 * mm.std() / np.sqrt(len(mm)), fmt="o", color=INK, capsize=3)
-        ax[0].text(i, 6.3, fmt_p(p), ha="center", fontsize=6)
+        ax[0].text(i, 6.3, fmt_p(p), ha="center", fontsize=7)
     ax[0].axhline(0, color=AXIS, lw=0.8)
-    ax[0].set_xticks(range(4), [b for _, b in TESTS], fontsize=5.5)
+    ax[0].set_xticks(range(4), [b.replace("movements removed", "movements\nremoved") for _, b in TESTS], fontsize=6.5)
     ax[0].set(ylabel="prior decoding z (per mouse)", title="All units", ylim=(-3, 7))
     panel(ax[0], "A")
     Cm = M[M.level == "cosmos"]
@@ -206,7 +206,7 @@ def fig4(root, out, wt):
     ax[1].axhline(0, color=AXIS, lw=0.8)
     ax[1].set_xticks(x, regions, rotation=40, ha="right", fontsize=7)
     ax[1].set(ylabel="mean z per mouse", title="Brain divisions (* FDR q < 0.05 within test)")
-    ax[1].legend(fontsize=5.5, ncol=2)
+    ax[1].legend(fontsize=6.5, ncol=2)
     ax[1].grid(axis="x", visible=False)
     panel(ax[1], "B")
     keys = [("lf_true", "true\nprior"), ("lf_pseudo", "model-\nsimulated"), ("lf_perm", "other\nsessions")]

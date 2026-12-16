@@ -136,6 +136,19 @@
       },
       "cross_split_mean": -0.268
     },
+    "stim+action:w_s": {
+      "raw": {
+        "n": 207,
+        "rho": -0.485,
+        "p": 1.3e-13
+      },
+      "partial": {
+        "n": 150,
+        "rho": -0.484,
+        "p": 3.7e-10
+      },
+      "cross_split_mean": -0.399
+    },
     "stim+action:w_a": {
       "raw": {
         "n": 207,
