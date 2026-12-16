@@ -706,3 +706,19 @@ Every comment was checked against the code and the result files; valid points we
   5–8; Results cite Table S2; Fig 1D caption (only w_r and α_r plotted).
 - Abstract shortened to 249 words.
 - Figures 4 and 5: larger text; Fig 5B marks the columns on the synthetic-null scale; Fig 4A labels wrapped.
+
+## 2026-12-16: step 15 (Kaggle) — genotype with a stable seed; fully cross-fitted coupling
+- **Genotype** (`results/step15/genotype/`, now also copied to `results/step10/`): the three seed-independent
+  windows reproduce the previous results exactly (max |Δg| = 0.0); only the random window changed (max |Δg|
+  0.8). Random window: AUC 0.57 [0.41, 0.74], p = 0.21; pooled bias shift −0.70. Nominally significant tests:
+  16 of 128 (6 first window, 2 sessions 5–8, 1 last four, 7 random); minimum q = 0.354. Bias shift negative in
+  all 12 line-by-window combinations.
+- **Fully cross-fitted coupling** (`results/step15/coupling_crossfit/`, prior-decodable sessions, 77 mice):
+  base − synthetic 0.62 (p = 2e-5); saturated − synthetic 0.50 (p = 3e-4); saturated − synthetic with movements
+  removed 0.32 (p = 0.014); 0% contrast with movements removed 0.13 (p = 0.16, n.s.); CV-selected second half
+  with movements removed 0.29 (p = 0.03). Cosmos divisions (strictest test): none passes FDR (MB 0.25, p = 0.24).
+- **Decomposition** (local, 130 sessions; scratch analysis): strictest test z_syn = 0.55 with the previous
+  decoder; fold-wise target only 0.56 (no change); training-fold scaling only 0.39; nested λ only 0.49; all three
+  0.32. The median decoder–prior correlation falls from 0.21 to 0.07. The decrease therefore reflects a weaker
+  decoder (scaling under non-stationary firing and smaller training sets for λ), not leakage of choice
+  information through the target's learning rate.

@@ -310,8 +310,8 @@ in the same period. The analyses were run in Python~3 with NumPy, pandas, SciPy,
 joblib, Matplotlib and the ONE API (listed in \texttt{requirements.txt}); the final checks and
 figures were produced with Python~3.13, NumPy~2.5, pandas~3.0, SciPy~1.18, scikit-learn~1.10,
 Matplotlib~3.11 and ONE~3.6. Random number generators were seeded with fixed values in each script (for example,
-pseudo-sessions, permutations and synthetic decoders with a seed equal to the session's index),
-with one exception noted in Supplementary Note~1. The numbers of resamples were: 2,000 bootstrap resamples for confidence intervals and
+pseudo-sessions, permutations and synthetic decoders with a seed equal to the session's index,
+and the random genotype window with a per-mouse checksum). The numbers of resamples were: 2,000 bootstrap resamples for confidence intervals and
 ratio differences, 1,000 parametric bootstrap samples for the dip test, 200 pseudo-sessions and
 up to 200 permuted traces for decoding, 50 synthetic decoders per session for coupling, and two
 simulated replicates per mouse for the noise ceiling. Each script writes its results into the
