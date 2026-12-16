@@ -767,3 +767,7 @@ Every comment was checked against the code and the result files; valid points we
 - Code reference printed with its DOI like the other references; PDF title and author metadata set.
 - README: 78,193 units from 482 sessions (473 meet the decoding criteria). `requirements.txt` pinned to the
   versions in the Methods.
+
+## 2026-12-16: Zenodo v1.0.1
+- Release v1.0.1 archived on Zenodo (DOI 10.5281/zenodo.25304666); the paper, CITATION.cff and README now cite
+  this version (v1.0.0: 10.5281/zenodo.25303948).

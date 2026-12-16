@@ -1,6 +1,6 @@
 # Learned priors in mice: stable individual reliance, an inverse association with sensory sensitivity, and choice-predictive pre-stimulus signals
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25303948.svg)](https://doi.org/10.5281/zenodo.25303948)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25304666.svg)](https://doi.org/10.5281/zenodo.25304666)
 
 Do individual mice differ stably in how much they rely on learned priors? Do these differences follow the
 precision of their sensory evidence, as Bayesian theory predicts? And how is the prior expressed in brain-wide

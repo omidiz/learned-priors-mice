@@ -7,9 +7,9 @@ authors:
     given-names: Hossein
     affiliation: "Department of Neuroscience and Endocrinology, School of Biology, College of Science, University of Tehran, Tehran, Iran"
 license: MIT
-doi: 10.5281/zenodo.25303948
+doi: 10.5281/zenodo.25304666
 repository-code: "https://github.com/omidiz/learned-priors-mice"
-version: 1.0.0
+version: 1.0.1
 date-released: 2026-12-16
 keywords:
   - Bayesian observer
