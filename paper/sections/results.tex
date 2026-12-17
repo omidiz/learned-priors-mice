@@ -213,103 +213,35 @@ descriptive, uncorrected analysis, however, the prior signal was carried mainly 
 pretectal nucleus ($z=0.40$, $p=0.016$, 39 mice) and the substantia nigra pars reticulata
 ($z=1.40$, $p=0.02$, 9 mice).
 
-\subsection{The neural prior predicts choices beyond the behavioural model}
-A neural signal correlated with the prior could simply mirror the behavioural history, or it
-could carry trial-by-trial fluctuations in internal state that the behavioural model misses. We
-tested whether the out-of-fold decoded prior predicted the upcoming choice beyond a base model
-containing the fold-wise fitted prior, the \emph{win+lose} traces, the choices, outcomes and
-stimuli of the preceding three trials, slow drift, cross-validation fold offsets and
-pre-stimulus movements.
+\subsection{The neural prior predicts choices, but not separably from movements}
+If the decoded prior reflects the mouse's internal state, its trial-by-trial fluctuations should
+predict the upcoming choice beyond what the behavioural model already captures. We tested this
+with a decoder that was fully cross-fitted, so that nothing about the test trials entered its
+training (Methods), against a base model containing the fitted behavioural prior, the recent
+history of choices, outcomes and stimuli, slow drift and pre-stimulus movements. Because any
+signal correlated with the prior would predict choices if the behavioural model were imperfect,
+we compared the neural decoder with synthetic decoders that had the same correlation with the
+behavioural prior and the same temporal structure but no trial-by-trial link to choices.
+Synthetic decoders produced no coupling (Fig.~\ref{fig:coupling}A).
 
-Neural--choice coupling increased with decoding quality (Fig.~\ref{fig:coupling}A). Such a
-pattern could also arise from misspecification of the behavioural model, because any decoder
-correlated with the true prior would then predict choices. To rule this out, we constructed
-synthetic decoders that matched both the neural decoder's correlation with the behavioural
-prior and its residual temporal structure, but whose trial-by-trial alignment with choices was
-destroyed. Synthetic decoders produced no coupling at any level of decoding quality
-(Fig.~\ref{fig:coupling}A).
+In the 130 sessions (77 mice) in which the prior was decodable, the neural prior predicted
+choices beyond the behavioural model and this misspecification null ($z=0.62$,
+$p=2\times10^{-5}$), also when the base model was enriched with the true block side and ten
+history regressors ($z=0.50$, $p=3\times10^{-4}$; Fig.~\ref{fig:coupling}B). One standard
+deviation of the decoded prior shifted the probability of a leftward choice by about 2.2
+percentage points. This held under every rule for selecting sessions, including the calibrated
+nulls and selection on the first half of the recording with testing on the second
+(Supplementary Note~2, Table~S5).
 
-In the 130 sessions (77 mice) in which the prior was decodable, coupling exceeded this
-misspecification null (Fig.~\ref{fig:coupling}B): relative to the synthetic null above the base
-model ($z=0.62$, $p=2\times10^{-5}$), and above a saturated behavioural base that added the true
-block side and ten multi-timescale history regressors ($z=0.50$, $p=3\times10^{-4}$). It weakened
-but remained significant after movements were additionally regressed out of the neural activity
-($z=0.32$, $p=0.014$), and under cross-validated session selection, in which sessions were
-selected on decoding in the first half (one-sided $z>1.645$ relative to the model-based null) and
-tested on the held-out second half (Wald $z=0.29$, $p=0.03$, 53 sessions, 41 mice). On
-0\%-contrast trials alone, where there is no visual evidence, coupling above the saturated base
-after movement removal was positive but not significant (Wald $z=0.13$, $p=0.16$, 71 mice).
-
-Because the model-based null used to select these sessions is liberal, we repeated the analysis
-on sessions selected with the calibrated permutation null (94 sessions, 62 mice). Coupling relative
-to the synthetic null was stronger above the base model ($z=0.76$, $p=4\times10^{-6}$) and above the
-saturated base ($z=0.69$, $p=7\times10^{-6}$), but after movement removal it was no longer
-significant ($z=0.25$, $p=0.11$). A permutation null with donors matched to each session's prior in
-slow structure selected the same fraction of sessions (20\%) and gave the same pattern ($z=0.66$,
-$p=7\times10^{-6}$, before and $z=0.22$, $p=0.15$, after movement removal; 96 sessions, 65 mice).
-
-Fully independent selection gave the same picture. Sessions were selected on decoding in the
-first half of the recording, with each null, and coupling was tested on the second half
-against the synthetic null. Above the saturated base, coupling was significant under every
-selection before movement removal ($z=0.36$--$0.51$, $p\leq0.022$). After movement removal it
-remained positive but was significant only with the model-based selection ($z=0.33$,
-$p=0.031$, 41 mice), not with the calibrated nulls ($z=0.19$--$0.28$, $p=0.08$--$0.17$;
-Supplementary Note~2).
-
-Because the target is slowly varying, the circular shift does not keep each synthetic decoder's correlation with the behavioural
-prior exactly equal to that of the neural decoder. The deviation was unbiased on average (median
-absolute deviation 0.07), and adjusting each session's null to zero deviation left coupling
-unchanged ($z=0.60$, $p=4\times10^{-5}$, and $z=0.32$, $p=0.016$, for the base model and the
-saturated base with movements removed).
-
-The effect was modest: one standard deviation of the decoded prior shifted the probability of a
-leftward choice by about 2.2 percentage points above the saturated base ($p=2\times10^{-4}$), and by
-1.3 points after movement removal ($p=0.028$). Across all 473 sessions (145 mice),
-including those without decodable prior information, coupling was not significant at any
-level: above the base model, raw $z=0.085$ ($p=0.15$) and relative to the synthetic null
-$z=0.095$ ($p=0.16$); above the saturated base, $z=0.07$ ($p=0.27$); and under the strictest
-test, $z=-0.02$ ($p=0.71$). All positive coupling results therefore concern sessions with
-decodable prior information. In these sessions the decoded prior predicted choices beyond the
-behavioural model and its misspecification under every selection rule, but a part independent
-of movements could not be established: it was significant only when sessions were selected with
-the liberal model-based null.
-
-These estimates come from a fully cross-fitted decoder, in which each test fold's training
-target, unit scaling and ridge penalty were all estimated without that fold (Methods). Coupling
-was sensitive to how fully the decoder was cross-fitted. A decoder that scaled units with
-whole-session statistics and chose the penalty over all folds gave larger estimates (strictest
-test $z=0.53$, $p=8\times10^{-5}$; 0\%-contrast test $p=0.044$). Changing the three ingredients one at a time showed that the
-difference did not reflect leakage of the target: fitting each fold's target without the test
-fold left the strictest test unchanged ($z=0.55$ to $0.56$), whereas training-fold scaling and
-nested penalty selection weakened the decoder (median decoder--prior correlation $0.21$ to
-$0.07$) and with it the coupling (Table~S4; this separate re-run gives $z=0.32$, $p=0.010$, against
-$p=0.014$ in the main analysis, because its synthetic decoders use different random shifts).
-
-No Cosmos division passed false-discovery correction under the strictest coupling test
-(saturated base, movements removed, relative to the synthetic null; all $q\geq0.78$; midbrain
-$z=0.25$, $p=0.24$, 39 mice; Fig.~\ref{fig:coupling}C). Before movement removal, coupling relative to the synthetic null above
-the saturated base passed correction in the cerebellum ($z=1.04$, $q=0.015$, 17 mice) but not in
-the midbrain ($z=0.51$, $p=0.028$, $q=0.12$, 39 mice). After movement removal, midbrain coupling
-was also not significant in
-sessions selected with the permutation null ($z=0.37$, $p=0.12$, 28 mice) or under
-cross-validated session selection ($z=0.39$, $p=0.06$, 21 sessions, 18 mice). Choice-predictive
-prior signals could therefore be established only for the pooled population, not for any single
-division.
-
-Finally, we examined the negative coupling in the most poorly decoded sessions
-(Fig.~\ref{fig:coupling}A), which the synthetic null did not reproduce. We decomposed the
-decoder--prior correlation in these sessions. The overall correlation was negative ($-0.34$),
-the within-fold correlation was close to zero ($+0.01$), and the correlation between fold means
-was strongly negative ($-0.84$; Fig.~\ref{fig:coupling}D). Under contiguous
-cross-validation with a slowly varying target, a decoder without signal predicts the training
-mean, which is anti-correlated with the mean of the held-out fold. The fold indicators of the
-coupling model absorb this component.
-
-Within folds, the sign of the decoder was unstable. In the worst-decoded quintile, 40\% of folds
-had a negative test correlation, compared with 7\% in the best quintile. Within the worst quintile,
-fold-level coupling followed the fold's decoder sign ($\rho=0.29$, $p=2\times10^{-10}$; mean coupling $-0.20$ in
-negative-sign folds versus $+0.19$ in positive-sign folds). Negative coupling therefore reflects
-decoders with flipped signs rather than a neural signal that opposes the prior.
+Much of this signal, however, was shared with movements. After movement-related activity was
+removed from the neurons, the effect shrank to 1.3 percentage points. It remained significant
+with the model-based selection ($z=0.32$, $p=0.014$) but not with the calibrated nulls ($z=0.19$
+to $0.30$, $p=0.07$ to $0.17$). Coupling was not detected across all 473 sessions ($p\geq0.15$ at
+every level), and no single division showed it after movement removal (all $q\geq0.78$;
+Fig.~\ref{fig:coupling}C). Negative coupling in the most poorly decoded sessions reflected
+decoders with unstable signs, not a signal opposing the prior (Fig.~\ref{fig:coupling}D;
+Supplementary Note~2). The decoded prior therefore predicts choices, but a part independent of
+movements could not be established.
 
 \subsection{Individual brain--behaviour links cannot be tested with these data}
 Our original aim was to relate individual differences in behavioural prior weight to individual

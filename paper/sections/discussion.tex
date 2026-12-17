@@ -17,8 +17,10 @@ uninstructed movements, pre-stimulus prior encoding survives correction only in 
 The decoded prior predicts choices beyond the behavioural model, but this predictive signal
 could not be separated from pre-stimulus movements or localised to a division.
 
-Along the way we identified several methodological pitfalls that affect how such data should be
-analysed. We discuss these findings in turn.
+Together, these findings suggest a simple picture: mice use a history heuristic, relying on the
+choices that were recently rewarded, and each mouse scales the weight of this heuristic
+partly to its own sensory noise. We discuss these findings in turn, together with the
+methodological pitfalls we encountered.
 
 \subsection*{Prior weight as an individual trait}
 Rodent decision-making studies increasingly model behaviour at the level of individual animals,
@@ -70,6 +72,11 @@ relation held:
   \item for the prior weights of the \emph{choice}, \emph{stim} and \emph{Bayes} models.
 \end{itemize}
 
+This relation does not require an explicit belief about the blocks. In Bayesian terms, what
+matters is the weight given to a prior relative to the sensory evidence, and that weight can be
+set for any prior, including a simple prior built from reward history. The relation was also
+strongest in the block context, where history is informative.
+
 Two methodological points were essential. First, accuracy-based measures of sensitivity that
 average over congruent and incongruent trials are mechanically biased by the prior, because the
 logistic function is concave. Second, the expected size of a Bayesian relation depends on how
@@ -110,48 +117,27 @@ breadth of a brain-wide map depends strongly on the null distribution and on mov
 Analyses of slowly varying latent variables should report both.
 
 The same logic applies to trial-by-trial coupling. A decoded prior can predict choices beyond a
-behavioural model simply because the model is misspecified. Synthetic decoders that preserved,
-on average, the correlation with the behavioural prior and its temporal structure produced no
-coupling. The neural coupling exceeded this null and a saturated behavioural basis under every session
-selection, including selection on one half of the recording and testing on the other. After
-movement removal it remained positive but was significant only with the liberal model-based
-selection. The choice-predictive part of the prior signal is therefore largely shared with
-pre-stimulus movements, and a movement-independent part could not be established with these
-data.
+behavioural model simply because the model is misspecified. Synthetic decoders with the same
+correlation with the behavioural prior produced no coupling, whereas the neural decoder
+predicted choices beyond them under every session selection. After movement removal, however,
+coupling was significant only with the liberal model-based selection. The choice-predictive part
+of the prior signal is therefore largely shared with pre-stimulus movements, and a
+movement-independent part could not be established with these data. Such estimates are also
+bounded by decoder quality: a less strictly cross-fitted decoder gave larger coupling because it
+decoded the prior better, not because of leakage (Supplementary Note~2).
 
-The decoder itself matters. A fully cross-fitted decoder, in which scaling and penalty were also
-estimated without the test fold, gave smaller coupling than a decoder that used whole-session
-scaling and penalty selection. The difference did not come from leakage of the target: it came
-from a weaker decoder, whose correlation with the prior fell from 0.21 to 0.07. Coupling estimates of this kind are bounded by decoder quality,
-and studies should report how the decoder was cross-fitted.
-
-The negative coupling in poorly decoded sessions had two
-sources:
-\begin{itemize}
-  \item anti-correlation between training and held-out fold means under contiguous
-        cross-validation;
-  \item unstable decoder signs within folds.
-\end{itemize}
-Fold indicators in the coupling model absorb the first, and fold-level diagnostics expose the
-second.
-
-\subsection*{A candidate midbrain locus for the prior}
-The midbrain was the only division in which the prior was decodable under the strictest test.
-This regional result should be regarded as provisional. It survived correction only narrowly
-($q=0.044$), and midbrain coupling with choices was not significant under any session selection
-once movements were removed (for example, $p=0.24$, 39 mice). Within the midbrain, the signal was carried mainly by the anterior pretectal nucleus and the
-substantia nigra pars reticulata. These analyses are descriptive, uncorrected and, for the
-substantia nigra, based on few animals.
-
-The substantia nigra pars reticulata is the main basal-ganglia output to the superior
-colliculus. In primates, basal-ganglia and collicular activity reflect expected reward and
-target probability before stimulus onset, and they bias upcoming orienting responses
-\citep{basso1998modulation,hikosaka2000role,lauwereyns2002neural}. In rodents, the superior
-colliculus participates in flexible sensorimotor choices \citep{duan2021collicular}. A
-pre-stimulus prior expressed in this output pathway would be well placed to bias the forthcoming
-wheel turn, although our data do not show that the midbrain signal itself predicts choices. We note, however, that midbrain motor structures are also closely related to
-movement preparation. Although movements were regressed out, finer postural or preparatory
-signals not captured by our six features could contribute.
+The midbrain was the only division in which the prior was decodable under the strictest test,
+carried mainly by the anterior pretectal nucleus and the substantia nigra pars reticulata. This
+result is provisional: it survived correction only narrowly ($q=0.044$), the nucleus-level
+analyses were descriptive, and midbrain coupling with choices was not significant once movements
+were removed. The substantia nigra pars reticulata is the main basal-ganglia output to the
+superior colliculus, and in primates both structures carry expected reward and target probability
+before stimulus onset and bias upcoming orienting responses
+\citep{basso1998modulation,hikosaka2000role,lauwereyns2002neural}; in rodents, the superior
+colliculus participates in flexible sensorimotor choices \citep{duan2021collicular}. A prior
+expressed in this pathway would be well placed to bias the forthcoming wheel turn, but these
+motor structures are also closely tied to movement preparation that our six movement features
+may not capture.
 
 \subsection*{Individual brain--behaviour links}
 Our original aim, to relate individual differences in prior use to individual differences in
@@ -199,10 +185,10 @@ This is a secondary analysis of public data, with the following limitations.
 \end{itemize}
 
 \subsection*{Conclusion}
-Mice differ stably and continuously in how strongly they rely on a history-based prior, built
-from their recently rewarded choices and applied even when the environment has no blocks. This
-reliance partly follows the precision of their senses, as Bayesian theory predicts, and is
-partly an independent individual trait. In the brain, pre-stimulus prior information survives calibrated
+Mice rely on a simple history-based prior, built from their recently rewarded choices and
+applied even when the environment has no blocks, and they differ stably and continuously in how
+strongly they rely on it. Each mouse scales this reliance partly to the precision of its senses,
+as Bayesian theory predicts; the rest is an independent individual trait. In the brain, pre-stimulus prior information survives calibrated
 nulls and movement control most consistently in the midbrain, a regional result that warrants
 confirmation. The decoded prior predicts choices beyond behaviour, but not separably from
 movements. These results provide a calibrated basis for studying individual

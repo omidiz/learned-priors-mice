@@ -799,3 +799,12 @@ Every comment was checked against the code and the result files; valid points we
   (p = 0.068–0.17) with calibrated nulls. All 473 sessions second half n.s.
 - Title changed to "Stable individual reliance on history-based priors in mice is inversely associated with sensory
   sensitivity"; abstract 240 words; Supplementary Notes 2–3 and Table S5 added.
+
+## 2026-12-17: shorter coupling section
+- Results: the coupling section is three paragraphs (main result, movements, all sessions / divisions / negative
+  coupling). Selection variants, the synthetic-null adjustment, decoder cross-fitting, division details and fold
+  diagnostics moved to Supplementary Note 2 with their numbers unchanged. Results 3,480 → 2,750 words; p-values in
+  Results 47 → 26; manuscript 30 → 28 pages.
+- Discussion: the main message is stated up front and in the Conclusion (a history heuristic whose weight each
+  mouse scales partly to its sensory noise); a paragraph explains why this needs no explicit block belief; the
+  midbrain subsection is merged into the decoding paragraph. Abstract 250 words.
