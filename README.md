@@ -27,9 +27,9 @@ Project status: `docs/00_status.md`.
 | `paper/` | Manuscript (LaTeX): `main.tex`, `sections/`, `supplement.tex`, `refs.bib`, compiled PDFs |
 | `figures/` | Current figures (PNG and PDF), built by `scripts/28_figures_v4.py` |
 | `src/priorspeed/` | Library: IBL data access, behavioural models, decoding, neural and video helpers, statistics |
-| `scripts/` | Numbered analysis steps (`01`–`33`) and `push_results.py` |
+| `scripts/` | Numbered analysis steps (`01`–`37`) and `push_results.py` |
 | `notebooks/` | Kaggle notebooks that run the heavy steps; `kaggle_runner_cell.py` runs any of them |
-| `results/` | Outputs of every step (`pilot01`, `step02`–`step14`, `neural`) |
+| `results/` | Outputs of every step (`pilot01`, `step02`–`step16`, `review`, `neural`) |
 | `reports/` | Project report (`project_report.pdf`, version 7) and its build script |
 | `docs/` | Status, results log, analysis plan, Kaggle guide, figure guide, reference check |
 
@@ -40,6 +40,7 @@ Project status: `docs/00_status.md`.
 | Neural | `08`–`12` | Spike extraction; prior decoding; brain–behaviour link; trial-level coupling; robustness |
 | Revision | `14`–`27` | Noise ceiling and covariates; genotype with matched experience; neural nulls; movement controls from video; sensory sensitivity; misspecification tests; coupling after movement removal |
 | Checks | `29`–`34` | Ideal-observer scaling, logit covariate, midbrain nuclei; weight-rate bootstrap; leave-one-lab-out sensitivity relation; review checks; synthetic-null check; decoder decomposition |
+| Supervisor review | `35`–`37` | Win+lose model on the unbiased trials and win-stay / lose-shift; calibration of the decoding nulls and a matched-donor permutation null; first-half selection with second-half coupling (Kaggle notebook `16`) |
 | Figures | `13`, `20`, `24`, `28` | Figure versions v1–v4; `28` builds the current set |
 
 ## Quick start
