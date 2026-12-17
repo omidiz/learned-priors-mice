@@ -204,7 +204,8 @@ Model & Weight & raw $\rho$ & $p$ & partial $\rho$ & $p$ & cross-split $\rho$ \\
 \clearpage
 \section*{Supplementary Table S4. Sources of the difference between the coupling decoders}
 Strictest coupling test (saturated base, movements removed, relative to the synthetic null; all
-units; 130 prior-decodable sessions, 77 mice) when each ingredient of the fully cross-fitted
+units; 130 prior-decodable sessions, 77 mice) for a decoder with whole-session scaling and penalty
+selection, and when each ingredient of the fully cross-fitted
 decoder is applied alone. Per-fold target: each test fold's training target uses a learning rate
 fitted without that fold. Training-fold scaling: units are standardised with training-fold
 statistics instead of whole-session statistics. Nested $\lambda$: the ridge penalty is chosen by
@@ -212,7 +213,7 @@ inner cross-validation over the training folds instead of over all folds. $\bar 
 mean over mice; $p$: one-sample $t$-test across mice; $\rho$: median decoder--target correlation
 across sessions. All decoders in this table were re-run with a shared set of synthetic shifts,
 so every estimate differs slightly from the main analysis, which used other random shifts (main
-analysis: previous decoder $z=0.53$, $p=8\times10^{-5}$; fully cross-fitted $z=0.32$, $p=0.014$).
+analysis: whole-session decoder $z=0.53$, $p=8\times10^{-5}$; fully cross-fitted $z=0.32$, $p=0.014$).
 \begin{table}[h]
 \centering\small
 \begin{tabular}{lcccrrr}

@@ -139,7 +139,7 @@ with Cohen's $\kappa$.
 Sensory sensitivity was measured at 6.25 and 12.5\% contrast. In probability space, balanced
 accuracy $[\sigma(s+b)+\sigma(s-b)]/2$ decreases mechanically with the prior shift $|b|$,
 because $\sigma$ is concave for positive arguments. We therefore computed sensitivity in logit
-space, where $+b$ and $-b$ cancel:
+space, where a constant shift $+b$ and $-b$ cancels exactly:
 \begin{equation}
 s_{\text{logit}}=\tfrac{1}{2}\big[\operatorname{logit} P'_{\text{congruent}}+\operatorname{logit} P'_{\text{incongruent}}\big],
 \end{equation}
@@ -204,10 +204,9 @@ training target was the choice trace with a learning rate fitted without that fo
 standardised with training-fold statistics, and $\lambda$ was chosen by inner cross-validation
 (leave one training fold out) over the training folds only. The decoded target and all
 behavioural regressors of the coupling model were likewise computed with parameters fitted
-without the test fold. An earlier version of the decoder scaled units with whole-session
+without the test fold. For comparison, we also report a decoder that scaled units with whole-session
 statistics, chose $\lambda$ over all folds and trained every fold on the target fitted on the
-whole session; it is reported for comparison, together with a decomposition of the difference
-(Table~S4).
+whole session, together with a decomposition of the difference (Table~S4).
 
 Significance was assessed against two null distributions:
 \begin{itemize}

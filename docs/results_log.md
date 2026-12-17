@@ -771,3 +771,17 @@ Every comment was checked against the code and the result files; valid points we
 ## 2026-12-16: Zenodo v1.0.1
 - Release v1.0.1 archived on Zenodo (DOI 10.5281/zenodo.25304666); the paper, CITATION.cff and README now cite
   this version (v1.0.0: 10.5281/zenodo.25303948).
+
+## 2026-12-17: supervisor review (step 16, text part)
+- New analyses for Kaggle (`notebooks/16_supervisor_review.ipynb`, results to `results/step16/`):
+  `35_unbiased_winlose.py` (win+lose fitted on the unbiased trials, trial-count control on the first 90 biased
+  trials, win-stay / lose-shift), `36_null_calibration.py` and `37_step16_summary.py` (empirical false-positive
+  rates of the pseudo-session and permutation nulls, a matched-donor permutation null, first-half selection
+  with second-half coupling against the synthetic null). `36` reproduces the step-15 coupling values exactly.
+- Text: the logit measure cancels a constant prior shift exactly, not any prior; range of ρ across the
+  sensitivity measures (−0.27 to −0.36) given in Results and the Abstract; "consistent with partial Bayesian
+  reweighting" throughout; all 473 sessions reported at every coupling level (base raw 0.085, p = 0.15;
+  base − synthetic 0.095, p = 0.16; saturated − synthetic 0.07, p = 0.27; strictest −0.02, p = 0.71);
+  decoder comparison described as sensitivity to cross-fitting (Table S4 row "whole-session decoder");
+  genotype reanalysis moved to Supplementary Note 1 (one sentence in Results, a short Discussion paragraph).
+  Abstract 250 words. Title, abstract and Discussion to be finalised with the step-16 results.

@@ -85,6 +85,11 @@ exceeded a Gaussian-copula null, but this structure was associated with mice who
 lay at the lower bound of the grid in \emph{Bayes+choice}. It did not define separable groups
 in the reliable parameters.
 
+A reanalysis of three autism-model lines with training experience matched is reported in
+Supplementary Note~1: no test survived correction, and a post hoc bias-shift comparison was
+consistent with, but could not confirm, an earlier report of blunted prior updating
+\citep{noel2025autism}.
+
 \subsection{Mice with weaker sensory sensitivity rely more on the prior}
 For a Bayesian observer, the prior should carry more weight when sensory evidence is less
 reliable \citep{kording2004bayesian,knill2004bayesian}. We therefore related each mouse's prior
@@ -94,8 +99,10 @@ Sensitivity must be measured with care. Accuracy averaged over block-congruent a
 block-incongruent trials (``balanced accuracy'') decreases mechanically as the prior weight
 grows, because the logistic function is concave above zero (Methods). Indeed, balanced accuracy
 still correlated with $w_r$ after controlling for logit-space sensitivity (partial
-$\rho=-0.33$). We therefore measured sensitivity in logit space, where the prior shifts on
-congruent and incongruent trials cancel analytically, after correcting for lapses.
+$\rho=-0.33$). We therefore measured sensitivity in logit space, after correcting for lapses. There, a
+constant prior shift on congruent and incongruent trials cancels exactly. Because the prior
+varies within blocks, a small residual dependence can remain, so we also used measures in which
+the prior is modelled explicitly or absent (below).
 
 Mice with lower sensitivity weighted the prior more strongly (Fig.~\ref{fig:sens}B,C). Across
 the 207 wild-type mice with at least two good sessions, the Spearman correlation was $\rho=-0.35$ ($p=3\times10^{-7}$). It
@@ -113,8 +120,10 @@ on the prior: probit sensitivity ($\rho=-0.36$; not shown in Fig.~\ref{fig:sens}
 identical to the logit measure), the contrast intercepts of the \emph{win+lose} model
 ($\rho=-0.28$), sensitivity estimated only on the unbiased trials, where there is no block prior
 to use ($\rho=-0.27$, $p=9\times10^{-5}$), and the psychometric slope on unbiased trials
-($\rho=-0.19$, $p=0.007$; Fig.~\ref{fig:sens}C). The sensitivity measures were themselves highly
-reliable (Spearman--Brown 0.89--0.96).
+($\rho=-0.19$, $p=0.007$; Fig.~\ref{fig:sens}C). Across the logit, probit, model-intercept and unbiased-trial measures, $\rho$ thus ranged from
+$-0.27$ to $-0.36$; the two measures in which the prior is modelled explicitly or absent gave
+$-0.28$ and $-0.27$. The sensitivity
+measures were themselves highly reliable (Spearman--Brown 0.89--0.96).
 
 The relation was not specific to the \emph{win+lose} parameterisation (Table~S3). Logit
 sensitivity was inversely related to the prior weight of the \emph{choice} model ($\rho=-0.38$;
@@ -142,8 +151,8 @@ weight. The squared rank correlation was about 0.12 (0.18 after reliability corr
 most of the between-mouse variation in the ranks of prior weight was unrelated to sensory
 precision. An ideal observer with a
 shared prior belief would produce a far narrower range of prior weights than the mice showed.
-Prior reliance therefore combines Bayesian reweighting by sensory noise with a largely
-independent individual trait.
+Prior reliance is therefore consistent with partial Bayesian reweighting by sensory noise,
+superimposed on a largely independent individual trait.
 
 \subsection{Pre-stimulus prior signals: calibrated nulls and movements}
 We next examined the neural correlates of the prior in the IBL brain-wide map
@@ -228,17 +237,20 @@ saturated base with movements removed).
 
 The effect was modest: one standard deviation of the decoded prior shifted the probability of a
 leftward choice by about 2.2 percentage points above the saturated base ($p=2\times10^{-4}$), and by
-1.3 points after movement removal ($p=0.028$). Across all 473 sessions,
-including those without decodable prior information, coupling was not significant ($z=-0.02$,
-$p=0.71$). Coupling above the behavioural model is therefore robust to misspecification of that
+1.3 points after movement removal ($p=0.028$). Across all 473 sessions (145 mice),
+including those without decodable prior information, coupling was not significant at any
+level: above the base model, raw $z=0.085$ ($p=0.15$) and relative to the synthetic null
+$z=0.095$ ($p=0.16$); above the saturated base, $z=0.07$ ($p=0.27$); and under the strictest
+test, $z=-0.02$ ($p=0.71$). All positive coupling results therefore concern sessions selected
+for decodable prior information. Coupling above the behavioural model is therefore robust to misspecification of that
 model, but it is partly shared with pre-stimulus movements, and the part that is independent of
 movements is small and depends on how sessions are selected.
 
 These estimates come from a fully cross-fitted decoder, in which each test fold's training
-target, unit scaling and ridge penalty were all estimated without that fold (Methods). An
-earlier version of the decoder scaled units with whole-session statistics and chose the penalty
-over all folds; it gave larger estimates (strictest test $z=0.53$, $p=8\times10^{-5}$;
-0\%-contrast test $p=0.044$). Changing the three ingredients one at a time showed that the
+target, unit scaling and ridge penalty were all estimated without that fold (Methods). Coupling
+was sensitive to how fully the decoder was cross-fitted. A decoder that scaled units with
+whole-session statistics and chose the penalty over all folds gave larger estimates (strictest
+test $z=0.53$, $p=8\times10^{-5}$; 0\%-contrast test $p=0.044$). Changing the three ingredients one at a time showed that the
 difference did not reflect leakage of the target: fitting each fold's target without the test
 fold left the strictest test unchanged ($z=0.55$ to $0.56$), whereas training-fold scaling and
 nested penalty selection weakened the decoder (median decoder--prior correlation $0.21$ to
@@ -291,23 +303,3 @@ smallest correlation detectable with all 145 mice ($\rho=0.23$ at 80\% power; $\
 test were restricted to the 78 mice with a split-half estimate). With the near-zero
 between-session reliability, they would be unobservable. We therefore make no claim about
 individual brain--behaviour correlations.
-
-\subsection{Genotype reanalysis (supplementary)}
-The public dataset includes three autism-model mouse lines (\textit{Fmr1}, \textit{Cntnap2},
-\textit{Shank3B}), previously reported to show blunted updating of priors \citep{noel2025autism}.
-Before matching, mutant and same-laboratory control groups differed in training history. We
-therefore compared them in four-session windows matched for training experience
-(Supplementary Note~1, Fig.~S2).
-
-With experience matched, no effect in an exploratory battery of 128 tests survived
-false-discovery correction (Table~S2). The cross-validated mutant-versus-control classifier AUC was
-indistinguishable from chance in every window (first window 0.61 [0.46, 0.76], permutation
-$p=0.10$; other windows 0.46--0.57, $p\geq0.21$).
-
-We then examined the measure closest to that of \citet{noel2025autism}, the bias shift at 0\%
-contrast in the first experience-matched window. This measure was chosen after the exploratory
-battery had been run, so the comparison is post hoc and not confirmatory. Pooled mutants showed a smaller shift than controls
-(Hedges' $g=-0.77$ [$-1.55$, $-0.11$], two-sided permutation $p=0.011$). The point estimate was
-negative in all 12 line-by-window combinations and became smaller with training. With 15
-controls, the comparison has adequate power only for large effects ($d\approx0.8$--$1.0$). These
-public data are therefore consistent with, but cannot strongly confirm, the earlier report.

@@ -108,7 +108,7 @@ def job(item):
         return []
 
 
-LABELS = {"previous": "previous decoder", "train_scaling": "training-fold scaling only",
+LABELS = {"previous": "whole-session decoder", "train_scaling": "training-fold scaling only",
           "inner_lambda": "nested $\\lambda$ only", "perfold_target": "per-fold target only",
           "full_crossfit": "fully cross-fitted"}
 
