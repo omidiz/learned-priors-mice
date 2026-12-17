@@ -18,8 +18,8 @@ The decoded prior predicts choices beyond the behavioural model, but this predic
 could not be separated from pre-stimulus movements or localised to a division.
 
 Together, these findings suggest a simple picture: mice use a history heuristic, relying on the
-choices that were recently rewarded, and each mouse scales the weight of this heuristic
-partly to its own sensory noise. We discuss these findings in turn, together with the
+choices that were recently rewarded, and the weight a mouse gives this heuristic is inversely
+associated with its sensory precision, consistent with partial Bayesian reweighting. We discuss these findings in turn, together with the
 methodological pitfalls we encountered.
 
 \subsection*{Prior weight as an individual trait}
@@ -106,7 +106,9 @@ Pseudo-session nulls simulated from a fitted behavioural model address this prob
 low-frequency power than the animals' actual priors, which makes the null liberal. A
 session-permutation null built from other animals' actual priors matched the true temporal
 structure. Testing the nulls with targets known to be unrelated to the neurons confirmed that the
-model-based null is liberal and the permutation null is close to nominal.
+model-based null is liberal, and that the permutation null is close to nominal on whole
+sessions; on half sessions it was liberal too (Table~S6), so selections based on half sessions
+should be read with caution.
 
 Together with linear removal of movement-related variance
 \citep{musall2019single,stringer2019spontaneous}, this calibration reduced the regional map from
@@ -187,9 +189,9 @@ This is a secondary analysis of public data, with the following limitations.
 \subsection*{Conclusion}
 Mice rely on a simple history-based prior, built from their recently rewarded choices and
 applied even when the environment has no blocks, and they differ stably and continuously in how
-strongly they rely on it. Each mouse scales this reliance partly to the precision of its senses,
-as Bayesian theory predicts; the rest is an independent individual trait. In the brain, pre-stimulus prior information survives calibrated
-nulls and movement control most consistently in the midbrain, a regional result that warrants
+strongly they rely on it. This reliance is inversely associated with sensory precision, consistent with partial Bayesian
+reweighting; most of it is an independent individual trait. In the brain, pre-stimulus prior information survives calibrated
+nulls and movement control only in the midbrain, and only narrowly, a regional result that warrants
 confirmation. The decoded prior predicts choices beyond behaviour, but not separably from
 movements. These results provide a calibrated basis for studying individual
 differences in probabilistic decision-making and their neural substrates.

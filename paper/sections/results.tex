@@ -81,7 +81,7 @@ the unbiased trials, the \emph{win+lose} model gave a rewarded-choice weight onl
 smaller than in the blocks (median 1.20 versus 1.32, $p=2\times10^{-8}$, 207 mice; 1.33 on the
 first 90 biased trials of each session, $p=5\times10^{-6}$). The two weights were correlated
 across mice ($\rho=0.55$; cross-split 0.46), and about 0.74 after correction for the
-reliability of each (0.64 for the unbiased weight). The trait is therefore a history-based
+reliability of each (0.64 for the unbiased weight; Supplementary Note~3). The trait is therefore a history-based
 prior: a stable reliance on recently rewarded choices that mice apply whether or not the
 environment contains blocks, and slightly more strongly when it does.
 
@@ -135,10 +135,11 @@ $-0.28$ and $-0.27$. The sensitivity
 measures were themselves highly reliable (Spearman--Brown 0.89--0.96).
 
 The relation was strongest where the prior is useful. The rewarded-choice weight fitted on the
-unbiased trials was more weakly related to sensitivity ($\rho=-0.21$, $p=0.002$; cross-split
-$-0.20$ and $-0.27$). The relation of the block-context weight survived controlling for it
+unbiased trials was more weakly related to sensitivity ($\rho=-0.21$, $p=0.002$; cross-split,
+sensitivity on odd sessions versus weight on even sessions $-0.20$, and even versus odd $-0.27$). The relation of the block-context weight survived controlling for it
 (partial $\rho=-0.28$, $p=4\times10^{-5}$), whereas the reverse did not ($-0.03$). General
-reliance on reward history therefore does not explain the relation with sensitivity.
+reliance on reward history therefore does not explain the relation with sensitivity
+(Supplementary Note~3).
 
 The relation was not specific to the \emph{win+lose} parameterisation (Table~S3). Logit
 sensitivity was inversely related to the prior weight of the \emph{choice} model ($\rho=-0.38$;
@@ -190,7 +191,8 @@ of other mice's sessions matched the temporal structure of the true priors (0.42
 $p=0.33$). A direct test confirmed this. When other sessions' priors, which are unrelated to a
 session's neurons, were tested as decoding targets, the model-based null declared 8.4\% of them
 decodable at $p<0.05$ (more than 10\% in a quarter of the sessions), whereas the permutation
-null declared 5.5\% of the simulated priors decodable (Supplementary Note~2).
+null declared 5.5\% of the simulated priors decodable (whole sessions; Supplementary Note~2,
+Table~S6).
 
 Against this calibrated session-permutation null, decoding from all units remained significant
 (mean $z=0.39$ across mice, $p=3\times10^{-8}$). The regional maps, however, contracted sharply. Only three of
@@ -235,8 +237,10 @@ nulls and selection on the first half of the recording with testing on the secon
 
 Much of this signal, however, was shared with movements. After movement-related activity was
 removed from the neurons, the effect shrank to 1.3 percentage points. It remained significant
-with the model-based selection ($z=0.32$, $p=0.014$) but not with the calibrated nulls ($z=0.19$
-to $0.30$, $p=0.07$ to $0.17$). Coupling was not detected across all 473 sessions ($p\geq0.15$ at
+with the model-based selection ($z=0.32$, $p=0.014$) but not with the calibrated nulls alone
+($z=0.19$ to $0.28$, $p=0.07$ to $0.17$). Requiring both the model-based and a calibrated null
+gave borderline values that depended on the random draw of donor sessions ($z=0.25$ to $0.36$,
+$p=0.03$ to $0.12$; Table~S5). Coupling was not detected across all 473 sessions ($p\geq0.15$ at
 every level), and no single division showed it after movement removal (all $q\geq0.78$;
 Fig.~\ref{fig:coupling}C). Negative coupling in the most poorly decoded sessions reflected
 decoders with unstable signs, not a signal opposing the prior (Fig.~\ref{fig:coupling}D;

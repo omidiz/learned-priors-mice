@@ -79,9 +79,7 @@ equalise the amount of data:
   \item four random sessions.
 \end{itemize}
 The random window was drawn with a fixed per-mouse seed (a CRC-32 checksum of the mouse's
-name), so the draw is reproducible. An earlier run used a process-dependent seed; rerunning with
-the fixed seed reproduced the three other windows exactly and changed only the random window,
-which serves as a control.
+name), so the draw is reproducible.
 Training experience was the number of sessions of any task, including training stages, before
 each session. In the first window, median experience was 24.5 sessions for controls and
 26.1--28.5 for the mutant lines (Fig.~\ref{fig:s2}A). Means were higher and more variable (26.6
@@ -139,17 +137,19 @@ because it changes prior-use parameters on its own.
 \section*{Supplementary Note 2. Decoding nulls and robustness of the coupling analysis}
 \paragraph{Calibration.} Each decoding null stands in for a target with no relation to the
 session's neurons, so each can be checked with targets that are known to be unrelated. For every
-session (all units, 473 sessions, 145 mice) we tested the priors of up to 200 other mice's
-sessions against the model-based null, and the 200 simulated priors against the permutation null,
-and counted how often they were declared decodable at $p<0.05$:
-\begin{itemize}
-  \item model-based null, other sessions' priors as targets: 8.4\% of targets (mouse mean 8.8\%;
-        more than 10\% in 26\% of sessions). The rate was higher in sessions whose own prior had
-        less slow structure (Spearman $\rho=-0.18$, $p=2\times10^{-4}$ with low-frequency power);
-  \item permutation null, simulated priors as targets: 5.5\% (mouse mean 5.7\%).
-\end{itemize}
-The model-based null is therefore liberal for realistic targets, and the permutation null is
-close to nominal.
+session (all units, 473 sessions, 145 mice) we tested other mice's priors against the model-based
+null, simulated priors against the permutation null, and random donors against the
+matched-donor null, and counted how often they were declared decodable at $p<0.05$, on the whole
+session and on its first half (Table~S6). On whole sessions the model-based null was liberal for
+realistic targets (8.4\%; above 10\% in 26\% of sessions, more often when the session's own prior
+had less slow structure, Spearman $\rho=-0.18$, $p=2\times10^{-4}$), and the permutation null was
+close to nominal (5.5\%). On half sessions the permutation null was liberal (12.2\%); we do not
+know why, and the first-half selections in Table~S5 should be read with this in mind. The
+elevated rate for the matched-donor null (7.7\%) does not reflect its calibration for the true
+target: the random donors tested against it change more slowly than the donors matched to the
+session's prior (median low-frequency power 0.435 versus 0.411), and slower targets are easier to
+decode by chance. This illustrates the main point: a null must match the slow structure of the
+target it is used for.
 
 \paragraph{Matched-donor null.} Donors were chosen as the 100 traces closest to the session's
 prior in low-frequency power and lag-10 and lag-50 autocorrelation. Matching reduced the median
@@ -162,7 +162,11 @@ the saturated behavioural base, before and after movement removal, for sessions 
 whole session or on its first half (with coupling then tested on the second half). The random
 donors of this analysis were drawn afresh, so the whole-session permutation selection (95
 sessions, 66 mice) differs slightly from the main analysis (94 sessions, 62 mice; after movement
-removal $z=0.25$, $p=0.11$). Across all 473 sessions, second-half coupling was not significant
+removal $z=0.25$, $p=0.11$). The same holds for the combination of the model-based and the
+permutation null: 80 sessions and $z=0.36$ ($p=0.031$) after movement removal here, against 78
+sessions and $z=0.28$ ($p=0.10$) with the donors of the main analysis. Movement-independent
+coupling is therefore at the edge of significance, and its significance depends on the random
+draw of donor sessions. Across all 473 sessions, second-half coupling was not significant
 ($z=0.10$, $p=0.08$ before and $z=0.03$, $p=0.60$ after movement removal).
 
 
@@ -349,12 +353,34 @@ Selection & Null & Sessions & Mice & As recorded & Movements removed \\
 Whole session & model-based & 130 & 77 & 0.50 ($p=3\times10^{-4}$) & 0.32 ($p=0.014$) \\
  & permutation & 95 & 66 & 0.65 ($p=1\times10^{-5}$) & 0.28 ($p=0.068$) \\
  & matched donors & 96 & 65 & 0.66 ($p=7\times10^{-6}$) & 0.22 ($p=0.15$) \\
+ & model-based + permutation & 80 & 58 & 0.66 ($p=2\times10^{-5}$) & 0.36 ($p=0.031$) \\
  & model-based + matched & 81 & 57 & 0.67 ($p=2\times10^{-5}$) & 0.30 ($p=0.069$) \\
 \midrule
 First half, then & model-based & 53 & 41 & 0.46 ($p=0.013$) & 0.33 ($p=0.031$) \\
 \quad second half & permutation & 61 & 49 & 0.37 ($p=0.012$) & 0.20 ($p=0.13$) \\
  & matched donors & 66 & 52 & 0.36 ($p=0.022$) & 0.19 ($p=0.17$) \\
  & model-based + permutation & 43 & 35 & 0.51 ($p=0.006$) & 0.28 ($p=0.081$) \\
+ & model-based + matched & 43 & 35 & 0.49 ($p=0.012$) & 0.25 ($p=0.12$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Supplementary Table S6. False-positive rates of the decoding nulls}
+Fraction of targets known to be unrelated to the session's neurons that each null declared
+decodable at $p<0.05$ (nominal 5\%): mean over sessions, mean over mice, and fraction of sessions
+with a rate above 10\%. 473 sessions, 145 mice.
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabular}{lllrrr}
+\toprule
+Null & Test targets & Data & Session mean & Mouse mean & Sessions $>10\%$ \\
+\midrule
+model-based & other sessions' priors & whole session & 8.4\% & 8.8\% & 26\% \\
+ & & first half & 3.9\% & 3.9\% & 7\% \\
+permutation & simulated priors & whole session & 5.5\% & 5.7\% & 11\% \\
+ & & first half & 12.2\% & 12.7\% & 37\% \\
+matched donors & random donors & whole session & 7.7\% & 8.4\% & 24\% \\
+ & & first half & 8.5\% & 8.1\% & 27\% \\
 \bottomrule
 \end{tabular}
 \end{table}

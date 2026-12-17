@@ -808,3 +808,17 @@ Every comment was checked against the code and the result files; valid points we
 - Discussion: the main message is stated up front and in the Conclusion (a history heuristic whose weight each
   mouse scales partly to its sensory noise); a paragraph explains why this needs no explicit block belief; the
   midbrain subsection is merged into the decoding paragraph. Abstract 250 words.
+
+## 2026-12-17: corrections after external review
+- Supplementary Note 3 referenced in Results; cross-split directions written out; Note 1 revision-history sentence
+  removed; Conclusion, Discussion opening and Abstract state an association ("inversely associated with sensory
+  precision, consistent with partial Bayesian reweighting"), not a causal scaling; midbrain "narrowly" in the
+  Abstract and Conclusion.
+- Table S5 has both combined selections in both blocks. Whole-session model-based + permutation (step-16 donors):
+  80 sessions, 0.36 (p = 0.031) after movement removal, against 78 sessions, 0.28 (p = 0.10) with the step-13
+  donors; reported as borderline and dependent on the donor draw (Results, Note 2).
+- New Table S6: false-positive rates of each null, whole session and first half. The permutation null is near
+  nominal on whole sessions (5.5%) but liberal on half sessions (12.2%, unexplained); the matched-donor rate (7.7%)
+  reflects the mismatch between random-donor test targets and target-matched donors, not miscalibration.
+- Code-archive reference and CITATION.cff carry the new title; CITATION.cff version 1.0.2. DOI to be updated after
+  the v1.0.2 release is archived on Zenodo.

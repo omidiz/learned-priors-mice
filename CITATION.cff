@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or these results, please cite them as below."
-title: "Analysis code and intermediate results for \"Learned priors in mice\""
+title: "Analysis code and intermediate results for \"Stable individual reliance on history-based priors in mice is inversely associated with sensory sensitivity\""
 type: software
 authors:
   - family-names: Omidi
@@ -9,8 +9,8 @@ authors:
 license: MIT
 doi: 10.5281/zenodo.25304666
 repository-code: "https://github.com/omidiz/learned-priors-mice"
-version: 1.0.1
-date-released: 2026-12-16
+version: 1.0.2
+date-released: 2026-12-17
 keywords:
   - Bayesian observer
   - individual differences
