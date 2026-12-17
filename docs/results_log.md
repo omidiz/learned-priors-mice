@@ -822,3 +822,8 @@ Every comment was checked against the code and the result files; valid points we
   reflects the mismatch between random-donor test targets and target-matched donors, not miscalibration.
 - Code-archive reference and CITATION.cff carry the new title; CITATION.cff version 1.0.2. DOI to be updated after
   the v1.0.2 release is archived on Zenodo.
+
+## 2026-12-17: author list
+- Four authors in the order of the supervisor's template: Hossein Omidi (1), Danial Mirzaee (1), Marzieh Ramezani
+  Farani (2,*), Yun Suk Huh (2,*); affiliation 2 = NanoBio High-Tech Materials Research Center, Inha University.
+  Corresponding authors M. Ramezani Farani and Y. Suk Huh. Acknowledgements and competing interests in the plural.

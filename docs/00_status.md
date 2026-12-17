@@ -2,7 +2,7 @@
 
 **Manuscript title:** Stable individual reliance on history-based priors in mice is inversely associated with sensory sensitivity
 
-**Author:** Hossein Omidi (Department of Neuroscience and Endocrinology, School of Biology, College of Science, University of Tehran)
+**Authors:** Hossein Omidi¹, Danial Mirzaee¹, Marzieh Ramezani Farani²*, Yun Suk Huh²* (¹ University of Tehran; ² Inha University; * corresponding)
 
 **Data:** International Brain Laboratory (IBL) open data. Behaviour: 4,590 sessions after QC from 316 mice
 (5,314 downloaded), 12 laboratories. Neural: 722 probes, 78,193 good units, 473 analysed sessions, 145 mice.

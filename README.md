@@ -65,8 +65,13 @@ cd paper && pdflatex main && bibtex main && pdflatex main && pdflatex main
 All data are publicly available from the International Brain Laboratory (https://www.internationalbrainlab.com)
 through `ONE-api` and the public IBL S3 bucket.
 
-Author: Hossein Omidi, Department of Neuroscience and Endocrinology, School of Biology, College of Science,
-University of Tehran, Tehran, Iran.
+Authors: Hossein Omidi¹, Danial Mirzaee¹, Marzieh Ramezani Farani²*, Yun Suk Huh²*
+
+¹ Department of Neuroscience and Endocrinology, School of Biology, College of Science, University of Tehran,
+Tehran, Iran. ² NanoBio High-Tech Materials Research Center, Department of Biological Sciences and Bioengineering,
+Inha University, Incheon, Republic of Korea. * Corresponding authors.
+
+Code and analyses: Hossein Omidi.
 
 ## Licence
 Code: MIT (`LICENSE`). Derived results and figures: CC BY 4.0. IBL data remain under the IBL terms.
