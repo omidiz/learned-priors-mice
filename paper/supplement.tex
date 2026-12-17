@@ -15,13 +15,13 @@
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thefigure}{S\arabic{figure}}
 
-\title{Supplementary Material\\[4pt]\large Learned priors in mice: stable individual reliance, an
-inverse association with sensory sensitivity, and choice-predictive pre-stimulus signals}
+\title{Supplementary Material\\[4pt]\large Stable individual reliance on history-based priors in
+mice is inversely associated with sensory sensitivity}
 \author{Hossein Omidi\\[2pt]
 \small Department of Neuroscience and Endocrinology, School of Biology, College of Science,\\ \small University of Tehran, Tehran, Iran}
 \date{}
 
-\hypersetup{pdftitle={Supplementary Material: Learned priors in mice}, pdfauthor={Hossein Omidi}}
+\hypersetup{pdftitle={Supplementary Material: history-based priors in mice}, pdfauthor={Hossein Omidi}}
 \begin{document}
 \maketitle
 
@@ -136,6 +136,56 @@ pooled and $d=1.0$ for a single line. These data are consistent with the earlier
 confirm it strongly. The comparison also shows that the amount of training must be matched,
 because it changes prior-use parameters on its own.
 
+\section*{Supplementary Note 2. Calibration of the decoding nulls and independent session selection}
+\paragraph{Calibration.} Each decoding null stands in for a target with no relation to the
+session's neurons, so each can be checked with targets that are known to be unrelated. For every
+session (all units, 473 sessions, 145 mice) we tested the priors of up to 200 other mice's
+sessions against the model-based null, and the 200 simulated priors against the permutation null,
+and counted how often they were declared decodable at $p<0.05$:
+\begin{itemize}
+  \item model-based null, other sessions' priors as targets: 8.4\% of targets (mouse mean 8.8\%;
+        more than 10\% in 26\% of sessions). The rate was higher in sessions whose own prior had
+        less slow structure (Spearman $\rho=-0.18$, $p=2\times10^{-4}$ with low-frequency power);
+  \item permutation null, simulated priors as targets: 5.5\% (mouse mean 5.7\%).
+\end{itemize}
+The model-based null is therefore liberal for realistic targets, and the permutation null is
+close to nominal.
+
+\paragraph{Matched-donor null.} Donors were chosen as the 100 traces closest to the session's
+prior in low-frequency power and lag-10 and lag-50 autocorrelation. Matching reduced the median
+absolute mismatch in low-frequency power from 0.10 (random donors) to 0.04, and similarly for the
+autocorrelations (0.10 to 0.04; 0.09 to 0.04). It selected the same fraction of sessions as the
+random-donor permutation null (20.3\% versus 20.1\%; model-based null 27.5\%).
+
+\paragraph{Coupling by selection.} Table~S5 gives the coupling relative to the synthetic null above
+the saturated behavioural base, before and after movement removal, for sessions selected on the
+whole session or on its first half (with coupling then tested on the second half). The random
+donors of this analysis were drawn afresh, so the whole-session permutation selection (95
+sessions, 66 mice) differs slightly from the main analysis (94 sessions, 62 mice; after movement
+removal $z=0.25$, $p=0.11$). Across all 473 sessions, second-half coupling was not significant
+($z=0.10$, $p=0.08$ before and $z=0.03$, $p=0.60$ after movement removal).
+
+
+\section*{Supplementary Note 3. Reward history on unbiased trials}
+The \emph{win+lose} model was fitted with the likelihood restricted to the 90 unbiased trials of
+each session (207 wild-type mice), and to the first 90 biased trials as a control with the same
+number of trials. Medians across mice (unbiased / first 90 biased / all biased trials):
+$w_r$ 1.20 / 1.33 / 1.32; $\alpha_r$ 0.32 / 0.33 / 0.34; $w_e$ 0.75 / 0.98 / 1.25;
+$\alpha_e$ 0.19 / 0.09 / 0.08. The rewarded-choice weight was thus only slightly smaller without
+blocks ($p=2\times10^{-8}$ against all biased trials, $p=5\times10^{-6}$ against the first 90;
+Wilcoxon signed-rank), with a similar update rate, whereas the error-trace weight was clearly
+smaller. Across mice the unbiased and biased $w_r$ were correlated ($\rho=0.55$; cross-split
+odd$\rightarrow$even 0.46, even$\rightarrow$odd 0.46). The split-half reliability of the unbiased
+$w_r$ was 0.64 (Spearman--Brown), similar to that of the first-90 control (0.67).
+
+The unbiased $w_r$ was related to logit sensitivity ($\rho=-0.21$, $p=0.002$), but this relation
+disappeared after controlling for the biased $w_r$ (partial $\rho=-0.03$), whereas the biased
+$w_r$ remained related to sensitivity after controlling for the unbiased $w_r$ (partial
+$\rho=-0.28$, $p=4\times10^{-5}$; with the error trace also controlled, $-0.28$). The same held for
+the model-intercept and unbiased-trial sensitivity measures (partial $-0.23$ and $-0.21$,
+$p\leq0.003$). Model-free win-stay probabilities are not reported as sensitivity correlates,
+because at low contrast they depend mechanically on how much the choice follows the stimulus.
+
 \clearpage
 \section*{Supplementary Figures}
 \begin{figure}[h]
@@ -225,6 +275,31 @@ Decoder & per-fold target & training-fold scaling & nested $\lambda$ & $\bar z_{
 \end{tabular}
 \end{table}
 
+\clearpage
+\section*{Supplementary Table S5. Coupling by session-selection null}
+Coupling (mean $z_{\text{syn}}$ across mice, saturated base) by the null used to select
+prior-decodable sessions: selection and test on the whole session, or selection on the first
+half ($z>1.645$) and test on the second half. $p$: one-sample $t$-test across mice.
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabular}{llrrll}
+\toprule
+Selection & Null & Sessions & Mice & As recorded & Movements removed \\
+\midrule
+Whole session & model-based & 130 & 77 & 0.50 ($p=3\times10^{-4}$) & 0.32 ($p=0.014$) \\
+ & permutation & 95 & 66 & 0.65 ($p=1\times10^{-5}$) & 0.28 ($p=0.068$) \\
+ & matched donors & 96 & 65 & 0.66 ($p=7\times10^{-6}$) & 0.22 ($p=0.15$) \\
+ & model-based + matched & 81 & 57 & 0.67 ($p=2\times10^{-5}$) & 0.30 ($p=0.069$) \\
+\midrule
+First half, then & model-based & 53 & 41 & 0.46 ($p=0.013$) & 0.33 ($p=0.031$) \\
+\quad second half & permutation & 61 & 49 & 0.37 ($p=0.012$) & 0.20 ($p=0.13$) \\
+ & matched donors & 66 & 52 & 0.36 ($p=0.022$) & 0.19 ($p=0.17$) \\
+ & model-based + permutation & 43 & 35 & 0.51 ($p=0.006$) & 0.28 ($p=0.081$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \bibliographystyle{plainnat}
 \bibliography{refs}
+
 \end{document}

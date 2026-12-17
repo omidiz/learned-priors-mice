@@ -1,7 +1,6 @@
 # Project status
 
-**Manuscript title:** Learned priors in mice: stable individual reliance, an inverse association with sensory
-sensitivity, and choice-predictive pre-stimulus signals
+**Manuscript title:** Stable individual reliance on history-based priors in mice is inversely associated with sensory sensitivity
 
 **Author:** Hossein Omidi (Department of Neuroscience and Endocrinology, School of Biology, College of Science, University of Tehran)
 
@@ -44,7 +43,7 @@ sensitivity, and choice-predictive pre-stimulus signals
 | Final-writing checks | Weight-rate bootstrap (`scripts/30_ratio_bootstrap.py`); leave-one-lab-out sensitivity relation (`scripts/31_lolo_sensitivity.py`) | Gap narrows but remains for win+lose (0.15 [0.00, 0.33]); sensitivity ρ −0.28 to −0.38 with each lab left out |
 | Review round 5 checks | Prior users by CV, error-trace parameters, sensitivity vs every model's weight, coupling under permutation-null selection, midbrain FDR and CV tests, sample flow (`scripts/32_review_checks.py`); synthetic-decoder correlation check (`scripts/33_synthetic_rho_check.py`); outputs in `results/review/` | CV prior users 207/207; decodable 130 sessions; coupling stronger with the permutation null (0.70); synthetic-null adjustment changes nothing (0.55); midbrain CV-selected p = 0.06 (claims tempered) |
 | Step 15 and cross-fit (primary coupling) | Genotype with a stable seed; fully cross-fitted coupling decoder (`notebooks/15_round6_review.ipynb`, `results/step15/`); decoder decomposition (`scripts/34_crossfit_decomposition.py`, Table S4); `32`/`33` rerun on the cross-fitted decoder | Genotype unchanged (min q 0.35). Coupling: base − synthetic 0.62 (p = 2e−5); strictest 0.32 (p = 0.014); 0% contrast n.s.; permutation-null selection strictest 0.25 (p = 0.11); no Cosmos division passes. Decrease reflects a weaker decoder, not leakage. Midbrain coupling claim removed |
-| Step 16 (supervisor review) | Unbiased-trial win+lose and win-stay / lose-shift (`35`); null calibration, matched-donor null, first-half selection with second-half coupling (`36`, `37`); `notebooks/16_supervisor_review.ipynb` | Scripts ready; Kaggle run pending. Text edits that do not depend on these results are done |
+| Step 16 (supervisor review) | Unbiased-trial win+lose and win-stay / lose-shift (`35`); null calibration, matched-donor null, first-half selection with second-half coupling (`36`, `37`); `notebooks/16_supervisor_review.ipynb` | Done. Reward-history weight on unbiased trials 1.20 vs 1.32 in blocks (ρ = 0.55 across mice); sensitivity relation survives controlling for it (partial −0.28). Model-based null false-positive rate 8.4%, permutation 5.5%. Coupling before movement removal significant under every selection, incl. first-half selection; after removal significant only with the model-based selection. Applied to the text (title, abstract, Results, Discussion, Methods, Supplementary Notes 2–3, Table S5) |
 
 Full details of every step, including withdrawn claims: `docs/results_log.md`.
 

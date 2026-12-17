@@ -68,13 +68,22 @@ reliability was 0.70 for $w_r$ but 0.41 for $\alpha_r$. We therefore treat the p
 the primary trait, noting that update speed also varies across mice but is measured less
 precisely and shifts with experience.
 
-The prior weight is not a disguised form of generic choice perseveration. On the 90 unbiased
+The prior weight is not outcome-blind repetition of past choices. On the 90 unbiased
 trials at the start of each session, where there is no block to learn, mice also tended to
 repeat their choices. This perseveration was itself reliable (0.68), but it correlated only
 weakly with $w_r$ ($\rho=0.21$, $n=150$; Fig.~\ref{fig:sens}A). The reliability of $w_r$
 remained 0.81 after perseveration was regressed out. It remained 0.76 after also regressing out
 lapse rate, logit sensory sensitivity, median reaction time, disengagement, number of trials,
 sex and age (Fig.~\ref{fig:sens}D).
+
+Reliance on recently rewarded choices, however, was not specific to the blocks. Fitted only on
+the unbiased trials, the \emph{win+lose} model gave a rewarded-choice weight only about 10\%
+smaller than in the blocks (median 1.20 versus 1.32, $p=2\times10^{-8}$, 207 mice; 1.33 on the
+first 90 biased trials of each session, $p=5\times10^{-6}$). The two weights were correlated
+across mice ($\rho=0.55$; cross-split 0.46), and about 0.74 after correction for the
+reliability of each (0.64 for the unbiased weight). The trait is therefore a history-based
+prior: a stable reliance on recently rewarded choices that mice apply whether or not the
+environment contains blocks, and slightly more strongly when it does.
 
 Individual differences formed a continuum rather than discrete types. The distributions of
 weights and rates were unimodal (Fig.~\ref{fig:traits}D; dip test with parametric bootstrap:
@@ -125,6 +134,12 @@ $-0.27$ to $-0.36$; the two measures in which the prior is modelled explicitly o
 $-0.28$ and $-0.27$. The sensitivity
 measures were themselves highly reliable (Spearman--Brown 0.89--0.96).
 
+The relation was strongest where the prior is useful. The rewarded-choice weight fitted on the
+unbiased trials was more weakly related to sensitivity ($\rho=-0.21$, $p=0.002$; cross-split
+$-0.20$ and $-0.27$). The relation of the block-context weight survived controlling for it
+(partial $\rho=-0.28$, $p=4\times10^{-5}$), whereas the reverse did not ($-0.03$). General
+reliance on reward history therefore does not explain the relation with sensitivity.
+
 The relation was not specific to the \emph{win+lose} parameterisation (Table~S3). Logit
 sensitivity was inversely related to the prior weight of the \emph{choice} model ($\rho=-0.38$;
 cross-split $-0.36$), the \emph{stim} model ($-0.35$; $-0.31$) and the \emph{Bayes} model
@@ -172,7 +187,10 @@ low-frequency structure than the mice's actual priors (fraction of variance at p
 trials: 0.385 versus 0.413, $p=4\times10^{-15}$; Fig.~\ref{fig:encoding}C). They were therefore
 harder to decode by chance, which makes the test liberal. By contrast, the actual prior traces
 of other mice's sessions matched the temporal structure of the true priors (0.428 versus 0.413,
-$p=0.33$).
+$p=0.33$). A direct test confirmed this. When other sessions' priors, which are unrelated to a
+session's neurons, were tested as decoding targets, the model-based null declared 8.4\% of them
+decodable at $p<0.05$ (more than 10\% in a quarter of the sessions), whereas the permutation
+null declared 5.5\% of the simulated priors decodable (Supplementary Note~2).
 
 Against this calibrated session-permutation null, decoding from all units remained significant
 (mean $z=0.39$ across mice, $p=3\times10^{-8}$). The regional maps, however, contracted sharply. Only three of
@@ -226,10 +244,19 @@ Because the model-based null used to select these sessions is liberal, we repeat
 on sessions selected with the calibrated permutation null (94 sessions, 62 mice). Coupling relative
 to the synthetic null was stronger above the base model ($z=0.76$, $p=4\times10^{-6}$) and above the
 saturated base ($z=0.69$, $p=7\times10^{-6}$), but after movement removal it was no longer
-significant ($z=0.25$, $p=0.11$), whereas the 0\%-contrast test was ($z=0.26$, $p=0.010$, 57 mice).
-Requiring both nulls (78 sessions, 54 mice) gave the same pattern ($z=0.79$, $p=6\times10^{-6}$
-above the base model; $z=0.28$, $p=0.10$ after movement removal). Because the target is slowly
-varying, the circular shift does not keep each synthetic decoder's correlation with the behavioural
+significant ($z=0.25$, $p=0.11$). A permutation null with donors matched to each session's prior in
+slow structure selected the same fraction of sessions (20\%) and gave the same pattern ($z=0.66$,
+$p=7\times10^{-6}$, before and $z=0.22$, $p=0.15$, after movement removal; 96 sessions, 65 mice).
+
+Fully independent selection gave the same picture. Sessions were selected on decoding in the
+first half of the recording, with each null, and coupling was tested on the second half
+against the synthetic null. Above the saturated base, coupling was significant under every
+selection before movement removal ($z=0.36$--$0.51$, $p\leq0.022$). After movement removal it
+remained positive but was significant only with the model-based selection ($z=0.33$,
+$p=0.031$, 41 mice), not with the calibrated nulls ($z=0.19$--$0.28$, $p=0.08$--$0.17$;
+Supplementary Note~2).
+
+Because the target is slowly varying, the circular shift does not keep each synthetic decoder's correlation with the behavioural
 prior exactly equal to that of the neural decoder. The deviation was unbiased on average (median
 absolute deviation 0.07), and adjusting each session's null to zero deviation left coupling
 unchanged ($z=0.60$, $p=4\times10^{-5}$, and $z=0.32$, $p=0.016$, for the base model and the
@@ -241,10 +268,11 @@ leftward choice by about 2.2 percentage points above the saturated base ($p=2\ti
 including those without decodable prior information, coupling was not significant at any
 level: above the base model, raw $z=0.085$ ($p=0.15$) and relative to the synthetic null
 $z=0.095$ ($p=0.16$); above the saturated base, $z=0.07$ ($p=0.27$); and under the strictest
-test, $z=-0.02$ ($p=0.71$). All positive coupling results therefore concern sessions selected
-for decodable prior information. Coupling above the behavioural model is therefore robust to misspecification of that
-model, but it is partly shared with pre-stimulus movements, and the part that is independent of
-movements is small and depends on how sessions are selected.
+test, $z=-0.02$ ($p=0.71$). All positive coupling results therefore concern sessions with
+decodable prior information. In these sessions the decoded prior predicted choices beyond the
+behavioural model and its misspecification under every selection rule, but a part independent
+of movements could not be established: it was significant only when sessions were selected with
+the liberal model-based null.
 
 These estimates come from a fully cross-fitted decoder, in which each test fold's training
 target, unit scaling and ridge penalty were all estimated without that fold (Methods). Coupling

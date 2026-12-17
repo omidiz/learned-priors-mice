@@ -116,7 +116,11 @@ recomputed to obtain a percentile confidence interval for the difference between
 and rate ratios.
 
 Perseveration was estimated as the weight of a choice trace fitted only on the 90 unbiased trials
-at the start of each session. We also residualised the half-wise prior weights on:
+at the start of each session. To ask whether reliance on reward history depends on the blocks,
+the \emph{win+lose} model was also fitted with the likelihood restricted to the unbiased trials
+(traces computed over all trials, as in the main fit), and, as a control with the same number of
+trials, to the first 90 biased trials of each session; both on all sessions and on odd and even
+sessions (207 and 150 wild-type mice). We also residualised the half-wise prior weights on:
 \begin{itemize}
   \item lapse rate (errors at 100\% contrast);
   \item logit sensory sensitivity (Section~\ref{sec:meth-sens});
@@ -222,7 +226,12 @@ Significance was assessed against two null distributions:
 The decoding score was $z=(R^2-\bar R^2_{\text{null}})/\mathrm{SD}_{\text{null}}$. A session was
 called prior-decodable if its all-units $R^2$ exceeded the model-simulated null at $p<0.05$
 (one-sided empirical $p$-value from the rank among the null samples). As a robustness check,
-sessions were also selected with the permutation null, or with both nulls. To remove
+sessions were also selected with the permutation null, or with both nulls, and with a
+matched-donor permutation null: the 100 traces (at most half of the eligible ones) closest to the
+session's target in low-frequency power and lag-10 and lag-50 autocorrelation (standardised
+Euclidean distance). The calibration of each null was tested with targets known to be unrelated
+to the session's neurons: the false-positive rate at $p<0.05$ of other sessions' priors against
+the model-based null, and of simulated priors against the permutation null. To remove
 movement-related variance, each unit's spike counts were regressed on the six movement features
 (ordinary least squares with intercept) before decoding. The temporal structure of each null was
 characterised by lag-10 and lag-50 autocorrelations and by the fraction of variance at periods
@@ -272,7 +281,9 @@ zero deviation by a linear regression of $W_{\text{syn}}$ on the deviation.
 For cross-validated selection, sessions were selected on the decoding $z$ of all units in the
 first half of the session, relative to the model-based null ($z>1.645$, a one-sided
 criterion), and coupling was evaluated on the second half, for all units and for each Cosmos
-division.
+division. In a further analysis, selection on the first half used the permutation, the
+matched-donor or both nulls, and second-half coupling was tested against the synthetic null
+computed on the second-half trials.
 
 For fold diagnostics we recorded, for each fold, the test and training correlations between
 decoder and target, the cosine similarity of the fold's decoder weights with those of the other

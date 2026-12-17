@@ -785,3 +785,17 @@ Every comment was checked against the code and the result files; valid points we
   decoder comparison described as sensitivity to cross-fitting (Table S4 row "whole-session decoder");
   genotype reanalysis moved to Supplementary Note 1 (one sentence in Results, a short Discussion paragraph).
   Abstract 250 words. Title, abstract and Discussion to be finalised with the step-16 results.
+
+## 2026-12-17: step 16 results (Kaggle) applied to the text
+- Unbiased trials (207 mice): win+lose rewarded-choice weight 1.20 vs 1.32 in blocks (p = 2e−8; 1.33 on the first
+  90 biased trials, p = 5e−6); ρ = 0.55 across mice (cross-split 0.46; ≈0.74 disattenuated; unbiased reliability
+  0.64). Unbiased w_r vs logit sensitivity −0.21; biased w_r vs sensitivity controlling for unbiased w_r −0.28
+  (p = 4e−5); reverse −0.03. The trait is described as a history-based prior applied with or without blocks.
+- Null calibration: other sessions' priors declared decodable by the model-based null in 8.4% of tests (26% of
+  sessions above 10%); simulated priors by the permutation null 5.5%. Matched-donor null selects 20.3% of sessions
+  (permutation 20.1%).
+- Coupling (saturated base, z_syn): before movement removal significant under every selection, whole session or
+  first half → second half (0.36–0.67); after removal 0.33 (p = 0.031) with model-based first-half selection, 0.19–0.30
+  (p = 0.068–0.17) with calibrated nulls. All 473 sessions second half n.s.
+- Title changed to "Stable individual reliance on history-based priors in mice is inversely associated with sensory
+  sensitivity"; abstract 240 words; Supplementary Notes 2–3 and Table S5 added.

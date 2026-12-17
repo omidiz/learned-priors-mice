@@ -3,8 +3,9 @@ We used 4,590 behavioural sessions from 316 mice and 78,193 Neuropixels units fr
 to ask how individual mice use learned priors and how this is reflected in pre-stimulus neural
 activity. Three findings emerged.
 
-First, the weight that a mouse places on its prior is a stable, continuous individual trait. It
-is reliable across sessions and laboratories and is distinct from generic choice perseveration.
+First, the weight that a mouse places on its history-based prior is a stable, continuous
+individual trait. It is reliable across sessions and laboratories, distinct from outcome-blind
+perseveration, and expressed even when there are no blocks to learn.
 
 Second, prior weight is inversely associated with sensory sensitivity, in the direction and
 roughly the size expected from Bayesian reweighting by sensory noise. Most of its variation,
@@ -13,8 +14,8 @@ complete reweighting.
 
 Third, once decoding is tested against a temporally calibrated null and controlled for
 uninstructed movements, pre-stimulus prior encoding survives correction only in the midbrain.
-The decoded prior predicts choices beyond the behavioural model, but after movement removal this
-coupling is small, depends on how sessions are selected and cannot be localised to a division.
+The decoded prior predicts choices beyond the behavioural model, but this predictive signal
+could not be separated from pre-stimulus movements or localised to a division.
 
 Along the way we identified several methodological pitfalls that affect how such data should be
 analysed. We discuss these findings in turn.
@@ -40,6 +41,14 @@ small and statistically marginal, and it remained large only for the Bayesian ha
 mice differ in how much but not in how fast they use the prior. Rather, the speed of updating is
 measured less precisely with the block structure of this task, and it drifted more with training.
 
+The trait is better described as a history-based prior than as a belief about the blocks. Mice
+relied on recently rewarded choices almost as strongly on the unbiased trials, where history
+carries no information about the stimulus, as within the blocks, and the two weights were
+strongly correlated across mice. Mice thus seem to apply a general reliance on reward history,
+slightly strengthened when history is informative, rather than a prior specific to the task
+structure. This fits the finding that choice-history models describe their behaviour better than
+an ideal observer of the blocks.
+
 Individual differences also formed a continuum. Distributions were unimodal, and the identity
 of the best-fitting model was only weakly consistent across halves. Per-animal model selection
 should therefore not be read as evidence for categorical behavioural phenotypes, even when model
@@ -57,6 +66,7 @@ relation held:
   \item in a cross-split design that removes shared estimation error;
   \item with sensitivity measured on unbiased trials, where no block prior can be used;
   \item with each laboratory left out in turn;
+  \item after controlling for the weight of reward history on unbiased trials;
   \item for the prior weights of the \emph{choice}, \emph{stim} and \emph{Bayes} models.
 \end{itemize}
 
@@ -88,7 +98,8 @@ Pseudo-session nulls simulated from a fitted behavioural model address this prob
 \citep{findling2025brainwide}. We found, however, that the simulated priors contained less
 low-frequency power than the animals' actual priors, which makes the null liberal. A
 session-permutation null built from other animals' actual priors matched the true temporal
-structure.
+structure. Testing the nulls with targets known to be unrelated to the neurons confirmed that the
+model-based null is liberal and the permutation null is close to nominal.
 
 Together with linear removal of movement-related variance
 \citep{musall2019single,stringer2019spontaneous}, this calibration reduced the regional map from
@@ -101,13 +112,12 @@ Analyses of slowly varying latent variables should report both.
 The same logic applies to trial-by-trial coupling. A decoded prior can predict choices beyond a
 behavioural model simply because the model is misspecified. Synthetic decoders that preserved,
 on average, the correlation with the behavioural prior and its temporal structure produced no
-coupling. The neural coupling exceeded this null (also after adjusting it for the variability of
-the synthetic correlations) and a saturated behavioural basis, under both session selections.
-Movement removal reduced it to a small effect that remained significant under the model-based
-and cross-validated selections but not under the calibrated permutation null, where only the
-0\%-contrast test was significant. The choice-predictive part of the prior signal is therefore
-largely shared with pre-stimulus movements, and its movement-independent part is at the edge of
-what these data can resolve.
+coupling. The neural coupling exceeded this null and a saturated behavioural basis under every session
+selection, including selection on one half of the recording and testing on the other. After
+movement removal it remained positive but was significant only with the liberal model-based
+selection. The choice-predictive part of the prior signal is therefore largely shared with
+pre-stimulus movements, and a movement-independent part could not be established with these
+data.
 
 The decoder itself matters. A fully cross-fitted decoder, in which scaling and penalty were also
 estimated without the test fold, gave smaller coupling than a decoder that used whole-session
@@ -174,8 +184,9 @@ This is a secondary analysis of public data, with the following limitations.
         although its reliability and its relation with sensitivity held for the main prior
         weights of the other models.
   \item The primary selection of prior-decodable sessions for the coupling analyses used the
-        model-based null, which we showed to be liberal. Selection with the calibrated
-        permutation null gave stronger coupling before movement removal but not after it.
+        model-based null, which we showed to be liberal. Selection with calibrated nulls, on
+        the whole session or on its first half, gave the same coupling before movement removal
+        but not after it.
   \item For the decoding maps, the learning rate of the decoding target was fitted on the whole
         session, and the ridge penalty was not selected in a nested loop. Both apply equally to
         the null samples, but absolute decoding $R^2$ values are slightly optimistic. The
@@ -188,10 +199,11 @@ This is a secondary analysis of public data, with the following limitations.
 \end{itemize}
 
 \subsection*{Conclusion}
-Mice differ stably and continuously in how strongly they rely on learned priors. This reliance
-partly follows the precision of their senses, as Bayesian theory predicts, and is partly an
-independent individual trait. In the brain, pre-stimulus prior information survives calibrated
+Mice differ stably and continuously in how strongly they rely on a history-based prior, built
+from their recently rewarded choices and applied even when the environment has no blocks. This
+reliance partly follows the precision of their senses, as Bayesian theory predicts, and is
+partly an independent individual trait. In the brain, pre-stimulus prior information survives calibrated
 nulls and movement control most consistently in the midbrain, a regional result that warrants
-confirmation. The decoded prior predicts choices beyond behaviour, but largely together with
+confirmation. The decoded prior predicts choices beyond behaviour, but not separably from
 movements. These results provide a calibrated basis for studying individual
 differences in probabilistic decision-making and their neural substrates.

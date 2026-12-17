@@ -1,4 +1,4 @@
-# Learned priors in mice: stable individual reliance, an inverse association with sensory sensitivity, and choice-predictive pre-stimulus signals
+# Stable individual reliance on history-based priors in mice is inversely associated with sensory sensitivity
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25304666.svg)](https://doi.org/10.5281/zenodo.25304666)
 
@@ -9,14 +9,15 @@ figures and manuscript of a secondary analysis of the open data of the Internati
 4,590 behavioural sessions from 316 mice and 78,193 Neuropixels units from 482 sessions (473 sessions from 145 mice met the decoding criteria).
 
 Main findings:
-- The weight a mouse places on its learned prior is a reliable, continuous individual trait (split-half
-  reliability 0.76–0.87), distinct from choice perseveration and independent of laboratory.
+- The weight a mouse places on its history-based prior (recently rewarded choices) is a reliable, continuous
+  individual trait (split-half reliability 0.76–0.87), distinct from outcome-blind perseveration, independent of
+  laboratory, and expressed, slightly more weakly, even on unbiased trials without blocks.
 - Prior weight scales inversely with sensory sensitivity in logit space (ρ = −0.35; cross-split −0.33), as
   expected for ideal observers that differ in sensory noise; most of its variance is independent of sensitivity.
 - Model-simulated null distributions lack the slow structure of real priors and inflate brain-wide decoding.
   Under a calibrated null with uninstructed movements removed, only midbrain decoding survives correction.
-  A fully cross-fitted decoded prior predicts upcoming choices beyond a saturated behavioural model, but after
-  movement removal the effect is small, depends on session selection and is not localised to any division.
+  A fully cross-fitted decoded prior predicts upcoming choices beyond a saturated behavioural model under every
+  session selection, but this coupling cannot be separated from movements or localised to any division.
 - Single-session neural measures are too unreliable to test individual brain–behaviour relations.
 
 Project status: `docs/00_status.md`.
