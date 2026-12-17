@@ -849,3 +849,7 @@ Every comment was checked against the code and the result files; valid points we
 - Fig. 5B: solid separators between the Wald z and z_syn columns; caption updated.
 - Checked and unchanged (PDF text-extraction artefacts): negative signs in the abstract and Results
   (-0.35, -0.27 to -0.36), alpha_r medians in Note 3, and the Steinmetz et al. (2019) DOI.
+
+## ORCIDs of the corresponding authors (2026-12-17)
+
+- Title pages and README: ORCID 0000-0002-4184-5670 (MRF) and 0000-0003-1612-4473 (YSH).
