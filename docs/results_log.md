@@ -827,3 +827,11 @@ Every comment was checked against the code and the result files; valid points we
 - Four authors in the order of the supervisor's template: Hossein Omidi (1), Danial Mirzaee (1), Marzieh Ramezani
   Farani (2,*), Yun Suk Huh (2,*); affiliation 2 = NanoBio High-Tech Materials Research Center, Inha University.
   Corresponding authors M. Ramezani Farani and Y. Suk Huh. Acknowledgements and competing interests in the plural.
+
+## Author ORCIDs and Zenodo v1.0.2 (2026-12-17)
+
+- Title page of the manuscript and supplement: ORCID line with author initials (HO, DM, MRF, YSH),
+  following the format of the supervisor's sample.
+- Zenodo: version 1.0.2 DOI 10.5281/zenodo.25331191; concept DOI (all versions) 10.5281/zenodo.25303947.
+  Data and code availability, `refs.bib`, `CITATION.cff` (version DOI and ORCID) and the README badge
+  (concept DOI) updated.

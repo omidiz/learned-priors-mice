@@ -1,6 +1,6 @@
 # Stable individual reliance on history-based priors in mice is inversely associated with sensory sensitivity
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25304666.svg)](https://doi.org/10.5281/zenodo.25304666)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25303947.svg)](https://doi.org/10.5281/zenodo.25303947)
 
 Do individual mice differ stably in how much they rely on learned priors? Do these differences follow the
 precision of their sensory evidence, as Bayesian theory predicts? And how is the prior expressed in brain-wide
@@ -70,6 +70,11 @@ Authors: Hossein Omidi¹, Danial Mirzaee¹, Marzieh Ramezani Farani²*, Yun Suk 
 ¹ Department of Neuroscience and Endocrinology, School of Biology, College of Science, University of Tehran,
 Tehran, Iran. ² NanoBio High-Tech Materials Research Center, Department of Biological Sciences and Bioengineering,
 Inha University, Incheon, Republic of Korea. * Corresponding authors.
+
+ORCID: 0009-0005-1262-1263 (HO), 0009-0000-3681-6771 (DM).
+
+Archived on Zenodo: version 1.0.2, https://doi.org/10.5281/zenodo.25331191; all versions (concept DOI),
+https://doi.org/10.5281/zenodo.25303947.
 
 Code and analyses: Hossein Omidi.
 

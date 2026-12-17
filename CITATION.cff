@@ -5,9 +5,10 @@ type: software
 authors:
   - family-names: Omidi
     given-names: Hossein
+    orcid: "https://orcid.org/0009-0005-1262-1263"
     affiliation: "Department of Neuroscience and Endocrinology, School of Biology, College of Science, University of Tehran, Tehran, Iran"
 license: MIT
-doi: 10.5281/zenodo.25304666
+doi: 10.5281/zenodo.25331191
 repository-code: "https://github.com/omidiz/learned-priors-mice"
 version: 1.0.2
 date-released: 2026-12-17
