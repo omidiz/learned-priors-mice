@@ -113,12 +113,14 @@ def fig5(root, out, wt):
         mm, p = mouse_mean_test(g, c)
         e = 1.96 * mm.std() / np.sqrt(len(mm))
         ax[1].errorbar(i, mm.mean(), yerr=e, fmt="o", color=C[0] if i < 3 else C[2], capsize=3)
-        ax[1].text(i, mm.mean() + e + 0.05, f"{f24.fmt_p(p)}\nn={len(mm)}", ha="center", fontsize=6.5)
+        ax[1].text(i, mm.mean() + e + 0.05, f"{f24.fmt_p(p)}\nn={len(mm)}", ha="center", fontsize=5.8)
     ax[1].axhline(0, color=AXIS, lw=0.8)
     ax[1].axvline(2.5, color=AXIS, lw=0.6, ls=":")
     ax[1].set_xlim(-0.7, len(items) - 0.3)
     ax[1].set_xticks(range(len(items)), [b for _, _, b in items], fontsize=6)
     ax[1].axvspan(0.5, 3.5, color="#f1f1f1", zorder=0)  # columns on the synthetic-null scale
+    for xx in (0.5, 3.5):  # solid separators between the two scales (Wald z | z_syn | Wald z)
+        ax[1].axvline(xx, color=INK2, lw=0.9)
     for xx, lab in ((0, "Wald z"), (2, "$z_{syn}$ (vs synthetic null)"), (4.5, "Wald z")):
         ax[1].text(xx, 1.33, lab, ha="center", fontsize=6.5, color=INK2)
     ax[1].set(ylabel="coupling per mouse (±95% CI)", title="Prior-decodable sessions: stricter tests →",

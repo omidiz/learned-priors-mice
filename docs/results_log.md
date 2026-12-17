@@ -835,3 +835,17 @@ Every comment was checked against the code and the result files; valid points we
 - Zenodo: version 1.0.2 DOI 10.5281/zenodo.25331191; concept DOI (all versions) 10.5281/zenodo.25303947.
   Data and code availability, `refs.bib`, `CITATION.cff` (version DOI and ORCID) and the README badge
   (concept DOI) updated.
+
+## External check of the v1.0.2 PDFs (2026-12-17)
+
+- Table S2: in 6 of 128 rows the percentile bootstrap CI excludes zero although the permutation
+  p >= 0.05 (e.g. random 4 / all mutants / alpha_a: g = -0.33, CI [-0.53, -0.08], p = 0.28; two
+  mutants with very low rates, group medians nearly equal). No row has p < 0.05 with a CI that
+  includes zero. Values match `results/step10/genotype_effects.csv`; caption now states that
+  inference rests on p and q and explains the six rows.
+- Main text now cites Fig. S2 and Table S2 next to Supplementary Note 1.
+- Note 2: "we do not know why" replaced by "the source of this inflation on half sessions remains unclear".
+- `xurl` added so the long Zenodo URLs break cleanly.
+- Fig. 5B: solid separators between the Wald z and z_syn columns; caption updated.
+- Checked and unchanged (PDF text-extraction artefacts): negative signs in the abstract and Results
+  (-0.35, -0.27 to -0.36), alpha_r medians in Note 3, and the Steinmetz et al. (2019) DOI.

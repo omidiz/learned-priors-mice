@@ -8,6 +8,7 @@
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage[round,authoryear]{natbib}
+\usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
 \usepackage{caption}
 \captionsetup{font=small,labelfont=bf}
@@ -153,8 +154,8 @@ matched-donor null, and counted how often they were declared decodable at $p<0.0
 session and on its first half (Table~S6). On whole sessions the model-based null was liberal for
 realistic targets (8.4\%; above 10\% in 26\% of sessions, more often when the session's own prior
 had less slow structure, Spearman $\rho=-0.18$, $p=2\times10^{-4}$), and the permutation null was
-close to nominal (5.5\%). On half sessions the permutation null was liberal (12.2\%); we do not
-know why, and the first-half selections in Table~S5 should be read with this in mind. The
+close to nominal (5.5\%). On half sessions the permutation null was liberal (12.2\%); the
+source of this inflation on half sessions remains unclear, and the first-half selections in Table~S5 should be read with this in mind. The
 elevated rate for the matched-donor null (7.7\%) does not reflect its calibration for the true
 target: the random donors tested against it change more slowly than the donors matched to the
 session's prior (median low-frequency power 0.435 versus 0.411), and slower targets are easier to
@@ -292,6 +293,11 @@ Hedges' $g$ of each mutant line, and of all mutants pooled, versus same-laborato
 each experience-matched window. $n$, mutants/controls; CI, bootstrap 95\% confidence interval;
 $p$, two-sided permutation test; $q$, BH-FDR across all 128 tests. The window of sessions five
 to eight requires at least eight good sessions, so it contains fewer mutants (51 of 54).
+Inference rests on the permutation $p$ and on $q$. The percentile bootstrap interval can be
+narrow and off-centre when a group contains extreme mice, so in six rows it excludes zero although
+$p\geq0.05$ (for example, random four sessions, all mutants, choice rate $\alpha_a$:
+$g=-0.33$, CI $[-0.53,-0.08]$, $p=0.28$, where two mutants have very low rates and the group
+medians are nearly equal). No row has $p<0.05$ with a CI that includes zero.
 {\small
 \begin{longtable}{lllrrrrr}
 \toprule
