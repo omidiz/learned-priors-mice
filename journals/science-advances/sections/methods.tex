@@ -1,0 +1,338 @@
+% ============================================================================ METHODS
+\subsection{Data and task}
+All data come from the public releases of the International Brain Laboratory (IBL)
+\citep{ibl2021standardized,ibl2025brainwide}. Head-fixed mice reported the side (left or right)
+of a Gabor patch of 0, 6.25, 12.5, 25 or 100\% contrast by turning a wheel. After 90 unbiased
+trials ($P(\text{left})=0.5$), each session alternated between blocks in which the stimulus
+appeared on the left with probability 0.8 or 0.2. Block lengths were drawn from an exponential
+distribution (mean 60 trials) truncated to 20--100 trials, and block switches were not cued. We
+used every public session of the biased task variants (biased and ephys ``choice world''),
+excluding optogenetic and fibre-photometry experiments. This is a secondary analysis of public
+data and no new animal experiments were performed. All experiments were conducted by the IBL
+laboratories in accordance with their national regulations and were approved by their
+institutional animal care and ethics committees, as described in the original publications.
+
+Of 5,756 listed sessions (368 mice), 439 could not be downloaded: 396 were absent from the
+public server and 43 lacked trial data (Table~S1). Of these, 416 came from two laboratories,
+mostly from one unpublished project. The download log reported the remaining 5,317 sessions as
+successful, but three of them were absent from the combined trial table and were treated as
+missing, leaving 5,314 sessions from 330 mice. Neither the reliability of the prior weight nor its relation
+with sensory sensitivity depended on the inclusion of any single laboratory (see below).
+
+Sessions were retained if they contained at least 300 completed trials, at least 80\% correct
+responses at 100\% contrast and more than 100 biased-block trials. This left 4,590 sessions from
+316 mice in 12 laboratories. Mice from an autism-model project were analysed separately
+(Supplementary Text~S1). After quality control this project contributed 71 mice:
+\textit{Fmr1}, \textit{Cntnap2} and \textit{Shank3B} mutants (55, of which 54 had the four or
+more good sessions required by the genotype analysis), their same-laboratory controls (15), and
+one mouse of unrecorded genotype. All main analyses use the remaining 245
+wild-type mice. Table~\ref{tab:flow} gives the sample at each step.
+
+\begin{table}[t]
+\centering\small
+\caption{Sample flow across behavioural and electrophysiological analyses. Reliability
+analyses require at least four good sessions.}
+\label{tab:flow}
+\begin{tabular}{lrrl}
+\toprule
+Step & Sessions & Mice & Criterion \\
+\midrule
+Listed (biased task variants) & 5,756 & 368 & no optogenetics or photometry \\
+In combined trial table & 5,314 & 330 & trial data available \\
+Behavioural quality control & 4,590 & 316 & $\geq300$ trials, $\geq80\%$ at 100\%, $>100$ biased \\
+Wild type, model fits & 3,118 & 245 & excludes autism-model project \\
+\quad with cross-validation & 3,080 & 207 & $\geq 2$ good sessions \\
+\quad with split halves & 2,938 & 150 & $\geq 4$ good sessions \\
+Neural: probes extracted & 482 & 148 & 722 of 723 probes; 78,193 good units \\
+\quad meeting decoding criteria & 473 & 145 & $\geq250$ trials, $\geq5$ units; all neural analyses \\
+\quad prior-decodable (model null) & 130 & 77 & $p<0.05$; coupling analyses \\
+\quad prior-decodable (permutation null) & 94 & 62 & $p<0.05$; robustness check \\
+\quad cross-validated selection & 53 & 41 & $z>1.645$ on the first half (one-sided) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Behavioural models}
+Choices (left $=1$) on biased-block trials were modelled with penalised logistic regression:
+\begin{equation}
+P(\text{left}_t) = \sigma\!\Big(\beta_{c_t} + \sum_k w_k\, R_{k,t}\Big),
+\end{equation}
+where $\beta_{c}$ is a separate intercept for each signed contrast and $R_{k,t}\in[-1,1]$ are
+prior regressors computed from the history before trial $t$. The intercepts form a
+non-parametric psychometric function that absorbs side bias and lapses. All weights had a ridge
+penalty ($\lambda=1$).
+
+The seven models differed in their prior regressors:
+\begin{itemize}
+  \item \emph{stim}: a delta-rule trace of past stimulus sides, $p_{t+1}=p_t+\alpha_s(s_t-p_t)$;
+  \item \emph{choice}: the same trace of past choices, with rate $\alpha_a$;
+  \item \emph{Bayes}: the predictive probability of a left stimulus from an ideal observer of the
+        block structure with hazard rate $h$;
+  \item \emph{stim+choice} and \emph{Bayes+choice}: the two-regressor combinations;
+  \item \emph{win+lose}: separate choice traces updated only after rewarded trials ($\alpha_r$,
+        $w_r$) or only after errors ($\alpha_e$, $w_e$);
+  \item \emph{none}: psychometric intercepts only.
+\end{itemize}
+Traces were written as $2p-1$ and initialised at $p=0.5$ in each session. They were updated
+across all trials, including the unbiased trials that were excluded from the likelihood.
+
+Learning rates were fitted by grid search (16 log-spaced values from 0.002 to 0.9; for
+two-trace models, 8 log-spaced values from 0.005 to 0.9 per dimension), followed by bounded one-dimensional or Nelder--Mead refinement
+in log space. Hazard rates were selected from 20 log-spaced values between 0.002 and 0.5. To test
+unimodality without grid effects, the hazard rate of the \emph{Bayes} model was also refined
+continuously, by a bounded search in $\log h$.
+
+Models were compared by cross-validation over sessions (date-ordered, round-robin assignment)
+in the 207 wild-type mice with at least two good sessions. The number of folds was five, or the
+number of sessions for mice with fewer than five (78 mice; for the 29 mice with two sessions this
+is leave-one-session-out). A mouse was classified as
+a prior user if its best prior model had a lower held-out negative log-likelihood than
+\emph{none}. As a complementary in-sample criterion that applies to all mice, each prior model
+was compared with \emph{none} on the all-session fits by a likelihood-ratio test ($\chi^2$, with
+the number of additional parameters as degrees of freedom); a mouse passed if the smallest
+$p$-value across the six prior models was below 0.001. This test is approximate: the
+likelihoods are unpenalised but evaluated at the ridge estimates (the penalty is negligible
+with thousands of trials per mouse), the learning rate is not identified under the null model,
+and the smallest of six $p$-values is taken. It mattered only near the threshold (the
+likelihood-ratio statistic was below 18.5 in 6 mice and had a median of 438), and the
+cross-validated criterion is the primary one.
+For model and parameter recovery, choices were simulated from each mouse's fitted model on its
+own trial sequence and refitted with all models. The generating model was cycled across mice,
+and for \emph{win+lose} the simulated outcomes followed the simulated choices.
+
+\subsection{Reliability of individual differences}
+Split-half reliability was the Spearman correlation across mice between parameters fitted
+separately on odd and even sessions (date order), stepped up with the Spearman--Brown formula
+$2r/(1+r)$. Robustness was assessed by leaving out each laboratory in turn and by splitting
+sessions into early and late halves.
+
+The noise ceiling is the reliability expected if a parameter were perfectly stable. For each
+mouse, choices were simulated twice from its all-session fit with parameters held fixed across
+sessions, odd and even halves were refitted, and the resulting split-half reliability was
+computed across mice. The ratio of observed reliability to this ceiling gives a
+noise-corrected reliability. To compare weights and rates, mice were resampled with
+replacement (2,000 resamples), and in each resample both reliabilities and both ceilings were
+recomputed to obtain a percentile confidence interval for the difference between the weight
+and rate ratios.
+
+Perseveration was estimated as the weight of a choice trace fitted only on the 90 unbiased trials
+at the start of each session. To ask whether reliance on reward history depends on the blocks,
+the \emph{win+lose} model was also fitted with the likelihood restricted to the unbiased trials
+(traces computed over all trials, as in the main fit), and, as a control with the same number of
+trials, to the first 90 biased trials of each session; both on all sessions and on odd and even
+sessions (207 and 150 wild-type mice). We also residualised the half-wise prior weights on:
+\begin{itemize}
+  \item lapse rate (errors at 100\% contrast);
+  \item logit sensory sensitivity (see ``Sensory sensitivity and ideal-observer scaling'' below);
+  \item median reaction time;
+  \item fraction of disengaged trials (accuracy below 0.7 over the last ten high-contrast trials);
+  \item log trial count;
+  \item sex and age.
+\end{itemize}
+Split-half reliability was then recomputed on the residuals.
+
+Unimodality was tested with Hartigan's dip test \citep{hartigan1985dip}, with $p$-values from
+1,000 parametric Gaussian bootstrap samples. Rates and hazard rates were analysed in log space,
+excluding the few estimates at a grid bound (at most 4.5\% of mice). Multivariate clustering was assessed by comparing
+silhouette scores with a Gaussian-copula null that preserves marginals and correlations. The
+stability of the winning model across halves (selected by BIC within each half) was quantified
+with Cohen's $\kappa$.
+
+\subsection{Sensory sensitivity and ideal-observer scaling}
+\label{sec:meth-sens}
+Sensory sensitivity was measured at 6.25 and 12.5\% contrast. In probability space, balanced
+accuracy $[\sigma(s+b)+\sigma(s-b)]/2$ decreases mechanically with the prior shift $|b|$,
+because $\sigma$ is concave for positive arguments. We therefore computed sensitivity in logit
+space, where a constant shift $+b$ and $-b$ cancels exactly:
+\begin{equation}
+s_{\text{logit}}=\tfrac{1}{2}\big[\operatorname{logit} P'_{\text{congruent}}+\operatorname{logit} P'_{\text{incongruent}}\big],
+\end{equation}
+averaged over the two contrasts. Here $P'=(P-\gamma/2)/(1-\gamma)$ corrects the proportion
+correct for a symmetric lapse rate $\gamma$, estimated as twice the error rate at 100\% contrast
+(capped at 0.3); corrected proportions were clipped to $[0.02, 0.98]$.
+
+We verified robustness with four further measures:
+\begin{itemize}
+  \item the probit equivalent;
+  \item half the difference between the $\pm c$ contrast intercepts of \emph{win+lose};
+  \item the same intercepts fitted only on unbiased trials;
+  \item the psychometric slope on unbiased trials.
+\end{itemize}
+Relations with $w_r$ were assessed with Spearman correlations, with partial rank correlations
+controlling lapse rate and perseveration, and with cross-split correlations (sensitivity from odd
+sessions against $w_r$ from even sessions, and vice versa). Cross-split correlations were
+corrected for the half-to-half reliabilities of both measures. All three correlations were
+recomputed with each laboratory left out in turn.
+
+For ideal-observer scaling, we simulated observers in 100 IBL-like sessions of 600 trials each:
+90 unbiased trials followed by 0.2/0.8 blocks of 20--100 trials (exponential, mean 60), with
+contrasts drawn from the IBL set. Each observer received a noisy measurement
+$x\sim\mathcal N(c,\sigma_s^2)$ and computed the posterior log-odds of the stimulus side from
+the true block prior and a likelihood marginalised over contrast magnitudes. It then chose via a
+softmax with inverse temperature $\kappa$. Observers differed either only in $\sigma_s$
+(0.05--0.35, at fixed $\kappa\in\{0.5,1,2\}$ or deterministic choice) or only in $\kappa$
+(0.4--2.5, at $\sigma_s=0.15$). Their choices were analysed exactly as the mice's: $w_r$ from
+the \emph{win+lose} model fitted on the biased trials, and the lapse-corrected logit
+sensitivity defined above. We report the log--log slope of $w_r$ on logit sensitivity (mean
+over five simulations per condition) and, for comparison, the slope obtained with the
+coefficient on the true block prior in place of $w_r$.
+
+\subsection{Neural data and movement features}
+We used all Neuropixels sessions of the IBL brain-wide map \citep{ibl2025brainwide}, all from
+wild-type mice. Spike-sorted data were extracted for 722 of 723 probes (483 sessions listed;
+one single-probe session failed), giving 78,193 quality-controlled units (IBL label 1; \citealp{ibl2025reproducibility}) from 482
+sessions of 148 mice. Of these, 473 sessions from 145 mice met the decoding criteria below. Units were assigned to 269 Allen-atlas regions in the Beryl
+parcellation and to ten Cosmos divisions. Spike counts were computed in a pre-stimulus window
+from $-600$ to $-100$~ms relative to stimulus onset, as in \citet{findling2025brainwide}.
+
+In the same window we extracted six movement features from IBL's processed video, wheel and lick
+data: left and right whisker-pad motion energy, pupil diameter, wheel displacement, peak wheel
+speed and lick count. Counts and wheel features were log-transformed, and all features were
+$z$-scored within each session. Missing values were set to the session mean, and a feature was
+omitted for a session with fewer than 50 valid trials.
+
+\subsection{Decoding the prior}
+The decoding target was the session's subjective prior, the \emph{choice} trace with its
+learning rate $\alpha$ fitted to that session's choices \citep{findling2025brainwide}. The target
+is the trace itself, scaled to $[-1,1]$; neither reward nor the fitted prior weight enters it.
+It therefore differs from the \emph{win+lose} weight $w_r$ used to describe individual
+behaviour, and the two analyses are linked only through the brain--behaviour comparison
+discussed below. Activity of all units in a group (all units, a Cosmos division or a Beryl
+region; minimum 5 units and 250 biased-block trials) was $z$-scored using the training folds
+and decoded with ridge regression. We used five contiguous folds, with
+$\lambda\in\{1,10,10^2,10^3,10^4\}$ chosen by cross-validated $R^2$ on the same folds.
+
+Two simplifications apply to the decoding scores. The learning rate of the target was fitted on
+the whole session, and $\lambda$ was not selected in a nested loop. Both make absolute $R^2$
+values slightly optimistic. Every null sample was processed in exactly the same way, so the
+comparison with the nulls is matched.
+
+For the coupling analyses below, the decoder was fully cross-fitted: for each test fold, the
+training target was the choice trace with a learning rate fitted without that fold, units were
+standardised with training-fold statistics, and $\lambda$ was chosen by inner cross-validation
+(leave one training fold out) over the training folds only. The decoded target and all
+behavioural regressors of the coupling model were likewise computed with parameters fitted
+without the test fold. The only step fitted on whole sessions was the removal of movement-related
+variance (below), which uses no behavioural labels. For comparison, we also report a decoder that scaled units with whole-session
+statistics, chose $\lambda$ over all folds and trained every fold on the target fitted on the
+whole session, together with a decomposition of the difference (Table~S4).
+
+Significance was assessed against two null distributions:
+\begin{itemize}
+  \item a model-based (pseudo-session) null (200 samples), in which block sequences and
+        stimulus sides came from the IBL generator (with the session's contrast magnitudes) and
+        choices were simulated from the session's fitted model
+        \citep{findling2025brainwide};
+  \item a session-permutation null of the actual prior traces of other mice's sessions,
+        truncated to the session length (up to 200 samples, median 200). Only traces at least
+        as long as the session could be used, so the 12 longest sessions, with 10 or fewer
+        such traces, were excluded from this test.
+\end{itemize}
+The decoding score was $z=(R^2-\bar R^2_{\text{null}})/\mathrm{SD}_{\text{null}}$. A session was
+called prior-decodable if its all-units $R^2$ exceeded the model-based null at $p<0.05$
+(one-sided empirical $p$-value from the rank among the null samples). As a robustness check,
+sessions were also selected with the permutation null, or with both nulls, and with a
+matched-donor permutation null: the 100 traces (at most half of the eligible ones) closest to the
+session's target in low-frequency power and lag-10 and lag-50 autocorrelation (standardised
+Euclidean distance). The calibration of each null was tested with targets known to be unrelated
+to the session's neurons: the false-positive rate at $p<0.05$ of other sessions' priors against
+the model-based null, and of simulated priors against the permutation null (433 sessions with
+enough long donor sessions). To remove movement-related variance, each unit's spike counts were
+regressed on the six movement features (ordinary least squares with intercept, fitted on all
+trials of the session) before decoding. This regression uses no prior, choice or outcome. The temporal structure of each null was
+characterised by lag-10 and lag-50 autocorrelations and by the fraction of variance at periods
+longer than 100 trials.
+
+\subsection{Trial-by-trial coupling}
+To test whether decoded priors predicted choices beyond behaviour, choices were regressed
+(logistic, ridge $\lambda=1$) on a behavioural base model plus the standardised, out-of-fold
+decoded prior. Coupling was the Wald $z$ of the decoded-prior coefficient $b_{\text{neural}}$.
+Effect sizes are reported as $\Delta P\approx b_{\text{neural}}/4$, the change in choice
+probability per standard deviation of the decoded prior at $P=0.5$.
+
+All behavioural regressors were computed fold-wise, with parameters fitted without the test fold.
+The base model included:
+\begin{itemize}
+  \item contrast intercepts;
+  \item the behavioural prior and the \emph{win+lose} traces;
+  \item choice, reward, their interaction and stimulus side on each of the previous three trials;
+  \item slow drift: a choice trace with $\alpha=0.02$, plus linear and quadratic trial time;
+  \item cross-validation fold indicators, which absorb fold-specific offsets of the contiguous-fold
+        predictions;
+  \item the six movement features.
+\end{itemize}
+The saturated base added regressors with no fitted parameters: the true block side, Bayesian
+predictive priors at $h\in\{0.005,0.02,0.05,0.2\}$ (nearest grid values), and stimulus and choice traces at
+$\alpha\in\{0.05,0.2,0.5\}$.
+
+To control for misspecification of the behavioural model, we generated 50 synthetic decoders per
+session. Each matched the neural decoder's correlation $\rho$ with the behavioural prior and its
+residual temporal structure:
+\begin{equation}
+\hat y^{\text{syn}}=\rho\, z_{\text{target}}+\operatorname{roll}(\hat y-\rho\, z_{\text{target}},\,k),
+\end{equation}
+where $\hat y$ is the standardised neural decoder output and $k$ is a random circular shift
+between 10 and 90\% of the session length. The shift destroys the alignment of the residual with
+choices. Coupling was expressed relative to this null as
+\begin{equation}
+z_{\text{syn}}=\big(W-\overline{W}_{\text{syn}}\big)/\mathrm{SD}(W_{\text{syn}}),
+\end{equation}
+where $W$ is the Wald $z$ of the neural decoder and $W_{\text{syn}}$ are the Wald $z$ values of
+the 50 synthetic decoders. Because the target is slowly varying, the shifted residual is not
+exactly orthogonal to it, so the realised correlation of each synthetic decoder with the target
+varies around $\rho$. We therefore recomputed the synthetic decoders for all prior-decodable
+sessions (all units), recorded their realised correlations, and adjusted each session's null to
+zero deviation by a linear regression of $W_{\text{syn}}$ on the deviation.
+
+For cross-validated selection, sessions were selected on the decoding $z$ of all units in the
+first half of the session, relative to the model-based null ($z>1.645$, a one-sided
+criterion), and coupling was evaluated on the second half, for all units and for each Cosmos
+division. In a further analysis, selection on the first half used the permutation, the
+matched-donor or both nulls, and second-half coupling was tested against the synthetic null
+computed on the second-half trials.
+
+For fold diagnostics we recorded, for each fold, the test and training correlations between
+decoder and target, the cosine similarity of the fold's decoder weights with those of the other
+folds, and the coupling within the fold. The session-level decoder--target correlation was also
+decomposed into a within-fold part (fold means removed) and a between-fold part (correlation of
+fold means).
+
+\subsection{Reliability of neural measures}
+Within-session reliability was the Spearman correlation across sessions between first-half and
+second-half decoding measures ($z$, or raw $R^2$ after regressing out the log number of units).
+It was stepped up to full-session length with the Spearman--Brown formula.
+
+Between-session reliability was the Spearman correlation between the decoding $z$ in the first two
+sessions of the same mouse, within the same Beryl region, the same Cosmos division, or across all
+units. Before correlating, the log number of units, the number of trials and, for regions, region
+means were regressed out. Following classical attenuation theory \citep{spearman1904proof}, the largest observable
+correlation between a neural and a behavioural measure is
+\begin{equation}
+\rho_{\text{obs}}=\rho_{\text{true}}\sqrt{r_{\text{neural}}\,r_{\text{behaviour}}}.
+\end{equation}
+
+\subsection{Statistics}
+Unless stated otherwise, session-level measures were averaged per mouse and tested with
+two-sided one-sample or Welch $t$-tests across mice. Correlations are Spearman rank correlations.
+Brain divisions and regions were tested if they were recorded in at least five mice (decoding)
+or ten mice (coupling). Multiple comparisons were corrected with the Benjamini--Hochberg
+procedure \citep{benjamini1995fdr} separately for each test (null and movement condition) and
+level: across the ten Cosmos divisions, or across the 140 Beryl regions recorded in at least
+five mice. In the genotype reanalysis, correction was across all 128 tests. Confidence intervals
+were derived from Fisher transforms or from bootstrap resampling of mice (2,000 resamples).
+
+\subsection{Reproducibility}
+Behavioural trial tables were downloaded from the public IBL data repository (OpenAlyx server
+and the public brain-wide-map data bucket) with the ONE API between 30 November and 1 December
+2026; spike-sorted data and processed video and wheel data of the brain-wide map were extracted
+in the same period. The analyses were run in Python~3 with NumPy, pandas, SciPy, scikit-learn,
+joblib, Matplotlib and the ONE API (listed in \texttt{requirements.txt}); the final checks and
+figures were produced with Python~3.13, NumPy~2.5, pandas~3.0, SciPy~1.18, scikit-learn~1.10,
+Matplotlib~3.11 and ONE~3.6. Random number generators were seeded with fixed values in each script (for example,
+pseudo-sessions, permutations and synthetic decoders with a seed equal to the session's index,
+and the random genotype window with a per-mouse checksum). The numbers of resamples were: 2,000 bootstrap resamples for confidence intervals and
+ratio differences, 1,000 parametric bootstrap samples for the dip test, 200 pseudo-sessions and
+up to 200 permuted traces for decoding, 50 synthetic decoders per session for coupling, and two
+simulated replicates per mouse for the noise ceiling. Each script writes its results into the
+repository's \texttt{results/} folder, from which every number in the text can be
+regenerated.

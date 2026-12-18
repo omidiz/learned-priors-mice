@@ -1,0 +1,78 @@
+% ============================================================================ INTRODUCTION
+Adaptive behaviour in an uncertain world requires combining current sensory evidence with
+expectations learned from past experience. In Bayesian decision theory, the optimal weight
+given to a prior depends on its precision relative to that of the sensory evidence: when input
+is noisy or ambiguous, an observer should rely more on what it expects
+\citep{knill2004bayesian,kording2004bayesian}. Humans weight cues and priors in this way when
+their reliability is manipulated \citep{ernst2002humans,tassinari2006combining}. Prior
+probability shifts both choices and the underlying decision process in humans and monkeys
+\citep{hanks2011elapsed,mulder2012bias,gold2007neural}. Rodents likewise use learned stimulus
+statistics and their recent history of choices and outcomes to bias perceptual decisions
+\citep{busse2011detection,akrami2018posterior,lak2020dopaminergic,gupta2024trial}.
+
+Individuals performing the same task, however, differ markedly in how strongly their decisions
+depend on the past \citep{frund2014quantifying,urai2019choice}. In rodents, such differences have
+been described with trial-by-trial psychometric models and with hidden strategy states fitted to
+individual animals \citep{roy2021extracting,ashwood2022mice,le2023mixtures}. In humans, atypical use of priors
+has been proposed as a computational signature of autism \citep{pellicano2012when,lieder2019perceptual}.
+
+Three basic questions about these individual differences remain open. First, do they reflect
+stable traits, or session-to-session fluctuations and estimation noise? Behavioural parameters
+that produce robust group effects can be surprisingly unreliable at the level of individuals
+\citep{hedge2018reliability,zorowitz2023improving,karvelis2023individual}, and the reliability of model parameters is rarely measured in
+animal studies. Second, are individuals distributed along a continuum, or do they fall into
+discrete strategic types? Third, are individual differences in prior use a normative
+consequence of differences in sensory precision, as Bayesian theory would predict, or an
+independent disposition?
+
+The International Brain Laboratory (IBL) has made it possible to address these questions at
+scale. In the IBL visual decision-making task, head-fixed mice report the side of a grating by turning
+a wheel, while the probability of each side alternates in uncued blocks. The task was run with
+a standardised protocol across laboratories \citep{ibl2021standardized}, and the public data now
+include hundreds of mice from twelve laboratories.
+In a subset of mice, Neuropixels recordings \citep{jun2017fully} sampled hundreds of brain regions
+\citep{ibl2025brainwide}. Analyses of these data have shown that the subjective prior can be
+decoded from pre-stimulus activity in many brain areas \citep{findling2025brainwide}, and that
+mouse models of autism show blunted updating of the block prior \citep{noel2025autism}.
+Whether individual differences in prior use can be linked to individual differences in neural
+activity has, to our knowledge, not been examined.
+
+Answering these questions requires care with several pitfalls of large behavioural and
+electrophysiological datasets.
+\begin{itemize}
+  \item \textbf{Estimation noise.} Update rates are informed by far fewer block transitions than
+        prior weights are informed by trials. Lower observed reliability may therefore reflect
+        estimation noise rather than biological instability.
+  \item \textbf{Measuring sensitivity.} Relating prior use to sensory sensitivity in probability
+        space can create a mechanical dependence between the two.
+  \item \textbf{Decoding slow variables.} Slowly varying latent variables are easy to decode by
+        chance \citep{elber2018striatal,harris2020nonsense}, and pre-stimulus activity is
+        strongly shaped by uninstructed movements \citep{musall2019single,stringer2019spontaneous,
+        steinmetz2019distributed,syeda2024facemap,hasnain2025separating}. Neural maps of such variables are therefore sensitive to the
+        choice of null distribution and to movement control.
+  \item \textbf{Reliability ceiling.} Any correlation between neural and behavioural measures
+        across individuals is bounded by the reliability of both \citep{spearman1904proof}.
+\end{itemize}
+
+What is new here is that prior use is treated as an individual trait and tested at scale. In the
+same large cohort, we measure the reliability of prior use, relate it
+to sensory sensitivity without a mechanical dependence between the two, and ask, with calibrated
+nulls and movement control, whether and how it is expressed in brain-wide pre-stimulus activity.
+
+We address these questions in 245 wild-type mice and 78,193 Neuropixels units from the IBL
+dataset, controlling for each of these pitfalls.
+\begin{itemize}
+  \item The weight that a mouse places on its history-based prior is a reliable, continuous
+        individual trait, distinct from outcome-blind perseveration and expressed even
+        without blocks.
+  \item The prior weight is inversely associated with sensory sensitivity in logit space, in the
+        direction predicted by Bayesian reweighting but more steeply than ideal observers that
+        differ only in sensory noise. Most of its variation is nonetheless unrelated to sensitivity.
+  \item Model-based (pseudo-session) null distributions for prior decoding lack the slow structure of real
+        priors. With a calibrated null and movement control, pre-stimulus prior encoding survives
+        correction only in the midbrain. The decoded prior predicts choices beyond the
+        behavioural model, but this coupling could not be separated from movements or
+        localised to any division.
+  \item Single-session neural measures are too unreliable to test individual brain--behaviour
+        relations with the current recording design.
+\end{itemize}

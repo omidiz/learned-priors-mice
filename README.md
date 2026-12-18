@@ -27,6 +27,7 @@ Project status: `docs/00_status.md`.
 | Path | Content |
 |---|---|
 | `paper/` | Manuscript (LaTeX): `main.tex`, `sections/`, `supplement.tex`, `refs.bib`, compiled PDFs |
+| `journals/` | Journal-specific versions of the manuscript (`science-advances/`); `paper/` stays unchanged |
 | `figures/` | Current figures (PNG and PDF), built by `scripts/28_figures_v4.py` |
 | `src/priorspeed/` | Library: IBL data access, behavioural models, decoding, neural and video helpers, statistics |
 | `scripts/` | Numbered analysis steps (`01`–`37`) and `push_results.py` |

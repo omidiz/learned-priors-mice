@@ -1,0 +1,413 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{../../figures/}}
+% reference numbers of the main text (written by build.sh from main.aux); the supplement has no
+% reference list of its own: every reference is in the main reference list
+\newcommand{\mainref}[1]{\csname mainref@#1\endcsname}
+\makeatletter\InputIfFileExists{refnums.tex}{}{}\makeatother
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\title{\normalsize Supplementary Materials for\\[6pt]\Large Stable individual reliance on history-based priors in
+mice is inversely associated with sensory sensitivity}
+\author{Hossein Omidi\textsuperscript{1}, Danial Mirzaee\textsuperscript{1}, Marzieh Ramezani
+Farani\textsuperscript{2,*}, Yun Suk Huh\textsuperscript{2,*}}
+\date{}
+
+\hypersetup{pdftitle={Supplementary Materials: history-based priors in mice}, pdfauthor={Hossein Omidi, Danial Mirzaee, Marzieh Ramezani Farani, Yun Suk Huh}}
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+\begin{center}\small
+\textsuperscript{*}Corresponding authors. Email: farani.marzi@inha.ac.kr; yunsuk.huh@inha.ac.kr
+\end{center}
+
+\noindent\textbf{This PDF file includes:}\\
+Supplementary Text S1 to S3\\
+Figs. S1 and S2\\
+Tables S1 to S6
+\clearpage
+
+\section*{Supplementary Text S1. Reanalysis of autism-model lines}
+\paragraph{Animals.} The public data include an autism-model project with \textit{Fmr1},
+\textit{Cntnap2} and \textit{Shank3B} mutants and same-laboratory C57BL/6J controls
+(\mainref{noel2025autism}). After behavioural quality control the project contributed 71 mice: 55
+mutants, 15 controls and one mouse of unrecorded genotype. The analyses below use the 54
+mutants with at least four good biased sessions (\textit{Fmr1} 16, \textit{Cntnap2} 20,
+\textit{Shank3B} 18) and the 15 controls.
+
+\paragraph{Matching experience.} Group comparisons of prior-use parameters are confounded by
+the amount of training, because parameters change with experience and the groups differed in
+training history. We therefore fitted models on windows of four good biased sessions that
+equalise the amount of data:
+\begin{itemize}
+  \item the first four sessions (matched early experience);
+  \item sessions five to eight (matched later experience; 51 mutants and 15 controls had at
+        least eight good sessions);
+  \item the last four sessions (matched data, unmatched experience);
+  \item four random sessions.
+\end{itemize}
+The random window was drawn with a fixed per-mouse seed (a CRC-32 checksum of the mouse's
+name), so the draw is reproducible.
+Training experience was the number of sessions of any task, including training stages, before
+each session. In the first window, median experience was 24.5 sessions for controls and
+26.1--28.5 for the mutant lines (Fig.~\ref{fig:s2}A). Means were higher and more variable (26.6
+for controls and 29.1--37.6 for the mutant lines), because a few mutants had been trained
+for much longer.
+
+\paragraph{Measures and statistics.} In each window we compared eight measures with controls:
+\begin{itemize}
+  \item the weight and rate (or hazard rate) of the choice and Bayes models, and the win weight
+        and rate of the \emph{win+lose} model;
+  \item the model-free bias shift at 0\% contrast, $P(\text{left}\mid 0\%,\ \text{left block}) -
+        P(\text{left}\mid 0\%,\ \text{right block})$;
+  \item the speed of switching after block changes.
+\end{itemize}
+Comparisons were made for each line and for all mutants pooled. We report Hedges' $g$ with
+bootstrap 95\% confidence intervals and two-sided permutation $p$-values, and applied BH-FDR
+correction across all 128 tests (four windows $\times$ four groups $\times$ eight measures;
+Table~S2). A cross-validated classifier (mutants versus controls, using
+all measures) was evaluated by its area under the curve (AUC), with bootstrap confidence
+intervals and permutation $p$-values. The bias shift at 0\% contrast was then examined as a targeted
+measure, because it is the model-free analogue of the blunted prior updating reported by
+Noel \emph{et al.} (\mainref{noel2025autism}). It was chosen after the exploratory battery had been run.
+
+\paragraph{Results.} With experience matched, no effect survived FDR correction across the 128
+tests (Fig.~\ref{fig:s2}B, Table~S2). Classifier AUC did not differ from chance in any window
+(permutation $p$-values): first four 0.61 [0.46, 0.76], $p=0.10$; sessions five to eight 0.49
+[0.31, 0.66], $p=0.56$; random 0.57 [0.41, 0.74], $p=0.21$; last four 0.46 [0.29, 0.64],
+$p=0.71$.
+
+For the targeted measure, which was chosen post hoc and is therefore not confirmatory, pooled
+mutants showed a smaller bias shift than controls in the first window: Hedges' $g=-0.77$ [$-1.55$, $-0.11$], two-sided permutation $p=0.011$. The individual
+lines gave:
+\begin{itemize}
+  \item \textit{Fmr1}: $g=-0.61$, $p=0.088$;
+  \item \textit{Cntnap2}: $g=-0.75$, $p=0.031$;
+  \item \textit{Shank3B}: $g=-0.72$, $p=0.044$.
+\end{itemize}
+The point estimate was negative in all 12 line-by-window combinations. The pooled effect was
+smaller in the two later ordered windows (sessions five to eight $-0.21$; last four $-0.34$);
+the random window, which is not ordered in time, gave $-0.70$.
+
+Sixteen of the 128 tests were nominally significant ($p<0.05$; about six expected by chance):
+six in the first window, two in sessions five to eight, one in the last four and seven in the
+random window, all with $q\geq0.35$. The strongest was a lower choice-trace update rate in
+\textit{Shank3B} mice in the first window ($g=-1.04$, $p=0.003$, $q=0.35$), together with a
+higher choice-trace weight ($g=0.92$, $p=0.009$, $q=0.35$).
+
+\paragraph{Interpretation.} The direction of the targeted effect agrees with the blunted prior
+updating reported by Noel \emph{et al.} (\mainref{noel2025autism}), and the effect is strongest early in training. With 15
+controls, however, the minimal detectable effect at 80\% power is about $d=0.8$ for all mutants
+pooled and $d=1.0$ for a single line. These data are consistent with the earlier report but cannot
+confirm it strongly. The comparison also shows that the amount of training must be matched,
+because it changes prior-use parameters on its own.
+
+\section*{Supplementary Text S2. Decoding nulls and robustness of the coupling analysis}
+\paragraph{Calibration.} Each decoding null stands in for a target with no relation to the
+session's neurons, so each can be checked with targets that are known to be unrelated. For every
+session with enough long donor sessions from other mice (all units; 433 of 473 sessions, 142 mice)
+we tested other mice's priors against the model-based
+null, simulated priors against the permutation null, and random donors against the
+matched-donor null, and counted how often they were declared decodable at $p<0.05$, on the whole
+session and on its first half (Table~S6). On whole sessions the model-based null was liberal for
+realistic targets (8.4\%; above 10\% in 29\% of sessions, more often when the session's own prior
+had less slow structure, Spearman $\rho=-0.18$, $p=2\times10^{-4}$), and the permutation null was
+close to nominal (5.5\%). On half sessions the permutation null was liberal (12.2\%); the
+source of this inflation on half sessions remains unclear, and the first-half selections in Table~S5 should be read with this in mind. The
+elevated rate for the matched-donor null (7.7\%) does not reflect its calibration for the true
+target: the random donors tested against it change more slowly than the donors matched to the
+session's prior (median low-frequency power 0.435 versus 0.411), and slower targets are easier to
+decode by chance. This illustrates the main point: a null must match the slow structure of the
+target it is used for.
+
+\paragraph{Matched-donor null.} Donors were chosen as the 100 traces closest to the session's
+prior in low-frequency power and lag-10 and lag-50 autocorrelation. Matching reduced the median
+absolute mismatch in low-frequency power from 0.10 (random donors) to 0.04, and similarly for the
+autocorrelations (0.10 to 0.04; 0.09 to 0.04). It selected the same fraction of sessions as the
+random-donor permutation null (20.3\% versus 20.1\%; model-based null 27.5\%).
+
+\paragraph{Coupling by selection.} Table~S5 gives the coupling relative to the synthetic null above
+the saturated behavioural base, before and after movement removal, for sessions selected on the
+whole session or on its first half (with coupling then tested on the second half). The random
+donors of this analysis were drawn afresh, so the whole-session permutation selection (95
+sessions, 66 mice) differs slightly from the main analysis (94 sessions, 62 mice; after movement
+removal $z=0.25$, $p=0.11$). The same holds for the combination of the model-based and the
+permutation null: 80 sessions and $z=0.36$ ($p=0.031$) after movement removal here, against 78
+sessions and $z=0.28$ ($p=0.10$) with the donors of the main analysis. Movement-independent
+coupling is therefore at the edge of significance, and its significance depends on the random
+draw of donor sessions. Across all 473 sessions, second-half coupling was not significant
+($z=0.10$, $p=0.08$ before and $z=0.03$, $p=0.60$ after movement removal).
+
+
+\paragraph{Coupling in detail.} The coupling of the decoded prior with the upcoming choice was
+measured as the Wald $z$ of the standardised out-of-fold decoder output in a logistic model of
+the choice, and expressed relative to 50 synthetic decoders
+($z_{\text{syn}}$; Methods). In the 130 sessions selected with the model-based null (77 mice):
+\begin{itemize}
+  \item above the base model, $z_{\text{syn}}=0.62$ ($p=2\times10^{-5}$); above the saturated
+        base, $0.50$ ($p=3\times10^{-4}$); after movement removal, $0.32$ ($p=0.014$);
+  \item on 0\%-contrast trials alone (saturated base, movements removed, raw Wald $z$), $0.13$
+        ($p=0.16$, 71 mice);
+  \item under cross-validated selection on the first half (raw Wald $z$ above the saturated
+        base, movements removed, second half), $0.29$ ($p=0.03$, 53 sessions, 41 mice);
+  \item effect size: $\Delta P=2.2$ percentage points per standard deviation of the decoded prior
+        above the saturated base ($p=2\times10^{-4}$), 1.3 points after movement removal
+        ($p=0.028$).
+\end{itemize}
+With the permutation null used for selection in the main pipeline (94 sessions, 62 mice), coupling
+was $z_{\text{syn}}=0.76$ ($p=4\times10^{-6}$) above the base model and $0.69$ ($p=7\times10^{-6}$)
+above the saturated base, and $0.25$ ($p=0.11$) after movement removal, whereas the 0\%-contrast test
+was significant ($z=0.26$, $p=0.010$, 57 mice). Requiring both nulls (78 sessions, 54 mice) gave
+$0.79$ ($p=6\times10^{-6}$) above the base model and $0.28$ ($p=0.10$) after movement removal.
+Across all 473 sessions (145 mice), coupling was not significant at any level: base model, raw
+$z=0.085$ ($p=0.15$) and $z_{\text{syn}}=0.095$ ($p=0.16$); saturated base, $0.07$ ($p=0.27$);
+saturated base with movements removed, $-0.02$ ($p=0.71$).
+
+\paragraph{Synthetic-null adjustment.} Because the target is slowly varying, the circular shift
+does not keep each synthetic decoder's correlation with the behavioural prior exactly equal to
+that of the neural decoder. The deviation was unbiased on average (median absolute deviation
+0.07), and adjusting each session's null to zero deviation left coupling unchanged
+($z_{\text{syn}}=0.60$, $p=4\times10^{-5}$, and $0.32$, $p=0.016$, for the base model and the
+saturated base with movements removed).
+
+\paragraph{Decoder cross-fitting.} A decoder that scaled units with whole-session statistics and
+chose the ridge penalty over all folds gave larger estimates (strictest test $z_{\text{syn}}=0.53$,
+$p=8\times10^{-5}$; 0\%-contrast test $p=0.044$). Changing the three ingredients one at a time
+(Table~S4) showed that the difference did not reflect leakage of the target: fitting each fold's
+target without the test fold left the strictest test unchanged ($0.55$ to $0.56$), whereas
+training-fold scaling and nested penalty selection weakened the decoder (median decoder--prior
+correlation $0.21$ to $0.07$) and with it the coupling. Coupling estimates of this kind are
+bounded by decoder quality.
+
+\paragraph{Brain divisions.} No Cosmos division passed false-discovery correction under the
+strictest test (saturated base, movements removed; all $q\geq0.78$; midbrain $z_{\text{syn}}=0.25$,
+$p=0.24$, 39 mice; Fig.~5C). Before movement removal, coupling above the saturated base passed
+correction in the cerebellum ($1.04$, $q=0.015$, 17 mice) but not in the midbrain ($0.51$,
+$p=0.028$, $q=0.12$, 39 mice). After movement removal, midbrain coupling was also not significant
+in sessions selected with the permutation null ($0.37$, $p=0.12$, 28 mice) or under
+cross-validated selection ($0.39$, $p=0.06$, 21 sessions, 18 mice).
+
+\paragraph{Negative coupling in poorly decoded sessions.} In the worst-decoded quintile the
+neural decoder showed negative coupling, which the synthetic null did not reproduce
+(Fig.~5A). The decoder--prior correlation in these sessions was negative overall ($-0.34$), close
+to zero within folds ($+0.01$) and strongly negative between fold means ($-0.84$; Fig.~5D). Under
+contiguous cross-validation with a slowly varying target, a decoder without signal predicts the
+training mean, which is anti-correlated with the mean of the held-out fold; the fold indicators of
+the coupling model absorb this component. Within folds, the sign of the decoder was unstable: 40\%
+of folds had a negative test correlation in the worst quintile, compared with 7\% in the best.
+Fold-level coupling followed the fold's decoder sign ($\rho=0.29$, $p=2\times10^{-10}$; mean
+$-0.20$ in negative-sign versus $+0.19$ in positive-sign folds). Negative coupling therefore
+reflects decoders with flipped signs rather than a neural signal that opposes the prior.
+
+\section*{Supplementary Text S3. Reward history on unbiased trials}
+The \emph{win+lose} model was fitted with the likelihood restricted to the 90 unbiased trials of
+each session (207 wild-type mice), and to the first 90 biased trials as a control with the same
+number of trials. Medians across mice (unbiased / first 90 biased / all biased trials):
+$w_r$ 1.20 / 1.33 / 1.32; $\alpha_r$ 0.32 / 0.33 / 0.34; $w_e$ 0.75 / 0.98 / 1.25;
+$\alpha_e$ 0.19 / 0.09 / 0.08. The rewarded-choice weight was thus only slightly smaller without
+blocks ($p=2\times10^{-8}$ against all biased trials, $p=5\times10^{-6}$ against the first 90;
+Wilcoxon signed-rank), with a similar update rate, whereas the error-trace weight was clearly
+smaller. Across mice the unbiased and biased $w_r$ were correlated ($\rho=0.55$; cross-split
+odd$\rightarrow$even 0.46, even$\rightarrow$odd 0.46). The split-half reliability of the unbiased
+$w_r$ was 0.64 (Spearman--Brown), similar to that of the first-90 control (0.67).
+
+The unbiased $w_r$ was related to logit sensitivity ($\rho=-0.21$, $p=0.002$), but this relation
+disappeared after controlling for the biased $w_r$ (partial $\rho=-0.03$), whereas the biased
+$w_r$ remained related to sensitivity after controlling for the unbiased $w_r$ (partial
+$\rho=-0.28$, $p=4\times10^{-5}$; with the error trace also controlled, $-0.28$). The same held for
+the model-intercept and unbiased-trial sensitivity measures (partial $-0.23$ and $-0.21$,
+$p\leq0.003$). Model-free win-stay probabilities are not reported as sensitivity correlates,
+because at low contrast they depend mechanically on how much the choice follows the stimulus.
+
+\clearpage
+\section*{Supplementary Figures}
+\begin{figure}[h]
+\centering\includegraphics[width=\textwidth]{figS1_recovery.pdf}
+\caption{\textbf{Model and parameter recovery.} Choices were simulated from each mouse's fitted
+model on its own trial sequence, with the generating model cycled across mice, and refitted with
+all models. Left: fraction of simulations in which each model (columns) was selected by cross-validation
+for each generating model (rows).
+Right: Spearman correlation between generating and recovered parameters, using all sessions or
+only four sessions per mouse. For \emph{win+lose}, simulated outcomes followed the simulated
+choices: a simulated trial was rewarded when the simulated choice matched the actual stimulus
+side.}
+\label{fig:s1}
+\end{figure}
+
+\begin{figure}[h]
+\centering\includegraphics[width=\textwidth]{figS2_genotype.pdf}
+\caption{\textbf{Autism-model lines with matched training experience.}
+(\textbf{A}) Training experience (prior sessions of any task) in the first four biased sessions, per
+mouse; bars show medians (as in the text). (\textbf{B}) Hedges' $g$ ($\pm$ bootstrap 95\% CI) of each line versus
+same-laboratory controls in the first experience-matched window, for five measures; no effect
+survives FDR correction across 128 tests. (\textbf{C}) Cross-validated classifier AUC for mutants versus
+controls in each window ($\pm$ bootstrap 95\% CI); dashed line, chance.}
+\label{fig:s2}
+\end{figure}
+
+\clearpage
+\section*{Supplementary Table S1. Sessions missing from the public release}
+Of 5,756 listed sessions of the biased task variants, 439 could not be downloaded: 396 were not
+available on the public server and 43 had no trial data. The download log reported the
+remaining 5,317 sessions as successful, but three of them were absent from the combined trial
+table and were treated as missing, leaving 5,314 sessions. Missing sessions were concentrated in two laboratories, mostly from one unpublished
+project. Leave-one-laboratory-out analyses showed that neither the reliability of the prior weight
+($w_r$: 0.80--0.85) nor its relation with logit sensory sensitivity ($\rho$ from $-0.28$ to
+$-0.38$) depended on any single laboratory.
+
+\begin{table}[h]
+\centering\small
+\caption{Listed and missing sessions by laboratory.}
+\begin{tabular}{lrrrrr}
+\toprule
+Laboratory & Sessions & Missing & Fraction & Mice & Mice affected \\
+\midrule
+angelakilab & 2,310 & 10 & 0.004 & 101 & 7 \\
+churchlandlab & 551 & 0 & 0.000 & 41 & 0 \\
+churchlandlab\_ucla & 61 & 2 & 0.033 & 27 & 2 \\
+cortexlab & 453 & 6 & 0.013 & 31 & 4 \\
+danlab & 259 & 0 & 0.000 & 15 & 0 \\
+hausserlab & 62 & 0 & 0.000 & 11 & 0 \\
+hoferlab & 400 & 214 & 0.535 & 30 & 20 \\
+mainenlab & 437 & 1 & 0.002 & 29 & 1 \\
+mrsicflogellab & 391 & 202 & 0.517 & 32 & 18 \\
+steinmetzlab & 32 & 0 & 0.000 & 9 & 0 \\
+wittenlab & 583 & 3 & 0.005 & 27 & 3 \\
+zadorlab & 217 & 1 & 0.005 & 15 & 1 \\
+\midrule
+Total & 5,756 & 439 & 0.076 & 368 & 56 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section*{Supplementary Table S2. All genotype tests}
+Hedges' $g$ of each mutant line, and of all mutants pooled, versus same-laboratory controls in
+each experience-matched window. $n$, mutants/controls; CI, bootstrap 95\% confidence interval;
+$p$, two-sided permutation test; $q$, BH-FDR across all 128 tests. The window of sessions five
+to eight requires at least eight good sessions, so it contains fewer mutants (51 of 54).
+Inference rests on the permutation $p$ and on $q$. The percentile bootstrap interval can be
+narrow and off-centre when a group contains extreme mice, so in six rows it excludes zero although
+$p\geq0.05$ (for example, random four sessions, all mutants, choice rate $\alpha_a$:
+$g=-0.33$, CI $[-0.53,-0.08]$, $p=0.28$, where two mutants have very low rates and the group
+medians are nearly equal). No row has $p<0.05$ with a CI that includes zero.
+{\small
+\begin{longtable}{lllrrrrr}
+\toprule
+Window & Group & Measure & $n$ & $g$ & 95\% CI & $p$ & $q$ \\
+\midrule
+\endfirsthead
+\toprule
+Window & Group & Measure & $n$ & $g$ & 95\% CI & $p$ & $q$ \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\csname @@input\endcsname tables/tableS2_genotype.tex 
+\end{longtable}
+}
+
+\section*{Supplementary Table S3. Sensory sensitivity and the prior weights of every model}
+Spearman correlations between logit sensory sensitivity and each prior weight (wild-type mice):
+raw ($n=207$), partial for lapse rate and unbiased-trial perseveration ($n=150$), and cross-split
+(mean of odd-session sensitivity versus even-session weight and the reverse). In the two hybrid
+models the choice-trace weight is estimated jointly with a second, partly redundant prior
+trace.
+\begin{table}[h]
+\centering\small
+\begin{tabular}{llrrrrr}
+\toprule
+Model & Weight & raw $\rho$ & $p$ & partial $\rho$ & $p$ & cross-split $\rho$ \\
+\midrule
+\csname @@input\endcsname tables/tableS3_sensitivity_weights.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section*{Supplementary Table S4. Sources of the difference between the coupling decoders}
+Strictest coupling test (saturated base, movements removed, relative to the synthetic null; all
+units; 130 prior-decodable sessions, 77 mice) for a decoder with whole-session scaling and penalty
+selection, and when each ingredient of the fully cross-fitted
+decoder is applied alone. Per-fold target: each test fold's training target uses a learning rate
+fitted without that fold. Training-fold scaling: units are standardised with training-fold
+statistics instead of whole-session statistics. Nested $\lambda$: the ridge penalty is chosen by
+inner cross-validation over the training folds instead of over all folds. $\bar z_{\text{syn}}$:
+mean over mice; $p$: one-sample $t$-test across mice; $\rho$: median decoder--target correlation
+across sessions. All decoders in this table were re-run with a shared set of synthetic shifts,
+so every estimate differs slightly from the main analysis, which used other random shifts (main
+analysis: whole-session decoder $z=0.53$, $p=8\times10^{-5}$; fully cross-fitted $z=0.32$, $p=0.014$).
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lcccrrr}
+\toprule
+Decoder & per-fold target & training-fold scaling & nested $\lambda$ & $\bar z_{\text{syn}}$ & $p$ & $\rho$ \\
+\midrule
+\csname @@input\endcsname tables/tableS4_crossfit_decomposition.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section*{Supplementary Table S5. Coupling by session-selection null}
+Coupling (mean $z_{\text{syn}}$ across mice, saturated base) by the null used to select
+prior-decodable sessions: selection and test on the whole session, or selection on the first
+half ($z>1.645$) and test on the second half. $p$: one-sample $t$-test across mice.
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabular}{llrrll}
+\toprule
+Selection & Null & Sessions & Mice & As recorded & Movements removed \\
+\midrule
+Whole session & model-based & 130 & 77 & 0.50 ($p=3\times10^{-4}$) & 0.32 ($p=0.014$) \\
+ & permutation & 95 & 66 & 0.65 ($p=1\times10^{-5}$) & 0.28 ($p=0.068$) \\
+ & matched donors & 96 & 65 & 0.66 ($p=7\times10^{-6}$) & 0.22 ($p=0.15$) \\
+ & model-based + permutation & 80 & 58 & 0.66 ($p=2\times10^{-5}$) & 0.36 ($p=0.031$) \\
+ & model-based + matched & 81 & 57 & 0.67 ($p=2\times10^{-5}$) & 0.30 ($p=0.069$) \\
+\midrule
+First half, then & model-based & 53 & 41 & 0.46 ($p=0.013$) & 0.33 ($p=0.031$) \\
+\quad second half & permutation & 61 & 49 & 0.37 ($p=0.012$) & 0.20 ($p=0.13$) \\
+ & matched donors & 66 & 52 & 0.36 ($p=0.022$) & 0.19 ($p=0.17$) \\
+ & model-based + permutation & 43 & 35 & 0.51 ($p=0.006$) & 0.28 ($p=0.081$) \\
+ & model-based + matched & 43 & 35 & 0.49 ($p=0.012$) & 0.25 ($p=0.12$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Supplementary Table S6. False-positive rates of the decoding nulls}
+Fraction of targets known to be unrelated to the session's neurons that each null declared
+decodable at $p<0.05$ (nominal 5\%): mean over sessions, mean over mice, and fraction of sessions
+with a rate above 10\%. 433 sessions from 142 mice; the other 40 of the 473 sessions had too few
+sufficiently long donor sessions from other mice to test these targets.
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabular}{lllrrr}
+\toprule
+Null & Test targets & Data & Session mean & Mouse mean & Sessions $>10\%$ \\
+\midrule
+model-based & other sessions' priors & whole session & 8.4\% & 8.8\% & 29\% \\
+ & & first half & 3.9\% & 3.9\% & 8\% \\
+permutation & simulated priors & whole session & 5.5\% & 5.7\% & 12\% \\
+ & & first half & 12.2\% & 12.7\% & 40\% \\
+matched donors & random donors & whole session & 7.7\% & 8.4\% & 26\% \\
+ & & first half & 8.5\% & 8.1\% & 30\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\end{document}

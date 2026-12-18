@@ -1,0 +1,203 @@
+% ============================================================================ DISCUSSION
+We used 4,590 behavioural sessions from 316 mice and 78,193 Neuropixels units from the IBL dataset
+to ask how individual mice use learned priors and how this is reflected in pre-stimulus neural
+activity. Three findings emerged.
+
+First, the weight that a mouse places on its history-based prior is a stable, continuous
+individual trait. It is reliable across sessions and laboratories, distinct from outcome-blind
+perseveration, and expressed even when there are no blocks to learn.
+
+Second, prior weight is inversely associated with sensory sensitivity, in the direction expected
+from Bayesian reweighting by sensory noise but more steeply than ideal observers predict. Most
+of its variation, however, is unrelated to sensitivity.
+
+Third, once decoding is tested against a temporally calibrated null and controlled for
+uninstructed movements, pre-stimulus prior encoding survives correction only in the midbrain.
+The decoded prior predicts choices beyond the behavioural model, but this predictive signal
+could not be separated from pre-stimulus movements or localised to a division.
+
+Together, these findings suggest a simple picture: mice use a history heuristic, relying on the
+choices that were recently rewarded, and the weight a mouse gives this heuristic is inversely
+associated with its sensory precision, more strongly than Bayesian reweighting alone predicts. We discuss these findings in turn, together with the
+methodological pitfalls we encountered.
+
+\subsection*{Prior weight as an individual trait}
+Rodent decision-making studies increasingly model behaviour at the level of individual animals,
+for example with time-varying psychometric weights or hidden strategy states
+\citep{roy2021extracting,ashwood2022mice,le2023mixtures}. Whether model parameters reflect stable traits,
+however, depends on their reliability, which is rarely measured. In human cognitive tasks,
+robust group-level effects often show poor test--retest reliability
+\citep{hedge2018reliability}, a problem that is now widely recognised in computational studies
+of individual differences \citep{zorowitz2023improving,karvelis2023individual}.
+
+Here, the prior weight showed high split-half reliability. This reliability held when each
+laboratory was left out, when unbiased-trial perseveration and behavioural covariates were
+regressed out, and when parameters were compared between early and late sessions. The weight
+therefore behaves like a trait in the psychometric sense.
+
+The comparison between weight and update speed illustrates why raw reliabilities can mislead.
+Learning rates are informed mainly by the few block switches in each session, whereas weights are
+informed by every trial. Update rates therefore have a lower noise ceiling. After normalising by
+this ceiling, the gap between weight and speed narrowed. For the choice-based models it became
+small and statistically marginal, and it remained large only for the Bayesian hazard rate. We therefore do not conclude that
+mice differ in how much but not in how fast they use the prior. Rather, the speed of updating is
+measured less precisely with the block structure of this task, and it drifted more with training.
+
+The trait is better described as a history-based prior than as a belief about the blocks. Mice
+relied on recently rewarded choices almost as strongly on the unbiased trials, where history
+carries no information about the stimulus, as within the blocks, and the two weights were
+strongly correlated across mice. Mice thus seem to apply a general reliance on reward history,
+slightly strengthened when history is informative, rather than a prior specific to the task
+structure. This fits the finding that choice-history models describe their behaviour better than
+an ideal observer of the blocks.
+
+Individual differences also formed a continuum. Distributions were unimodal, and the identity
+of the best-fitting model was only weakly consistent across halves. Per-animal model selection
+should therefore not be read as evidence for categorical behavioural phenotypes, even when model
+comparison is decisive within a dataset.
+
+\subsection*{Prior reliance and sensory precision}
+Normative theories of perception predict that observers should rely more on prior expectations
+when sensory evidence is less reliable \citep{knill2004bayesian,kording2004bayesian}. Within
+individuals this has been demonstrated by manipulating cue reliability
+\citep{ernst2002humans,tassinari2006combining}. Our results show the corresponding relation
+across individuals. Mice with lower sensitivity placed more weight on the block prior, and the
+relation held:
+\begin{itemize}
+  \item in logit space;
+  \item in a cross-split design that removes shared estimation error;
+  \item with sensitivity measured on unbiased trials, where no block prior can be used;
+  \item with each laboratory left out in turn;
+  \item after controlling for the weight of reward history on unbiased trials;
+  \item for the prior weights of the \emph{choice}, \emph{stim} and \emph{Bayes} models.
+\end{itemize}
+
+This relation does not require an explicit belief about the blocks. In Bayesian terms, what
+matters is the weight given to a prior relative to the sensory evidence, and that weight can be
+set for any prior, including a simple prior built from reward history. The relation was also
+strongest in the block context, where history is informative.
+
+Two methodological points were essential. First, accuracy-based measures of sensitivity that
+average over congruent and incongruent trials are mechanically biased by the prior, because the
+logistic function is concave. Second, the expected size of a Bayesian relation depends on how
+it is measured. In logit units an ideal observer adds its prior to the sensory evidence, so an
+observer whose only individual difference is sensory noise has a prior coefficient that depends
+only weakly on sensitivity, far from the simple inverse proportionality (a slope of $-1$) that
+one might naively expect. Measured as in the mice, through the weight of the rewarded-choice
+trace, this weak dependence almost vanishes.
+
+The mouse slope was steeper than that of any of these ideal observers with realistic decision
+noise, and differences in decision noise alone would have produced a positive relation, because
+noisier decisions shrink both the sensitivity and the prior weight estimated in logit units.
+Mice with lower sensitivity therefore relied on the history-based prior more than an ideal
+observer with the same prior would. They may, for example, believe the blocks to be more
+extreme or more stable, or give past rewards more weight, when their own perception is less
+reliable.
+
+Sensory precision nonetheless explained only about 12--18\% of the rank variance in prior
+weight (raw and reliability-corrected).
+The remainder may reflect individual beliefs about the statistics of the environment, such as
+the expected volatility of the blocks or the reliability of past outcomes. It may also reflect
+learned strategies that weight choice history and reward \citep{urai2019choice,lak2020dopaminergic,
+akrami2018posterior}. Our models cannot distinguish these possibilities, but they show that prior
+reliance has a component associated with sensory sensitivity and a larger component that is not.
+
+\subsection*{Calibrating brain-wide decoding of slow variables}
+Slowly varying variables are easy to decode by chance. Spurious correlations between neural
+activity and any autocorrelated latent variable are a known pitfall, for example for value
+signals in the striatum \citep{elber2018striatal} and more generally \citep{harris2020nonsense}.
+Model-based (pseudo-session) nulls, simulated from a fitted behavioural model, address this problem
+\citep{findling2025brainwide}. We found, however, that the simulated priors contained less
+low-frequency power than the animals' actual priors, which makes the null liberal. A
+session-permutation null built from other animals' actual priors matched the true temporal
+structure. Testing the nulls with targets known to be unrelated to the neurons confirmed that the
+model-based null is liberal, and that the permutation null is close to nominal on whole
+sessions; on half sessions it was liberal too (table~S6), so selections based on half sessions
+should be read with caution.
+
+Together with linear removal of movement-related variance
+\citep{musall2019single,stringer2019spontaneous,hasnain2025separating}, this calibration reduced the regional map from
+all ten divisions to a single one, the midbrain. This does not show that prior information is
+absent elsewhere. Our tests have limited power per division, and linear movement removal may
+also remove prior-related variance that is expressed through movement. It does indicate that the
+breadth of a brain-wide map depends strongly on the null distribution and on movement control.
+Analyses of slowly varying latent variables should report both.
+
+The same logic applies to trial-by-trial coupling. A decoded prior can predict choices beyond a
+behavioural model simply because the model is misspecified. Synthetic decoders with the same
+correlation with the behavioural prior produced no coupling, whereas the neural decoder
+predicted choices beyond them under every session selection. After movement removal, however,
+coupling was significant only with the liberal model-based selection. The choice-predictive part
+of the prior signal is therefore largely shared with pre-stimulus movements, and a
+movement-independent part could not be established with these data. Such estimates are also
+bounded by decoder quality: a less strictly cross-fitted decoder gave larger coupling because it
+decoded the prior better, not because of leakage (Supplementary Text~S2).
+
+The midbrain was the only division in which the prior was decodable under the strictest test,
+carried mainly by the anterior pretectal nucleus and the substantia nigra pars reticulata. This
+result is provisional: it survived correction only narrowly ($q=0.044$), the nucleus-level
+analyses were descriptive, and midbrain coupling with choices was not significant once movements
+were removed. The substantia nigra pars reticulata is the main basal-ganglia output to the
+superior colliculus, and in primates both structures carry expected reward and target probability
+before stimulus onset and bias upcoming orienting responses
+\citep{basso1998modulation,hikosaka2000role,lauwereyns2002neural}; in rodents, the superior
+colliculus participates in flexible sensorimotor choices \citep{duan2021collicular}. A prior
+expressed in this pathway would be well placed to bias the forthcoming wheel turn, but these
+motor structures are also closely tied to movement preparation that our six movement features
+may not capture.
+
+\subsection*{Individual brain--behaviour links}
+Our original aim, to relate individual differences in prior use to individual differences in
+neural encoding, could not be achieved. Single-session decoding measures were unreliable even
+between halves of the same session and were essentially uncorrelated between sessions of the
+same mouse. Classical attenuation theory then places an upper bound on any observable
+brain--behaviour correlation \citep{spearman1904proof}. Even at the within-session reliability,
+moderate true correlations would fall near or below what 145 mice can detect, and at the
+between-session reliability they would be unobservable.
+This mirrors concerns about the reliability of task-evoked measures in human neuroimaging
+\citep{elliott2020test}.
+
+Testing such links will require repeated recordings from the same circuits in the same animals,
+for example with chronically implanted probes \citep{steinmetz2021neuropixels}. Until then,
+null results from cross-subject brain--behaviour correlations in single-session datasets
+should not be interpreted as evidence of absence.
+
+\subsection*{Autism-model lines}
+After training experience was matched, our reanalysis of three autism-model lines
+(Supplementary Text~S1) was consistent with the blunted prior updating reported by
+\citet{noel2025autism}, but too small to confirm it; future comparisons should match training
+experience explicitly, because training alone changes prior-use parameters.
+
+\subsection*{Limitations}
+This is a secondary analysis of public data, with the following limitations.
+\begin{itemize}
+  \item The behavioural models are a family of descriptive logistic models, not mechanistic
+        circuit models. The prior weight $w_r$ is a history-dependent choice bias, not an
+        estimate of a Bayesian belief. The trait we describe is defined within this family,
+        although its reliability and its relation with sensitivity held for the main prior
+        weights of the other models.
+  \item The primary selection of prior-decodable sessions for the coupling analyses used the
+        model-based null, which we showed to be liberal. Selection with calibrated nulls, on
+        the whole session or on its first half, gave the same coupling before movement removal
+        but not after it.
+  \item For the decoding maps, the learning rate of the decoding target was fitted on the whole
+        session, and the ridge penalty was not selected in a nested loop. Both apply equally to
+        the null samples, but absolute decoding $R^2$ values are slightly optimistic. The
+        coupling analyses used a fully cross-fitted decoder; only the label-free movement
+        regression was fitted on whole sessions.
+  \item Movement control was linear and limited to six features. Pose tracking
+        \citep{mathis2018deeplabcut} could capture finer movements.
+  \item Two laboratories contributed most of the sessions missing from the public release.
+        Leave-one-laboratory-out analyses showed that neither the reliability of the prior
+        weight nor its relation with sensory sensitivity depended on any single laboratory.
+\end{itemize}
+
+\subsection*{Conclusion}
+Mice rely on a simple history-based prior, built from their recently rewarded choices and
+applied even when the environment has no blocks, and they differ stably and continuously in how
+strongly they rely on it. This reliance is inversely associated with sensory precision, more strongly than Bayesian
+reweighting alone predicts; most of it is an independent individual trait. In the brain, pre-stimulus prior information survives calibrated
+nulls and movement control only in the midbrain, and only narrowly, a regional result that warrants
+confirmation. The decoded prior predicts choices beyond behaviour, but not separably from
+movements. These results provide a calibrated basis for studying individual
+differences in probabilistic decision-making and their neural substrates.
