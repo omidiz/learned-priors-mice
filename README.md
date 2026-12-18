@@ -17,7 +17,7 @@ Main findings:
   variance is independent of sensitivity.
 - Model-based (pseudo-session) null distributions lack the slow structure of real priors and inflate brain-wide decoding.
   Under a calibrated null with uninstructed movements removed, only midbrain decoding survives correction.
-  A fully cross-fitted decoded prior predicts upcoming choices beyond a saturated behavioural model under every
+  A cross-fitted decoded prior predicts upcoming choices beyond a saturated behavioural model under every
   session selection, but this coupling cannot be separated from movements or localised to any division.
 - Single-session neural measures are too unreliable to test individual brain–behaviour relations.
 
