@@ -31,7 +31,7 @@ def fig3(root, out, wt, F):
     L = pd.read_csv(root / "results/step14/sensitivity_logit/sensitivity_logit_measures.csv")
     L = L[L.subset == "all"].set_index("subject")
     R14 = jload(root / "results/step14/sensitivity_logit/summary_sensitivity_logit.json")
-    R4 = jload(root / "results/step14/round4/summary_round4.json")["B_all_models_logit_covariates"]
+    R4 = jload(root / "results/step14/round4/summary_round4.json")["B_all_models_logit_covariates_and_perseveration"]
     fig, ax = f13.layout("AB;CD", (6.5, 5.6))
     scatter_r(ax[0], S13.perseveration, S13.w_r, color=C[0])
     ax[0].set(xlabel="perseveration weight\n(unbiased trials, no hidden block)", ylabel="prior weight $w_r$ (win+lose)",
@@ -69,10 +69,10 @@ def fig3(root, out, wt, F):
     x = np.arange(len(labs))
     vals = [[R9["B_unbiased_trials"][k]["split_half"]["spearman_brown"] for k, _ in labs],
             [R9["B_unbiased_trials"][k]["split_half_controlling_unbiased_perseveration"]["spearman_brown"] for k, _ in labs],
-            [R4[k]["spearman_brown"] for k, _ in labs]]  # all covariates, logit sensitivity (round 4)
+            [R4[k]["spearman_brown"] for k, _ in labs]]  # perseveration + all covariates, logit sensitivity
     for i, v in enumerate(vals):
         ax[3].bar(x + (i - 1) * 0.26, v, width=0.24, color=[C[0], C[2], C[1]][i],
-                  label=["raw", "− perseveration", "− all covariates"][i])
+                  label=["raw", "− perseveration", "− perseveration\n  and all covariates"][i])
     ax[3].set_xticks(x, [b for _, b in labs], fontsize=6.5)
     ax[3].set(ylabel="split-half reliability", ylim=(0, 1.2), title="A trait beyond these factors")
     ax[3].set_yticks([0, .2, .4, .6, .8, 1])

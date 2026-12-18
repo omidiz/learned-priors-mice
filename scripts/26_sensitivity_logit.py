@@ -135,7 +135,9 @@ def partial(x, y, covs):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--trials", nargs="+", required=True)
+    ap.add_argument("--trials", nargs="+", default=[])
+    ap.add_argument("--measures", default=None,
+                    help="existing sensitivity_logit_measures.csv: skip the per-mouse step, recompute the summary")
     ap.add_argument("--meta", required=True)
     ap.add_argument("--fits", required=True, help="dir with model_fits.csv (win+lose, all/h1/h2)")
     ap.add_argument("--revision", required=True, help="results/step09/all (unbiased perseveration)")
@@ -151,14 +153,17 @@ def main():
     for _, r in F.iterrows():
         alph.setdefault(r.subject, {})[r.subset] = (r.alpha_r, r.alpha_e)
     W = F.pivot_table(index="subject", columns="subset", values="w_r")
-    T = pd.concat([pd.read_parquet(f) for f in sorted({f for p in args.trials for f in glob.glob(p)})])
-    T = T[T.subject.isin(wt)].drop_duplicates(["eid", "trial"])
-    order = T.groupby("eid")[["subject", "date", "number"]].first().sort_values(["subject", "date", "number"])
-    by_eid = dict(tuple(T.groupby("eid")))
-    items = [(s, [by_eid[e] for e in g.index], alph) for s, g in order.groupby("subject", sort=True)]
-    res = pmap(job, items, desc="sensitivity (logit)")
-    D = pd.DataFrame([r for x in res for r in x])
-    D.to_csv(out / "sensitivity_logit_measures.csv", index=False)
+    if args.measures:
+        D = pd.read_csv(args.measures)
+    else:
+        T = pd.concat([pd.read_parquet(f) for f in sorted({f for p in args.trials for f in glob.glob(p)})])
+        T = T[T.subject.isin(wt)].drop_duplicates(["eid", "trial"])
+        order = T.groupby("eid")[["subject", "date", "number"]].first().sort_values(["subject", "date", "number"])
+        by_eid = dict(tuple(T.groupby("eid")))
+        items = [(s, [by_eid[e] for e in g.index], alph) for s, g in order.groupby("subject", sort=True)]
+        res = pmap(job, items, desc="sensitivity (logit)")
+        D = pd.DataFrame([r for x in res for r in x])
+        D.to_csv(out / "sensitivity_logit_measures.csv", index=False)
 
     rev = pd.read_csv(Path(args.revision) / "revision_fits.csv")
     pers = rev[(rev.kind == "unbiased") & (rev.subset == "all")].set_index("subject").w_a.rename("pers")
@@ -167,8 +172,10 @@ def main():
     H2 = D[D.subset == "h2"].set_index("subject")
     R = {"n_mice": int(A.w_r.notna().sum()), "n_mice_halves": int(len(H1))}
     meas = ["s_logit", "s_probit", "s_model", "s_unbiased", "slope_unbiased", "balanced_acc"]
-    rel_w = stats.spearmanr(*W[["h1", "h2"]].dropna().T.values)[0]
-    R["reliability_w_r_half"] = round(float(rel_w), 3)
+    # half-to-half reliability of w_r in the wild-type mice with sensitivity halves (the cross-split sample)
+    Wh = W.loc[W.index.isin(H1.index), ["h1", "h2"]].dropna()
+    rel_w_all = stats.spearmanr(Wh.h1, Wh.h2)[0]
+    R["reliability_w_r_half"] = round(float(rel_w_all), 3)
     for k in meas:
         e = {"raw": spear(A.w_r, A[k]),
              "partial_lapse_perseveration": partial(A.w_r, A[k], [A.lapse, A.pers])}
@@ -177,12 +184,17 @@ def main():
         e["cross_split"] = {"sens_odd_vs_w_even": c1, "sens_even_vs_w_odd": c2}
         hh = pd.concat([H1[k].rename("a"), H2[k].rename("b")], axis=1).dropna()
         rel = float(stats.spearmanr(hh.a, hh.b)[0]) if len(hh) > 10 else np.nan
+        # reliabilities for the correction on exactly the mice of the cross-split correlations
+        cc = pd.concat([H1[k].rename("a"), H2[k].rename("b"), W.h1.rename("w1"), W.h2.rename("w2")], axis=1).dropna()
+        rel_c = float(stats.spearmanr(cc.a, cc.b)[0]) if len(cc) > 10 else np.nan
+        rel_w = float(stats.spearmanr(cc.w1, cc.w2)[0]) if len(cc) > 10 else np.nan
         e["reliability_half"] = round(rel, 3)
         e["reliability_spearman_brown"] = round(2 * rel / (1 + rel), 3) if np.isfinite(rel) else None
         if "rho" in c1 and "rho" in c2 and rel > 0 and rel_w > 0:
             rc = (c1["rho"] + c2["rho"]) / 2
             e["cross_split_mean_rho"] = round(rc, 3)
-            e["cross_split_disattenuated"] = round(rc / np.sqrt(rel * rel_w), 3)
+            e["cross_split_disattenuated"] = round(rc / np.sqrt(rel_c * rel_w), 3)
+            e["n_cross_split"] = int(len(cc))
         R[k] = e
     # the mechanical artefact itself: balanced accuracy vs s_logit residual relation with w_r
     d = A[["balanced_acc", "s_logit", "w_r"]].dropna()

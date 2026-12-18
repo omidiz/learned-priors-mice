@@ -164,14 +164,18 @@ sessions against $w_r$ from even sessions, and vice versa). Cross-split correlat
 corrected for the half-to-half reliabilities of both measures. All three correlations were
 recomputed with each laboratory left out in turn.
 
-For ideal-observer scaling, we simulated observers on the IBL contrast set, with 0.8/0.2 blocks
-of 50 trials. Each observer received a noisy measurement $x\sim\mathcal N(c,\sigma_s^2)$ and
-computed the posterior log-odds of the stimulus side from the true block prior and a likelihood
-marginalised over contrast magnitudes. It then chose via a softmax with inverse temperature
-$\kappa$. Observers differed either only in $\sigma_s$ (0.05--0.35, at fixed
-$\kappa\in\{0.5,1,2\}$ or deterministic choice) or only in $\kappa$ (0.4--2.5, at
-$\sigma_s=0.15$). Each observer completed 60,000 trials. Simulated choices were fitted with the same logistic pipeline as
-the mice to estimate the log--log slope of prior weight on logit sensitivity.
+For ideal-observer scaling, we simulated observers in 100 IBL-like sessions of 600 trials each:
+90 unbiased trials followed by 0.2/0.8 blocks of 20--100 trials (exponential, mean 60), with
+contrasts drawn from the IBL set. Each observer received a noisy measurement
+$x\sim\mathcal N(c,\sigma_s^2)$ and computed the posterior log-odds of the stimulus side from
+the true block prior and a likelihood marginalised over contrast magnitudes. It then chose via a
+softmax with inverse temperature $\kappa$. Observers differed either only in $\sigma_s$
+(0.05--0.35, at fixed $\kappa\in\{0.5,1,2\}$ or deterministic choice) or only in $\kappa$
+(0.4--2.5, at $\sigma_s=0.15$). Their choices were analysed exactly as the mice's: $w_r$ from
+the \emph{win+lose} model fitted on the biased trials, and the lapse-corrected logit
+sensitivity defined above. We report the log--log slope of $w_r$ on logit sensitivity (mean
+over five simulations per condition) and, for comparison, the slope obtained with the
+coefficient on the true block prior in place of $w_r$.
 
 \subsection{Neural data and movement features}
 We used all Neuropixels sessions of the IBL brain-wide map \citep{ibl2025brainwide}, all from
@@ -208,7 +212,8 @@ training target was the choice trace with a learning rate fitted without that fo
 standardised with training-fold statistics, and $\lambda$ was chosen by inner cross-validation
 (leave one training fold out) over the training folds only. The decoded target and all
 behavioural regressors of the coupling model were likewise computed with parameters fitted
-without the test fold. For comparison, we also report a decoder that scaled units with whole-session
+without the test fold. The only step fitted on whole sessions was the removal of movement-related
+variance (below), which uses no behavioural labels. For comparison, we also report a decoder that scaled units with whole-session
 statistics, chose $\lambda$ over all folds and trained every fold on the target fitted on the
 whole session, together with a decomposition of the difference (Table~S4).
 
@@ -231,9 +236,10 @@ matched-donor permutation null: the 100 traces (at most half of the eligible one
 session's target in low-frequency power and lag-10 and lag-50 autocorrelation (standardised
 Euclidean distance). The calibration of each null was tested with targets known to be unrelated
 to the session's neurons: the false-positive rate at $p<0.05$ of other sessions' priors against
-the model-based null, and of simulated priors against the permutation null. To remove
-movement-related variance, each unit's spike counts were regressed on the six movement features
-(ordinary least squares with intercept) before decoding. The temporal structure of each null was
+the model-based null, and of simulated priors against the permutation null (433 sessions with
+enough long donor sessions). To remove movement-related variance, each unit's spike counts were
+regressed on the six movement features (ordinary least squares with intercept, fitted on all
+trials of the session) before decoding. This regression uses no prior, choice or outcome. The temporal structure of each null was
 characterised by lag-10 and lag-50 autocorrelations and by the fraction of variance at periods
 longer than 100 trials.
 

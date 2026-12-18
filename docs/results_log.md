@@ -864,3 +864,27 @@ Every comment was checked against the code and the result files; valid points we
   softened to association wording.
 - One name for the pseudo-session null: "model-based (pseudo-session) null" at first mention,
   "model-based null" afterwards (abstract, introduction, methods, discussion, Fig. 4 caption).
+
+## Code-review fixes (2026-12-18)
+
+- (a) Ideal observers now analysed with the mouse pipeline (`scripts/29_round4_checks.py`, section A2):
+  IBL-like sessions (90 unbiased trials, 0.2/0.8 blocks of 20-100 trials), win+lose w_r fitted on the
+  biased trials, lapse-corrected logit sensitivity; five seeds per condition. Log-log slope of w_r on
+  logit sensitivity for observers differing only in sensory noise: +0.06 (kappa 0.5), +0.03 (kappa 1;
+  median w_r 1.22 vs 1.32 in the mice), -0.01 (kappa 2), -0.07 (deterministic; range -0.08 to -0.07);
+  decision noise only +1.05. With the true-prior coefficient instead of w_r: -0.02 to -0.26. Mice:
+  -0.11 [-0.16, -0.06], cross-split corrected -0.16. The earlier comparison (-0.03 to -0.24) used the
+  true-prior coefficient and contrast-coefficient sensitivity, not the mouse pipeline. Text changed
+  from "within the range of / consistent with partial Bayesian reweighting" to "in the Bayesian
+  direction but steeper than ideal observers" (abstract, introduction, results, discussion, conclusion,
+  methods, README).
+- (b) Table S6: 433 sessions / 142 mice have donor-based FPRs (40 sessions lack long enough donors);
+  fraction of sessions above 10% now computed on valid sessions (29/8/12/40/26/30%, was 26/7/11/37/24/27%).
+  `scripts/37_step16_summary.py` fixed; summary regenerated.
+- (c) Movement regression is fitted on whole sessions (label-free). Results, Methods and Limitations
+  now say so; the cross-fitting claim is restricted to priors, choices and outcomes.
+- (d1) Reliability correction of the cross-split correlation now uses the same 150 mice for both
+  reliabilities (`scripts/26_sensitivity_logit.py`, new `--measures` option): -0.422 -> -0.416
+  (text "about -0.42" unchanged; w_r half reliability 0.715 instead of 0.694 from 220 mice).
+- (d2) Reliability of w_r after regressing out perseveration together with all covariates: 0.75
+  (was reported as 0.76 without perseveration). Fig. 3D third bar and text updated.

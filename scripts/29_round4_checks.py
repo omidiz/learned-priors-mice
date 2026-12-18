@@ -7,6 +7,13 @@
   B. Split-half reliability of w_r controlling all covariates, with logit sensitivity in
      place of raw accuracy (Fig 3D covariate).
   C. Midbrain (Cosmos MB): unit share and prior decoding per Beryl nucleus (descriptive).
+  A2. The same ideal observers analysed with the mouse pipeline: IBL-like sessions (90 unbiased
+     trials, then 0.2/0.8 blocks of 20-100 trials), the win+lose model fitted on the biased
+     trials (prior weight w_r) and the lapse-corrected logit sensitivity of
+     scripts/26_sensitivity_logit.py; five seeds per condition.
+
+    python scripts/29_round4_checks.py --out results/step14/round4 [--sections AB]
+    (section C needs iblatlas; without it the previous section C is kept from the output file)
 
     python scripts/29_round4_checks.py --out results/step14/round4
 """
@@ -51,12 +58,78 @@ def slope(x, y):
                                                      round(float(r.slope + 1.96 * r.stderr), 3)]}
 
 
+def _s26():
+    spec = importlib.util.spec_from_file_location("s26", ROOT / "scripts/26_sensitivity_logit.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def ibl_session(rng, sig, beta, n=600, n_unb=90):
+    """One IBL-like session of an ideal observer with the true block prior (prepared trials)."""
+    from priorspeed import models
+    pl = np.full(n, 0.5)
+    t, cur = n_unb, rng.choice([0.2, 0.8])
+    while t < n:
+        L = int(np.clip(rng.exponential(60), 20, 100))
+        pl[t:t + L] = cur
+        cur, t = 1 - cur, t + L
+    left = rng.random(n) < pl
+    c = rng.choice(LEVELS, n)
+    sc = np.where(left, c, -c)
+    x = sc + rng.normal(0, sig, n)
+    ll = np.mean([norm.pdf(x, m, sig) for m in LEVELS], 0)
+    lr = np.mean([norm.pdf(x, -m, sig) for m in LEVELS], 0)
+    lo = np.log(pl / (1 - pl)) + np.log(ll + 1e-300) - np.log(lr + 1e-300)
+    cl = rng.random(n) < 1 / (1 + np.exp(-np.clip(beta * lo, -500, 500)))
+    df = pd.DataFrame({"trial": np.arange(n), "contrastLeft": np.where(left, c, np.nan),
+                       "contrastRight": np.where(left, np.nan, c), "choice": np.where(cl, 1, -1),
+                       "probabilityLeft": pl, "feedbackType": np.where(cl == left, 1, -1)})
+    return models.prepare_session(df)
+
+
+def observer_pipeline(sig, beta, rng, s26, n_sess=100):
+    """(logit sensitivity, win+lose w_r, coefficient on the true block prior) of one observer."""
+    m = hybrid.Mouse([ibl_session(rng, sig, beta) for _ in range(n_sess)])
+    f = hybrid.fit_model(m, "win+lose", m.fit_rows)
+    s = s26.measures(None, m, np.ones(len(m.sc), bool), (f["alpha_r"], f["alpha_e"]))["s_logit"]
+    r = m.fit_rows
+    _, w = hybrid.logreg(np.column_stack([m.Xc[r], 2 * (m.pL[r] - 0.5) / 0.6]), m.cho[r])
+    return s, f["w_r"], w[-1]
+
+
+def ideal_pipeline(seeds=range(5)):
+    s26 = _s26()
+    sigs = [0.05, 0.08, 0.12, 0.18, 0.25, 0.35]
+    conds = {f"sensory_noise_only_beta_{b}": [(s, 50.0 if b == "inf" else b) for s in sigs]
+             for b in (0.5, 1.0, 2.0, "inf")}
+    conds["decision_noise_only_sigma_0.15"] = [(0.15, b) for b in (0.4, 0.7, 1.0, 1.5, 2.5)]
+    out = {}
+    for name, grid in conds.items():
+        sl_w, sl_t, wr = [], [], []
+        for seed in seeds:
+            rng = np.random.default_rng(1000 + seed)
+            v = np.array([observer_pipeline(sg, b, rng, s26) for sg, b in grid])
+            sl_w.append(np.polyfit(np.log(v[:, 0]), np.log(v[:, 1]), 1)[0])
+            sl_t.append(np.polyfit(np.log(v[:, 0]), np.log(v[:, 2]), 1)[0])
+            wr.append(np.median(v[:, 1]))
+        out[name] = {"slope_w_r": {"mean": round(float(np.mean(sl_w)), 3),
+                                   "range": [round(float(min(sl_w)), 3), round(float(max(sl_w)), 3)]},
+                     "slope_true_prior_coefficient": {"mean": round(float(np.mean(sl_t)), 3),
+                                                      "range": [round(float(min(sl_t)), 3), round(float(max(sl_t)), 3)]},
+                     "median_w_r": round(float(np.mean(wr)), 2), "seeds": len(sl_w)}
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="results/step14/round4")
+    ap.add_argument("--sections", default="ABC", help="any of A, B, C (A includes A2)")
     args = ap.parse_args()
     out = ROOT / args.out
     out.mkdir(parents=True, exist_ok=True)
+    prev_f = out / "summary_round4.json"
+    prev = json.loads(prev_f.read_text()) if prev_f.exists() else {}
     meta = pd.read_csv(ROOT / "results/step03/mouse_meta.csv").set_index("subject")
     wt = set(meta[meta.group == "wt"].index)
     L = pd.read_csv(ROOT / "results/step14/sensitivity_logit/sensitivity_logit_measures.csv")
@@ -89,7 +162,9 @@ def main():
     sw = [ideal_observer(0.15, b, rng) for b in (0.4, 0.7, 1.0, 1.5, 2.5)]
     s_, w_ = map(np.array, zip(*sw, strict=True))
     sim["decision_noise_only_sigma_0.15"] = {"slope": round(float(np.polyfit(np.log(s_), np.log(w_), 1)[0]), 3)}
-    R["A_ideal_observer"] = sim
+    R["A_ideal_observer"] = sim  # coefficient on the true block prior, contrast-coefficient sensitivity
+    R["A2_ideal_observer_mouse_pipeline"] = ideal_pipeline() if "A" in args.sections \
+        else prev.get("A2_ideal_observer_mouse_pipeline")
 
     # B. reliability with logit sensitivity as covariate
     spec = importlib.util.spec_from_file_location("s15", ROOT / "scripts/15_summarize_revision.py")
@@ -118,7 +193,10 @@ def main():
     f13 = importlib.util.module_from_spec(spec13)
     spec13.loader.exec_module(f13)
     FA = f13.load(ROOT)[2]
-    B4 = {}
+    B4, B4P = {}, {}
+    REV = pd.read_csv(ROOT / "results/step09/all/revision_fits.csv")
+    U = REV[(REV.kind == "unbiased") & REV.subject.isin(wt)].pivot_table(index="subject", columns="subset", values="w_a")
+    PERS = pd.DataFrame({"u1": U["h1"], "u2": U["h2"]})
     for lab, (model, col) in {"w_r (win+lose)": ("win+lose", "w_r"), "w_a (action)": ("action", "w_a"),
                               "w_b (bayes+action)": ("bayes+action", "w_b"), "w_b (bayes)": ("bayes", "w_b")}.items():
         g = FA[(FA.model == model) & FA.subject.isin(wt)].pivot_table(index="subject", columns="subset",
@@ -129,10 +207,26 @@ def main():
                                                      f"frac_disengaged_{hh}", f"logn_{hh}", "sex",
                                                      "age_weeks_at_first_session"])
         B4[lab] = s15.split_half(g, "res_h1", "res_h2")
+        # perseveration (unbiased-trial choice-trace weight, same half) together with all covariates
+        gp = g.join(PERS, how="inner").dropna(subset=["u1", "u2"])
+        for hh, uu in (("h1", "u1"), ("h2", "u2")):
+            gp[f"res_{hh}"] = s15.residualize(gp, hh, [uu, f"lapse_{hh}", f"slogit_{hh}", f"median_rt_{hh}",
+                                                       f"frac_disengaged_{hh}", f"logn_{hh}", "sex",
+                                                       "age_weeks_at_first_session"])
+        B4P[lab] = s15.split_half(gp, "res_h1", "res_h2")
     R["B_all_models_logit_covariates"] = B4
+    R["B_all_models_logit_covariates_and_perseveration"] = B4P
 
     # C. midbrain nuclei
-    from iblatlas.regions import BrainRegions
+    try:
+        from iblatlas.regions import BrainRegions
+    except ImportError:
+        BrainRegions = None
+    if "C" not in args.sections or BrainRegions is None:
+        R["C_midbrain_nuclei"] = prev.get("C_midbrain_nuclei")
+        prev_f.write_text(json.dumps(R, indent=2, default=str))
+        print(json.dumps({k: R[k] for k in ("A_mice", "A2_ideal_observer_mouse_pipeline")}, indent=1))
+        return
     br = BrainRegions()
     M = pd.read_csv(ROOT / "results/step13/neural_metrics.csv")
     M = M[M.subject.isin(wt) & (M.level == "beryl")]

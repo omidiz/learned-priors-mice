@@ -148,11 +148,12 @@ because it changes prior-use parameters on its own.
 \section*{Supplementary Note 2. Decoding nulls and robustness of the coupling analysis}
 \paragraph{Calibration.} Each decoding null stands in for a target with no relation to the
 session's neurons, so each can be checked with targets that are known to be unrelated. For every
-session (all units, 473 sessions, 145 mice) we tested other mice's priors against the model-based
+session with enough long donor sessions from other mice (all units; 433 of 473 sessions, 142 mice)
+we tested other mice's priors against the model-based
 null, simulated priors against the permutation null, and random donors against the
 matched-donor null, and counted how often they were declared decodable at $p<0.05$, on the whole
 session and on its first half (Table~S6). On whole sessions the model-based null was liberal for
-realistic targets (8.4\%; above 10\% in 26\% of sessions, more often when the session's own prior
+realistic targets (8.4\%; above 10\% in 29\% of sessions, more often when the session's own prior
 had less slow structure, Spearman $\rho=-0.18$, $p=2\times10^{-4}$), and the permutation null was
 close to nominal (5.5\%). On half sessions the permutation null was liberal (12.2\%); the
 source of this inflation on half sessions remains unclear, and the first-half selections in Table~S5 should be read with this in mind. The
@@ -384,19 +385,20 @@ First half, then & model-based & 53 & 41 & 0.46 ($p=0.013$) & 0.33 ($p=0.031$) \
 \section*{Supplementary Table S6. False-positive rates of the decoding nulls}
 Fraction of targets known to be unrelated to the session's neurons that each null declared
 decodable at $p<0.05$ (nominal 5\%): mean over sessions, mean over mice, and fraction of sessions
-with a rate above 10\%. 473 sessions, 145 mice.
+with a rate above 10\%. 433 sessions from 142 mice; the other 40 of the 473 sessions had too few
+sufficiently long donor sessions from other mice to test these targets.
 \begin{table}[h]
 \centering\footnotesize
 \begin{tabular}{lllrrr}
 \toprule
 Null & Test targets & Data & Session mean & Mouse mean & Sessions $>10\%$ \\
 \midrule
-model-based & other sessions' priors & whole session & 8.4\% & 8.8\% & 26\% \\
- & & first half & 3.9\% & 3.9\% & 7\% \\
-permutation & simulated priors & whole session & 5.5\% & 5.7\% & 11\% \\
- & & first half & 12.2\% & 12.7\% & 37\% \\
-matched donors & random donors & whole session & 7.7\% & 8.4\% & 24\% \\
- & & first half & 8.5\% & 8.1\% & 27\% \\
+model-based & other sessions' priors & whole session & 8.4\% & 8.8\% & 29\% \\
+ & & first half & 3.9\% & 3.9\% & 8\% \\
+permutation & simulated priors & whole session & 5.5\% & 5.7\% & 12\% \\
+ & & first half & 12.2\% & 12.7\% & 40\% \\
+matched donors & random donors & whole session & 7.7\% & 8.4\% & 26\% \\
+ & & first half & 8.5\% & 8.1\% & 30\% \\
 \bottomrule
 \end{tabular}
 \end{table}

@@ -8,34 +8,46 @@
       "fpr_pseudo_on_donor": {
         "session_mean": 0.084,
         "mouse_mean": 0.088,
-        "frac_sessions_above_0.10": 0.264
+        "frac_sessions_above_0.10": 0.289,
+        "n_sessions_valid": 433,
+        "n_mice_valid": 142
       },
       "fpr_perm_on_pseudo": {
         "session_mean": 0.055,
         "mouse_mean": 0.057,
-        "frac_sessions_above_0.10": 0.112
+        "frac_sessions_above_0.10": 0.122,
+        "n_sessions_valid": 433,
+        "n_mice_valid": 142
       },
       "fpr_matched_on_donor": {
         "session_mean": 0.077,
         "mouse_mean": 0.084,
-        "frac_sessions_above_0.10": 0.241
+        "frac_sessions_above_0.10": 0.263,
+        "n_sessions_valid": 433,
+        "n_mice_valid": 142
       }
     },
     "first_half": {
       "fpr_pseudo_on_donor": {
         "session_mean": 0.039,
         "mouse_mean": 0.039,
-        "frac_sessions_above_0.10": 0.072
+        "frac_sessions_above_0.10": 0.079,
+        "n_sessions_valid": 433,
+        "n_mice_valid": 142
       },
       "fpr_perm_on_pseudo": {
         "session_mean": 0.122,
         "mouse_mean": 0.127,
-        "frac_sessions_above_0.10": 0.37
+        "frac_sessions_above_0.10": 0.404,
+        "n_sessions_valid": 433,
+        "n_mice_valid": 142
       },
       "fpr_matched_on_donor": {
         "session_mean": 0.085,
         "mouse_mean": 0.081,
-        "frac_sessions_above_0.10": 0.273
+        "frac_sessions_above_0.10": 0.298,
+        "n_sessions_valid": 433,
+        "n_mice_valid": 142
       }
     },
     "fpr_pseudo_on_donor_vs_lf_true": {

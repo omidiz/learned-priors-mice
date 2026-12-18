@@ -70,7 +70,9 @@ def main():
         lab = "whole_session" if tag == "" else "first_half"
         A[lab] = {k: {"session_mean": round(float(N[k + tag].mean()), 3),
                       "mouse_mean": round(float(N.groupby("subject")[k + tag].mean().mean()), 3),
-                      "frac_sessions_above_0.10": round(float((N[k + tag] > 0.10).mean()), 3)}
+                      "frac_sessions_above_0.10": round(float((N[k + tag].dropna() > 0.10).mean()), 3),
+                      "n_sessions_valid": int(N[k + tag].notna().sum()),
+                      "n_mice_valid": int(N.loc[N[k + tag].notna(), "subject"].nunique())}
                   for k in ("fpr_pseudo_on_donor", "fpr_perm_on_pseudo", "fpr_matched_on_donor")}
     A["fpr_pseudo_on_donor_vs_lf_true"] = dict(zip(("rho", "p"), map(lambda v: float("%.3g" % v),
                                                                        stats.spearmanr(N.lf_true, N.fpr_pseudo_on_donor,
