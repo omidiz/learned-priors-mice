@@ -924,3 +924,6 @@ Every comment was checked against the code and the result files; valid points we
   effect sizes (Bayesian direction but steeper than matched ideal observers; calibrated nulls and
   movement control; coupling not separable from movements), fit to the journal, ethics, GitHub and
   Zenodo concept DOI, declarations, and a signature block on behalf of all authors.
+- Release v1.0.3 archived on Zenodo (DOI 10.5281/zenodo.25371410). The code reference
+  (`omidi2026code`, both reference lists), Data availability, CITATION.cff, README and the project
+  report now cite version 1.0.3; the cover letter and README badge use the concept DOI.

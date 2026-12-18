@@ -34,8 +34,9 @@
 1. Author contributions, using initials (H.O., D.M., M.R.F., Y.S.H.), for example CRediT roles.
 2. Confirm the funding statement, or add grant numbers.
 3. Five suggested reviewers (name, institution, email), with no conflicts of interest.
-4. Make a final Zenodo release and update the version DOI in `refs.bib` (`omidi2026code`),
-   then rebuild.
+4. ~~Make a final Zenodo release and update the version DOI~~ Done: release 1.0.3,
+   DOI 10.5281/zenodo.25371410 (`refs.bib`, `CITATION.cff`, README). Later releases need no
+   change: the cover letter uses the concept DOI 10.5281/zenodo.25303947.
 5. Complete the editorial-policy declarations in the submission form.
 6. Rebuild with `./build.sh` and upload `combined_review.pdf` and `cover_letter.pdf`.
 
