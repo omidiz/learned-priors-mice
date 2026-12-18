@@ -10,9 +10,9 @@
 | Figures + tables | ≤10 combined | 6 figures + 1 table = 7 | ✅ |
 | References | ≤80, numbered | 45, numbered | ✅ |
 | Supplementary references | combined with main references | supplement cites main reference numbers only | ✅ |
-| Author contributions | required | placeholder | ⚠️ to be completed |
+| Author contributions | required | CRediT roles with initials | ✅ |
 | Competing interests | required | none declared | ✅ |
-| Funding | required | "no specific funding" | ⚠️ to be confirmed |
+| Funding | required | NRF Brain Pool and Basic Science Research Programs; KEITI | ✅ (check the Brain Pool grant number) |
 | Data availability | required | IBL data, GitHub, Zenodo | ✅ |
 | Animal ethics | applicable | secondary analysis of public IBL data; stated in Methods and cover letter | ✅ |
 | Limitations in Discussion | required | "Limitations" subsection | ✅ |
@@ -31,8 +31,8 @@
 - Subject area: Neuroscience.
 
 ## To complete before submission
-1. Author contributions, using initials (H.O., D.M., M.R.F., Y.S.H.), for example CRediT roles.
-2. Confirm the funding statement, or add grant numbers.
+1. ~~Author contributions~~ Done (CRediT roles).
+2. ~~Funding statement~~ Done. Check the Brain Pool number "RS-202525404986" (NRF numbers usually read RS-YYYY-NNNNNNNN).
 3. Five suggested reviewers (name, institution, email), with no conflicts of interest.
 4. ~~Make a final Zenodo release and update the version DOI~~ Done: release 1.0.3,
    DOI 10.5281/zenodo.25371410 (`refs.bib`, `CITATION.cff`, README). Later releases need no

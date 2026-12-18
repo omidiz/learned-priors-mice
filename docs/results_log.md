@@ -927,3 +927,10 @@ Every comment was checked against the code and the result files; valid points we
 - Release v1.0.3 archived on Zenodo (DOI 10.5281/zenodo.25371410). The code reference
   (`omidi2026code`, both reference lists), Data availability, CITATION.cff, README and the project
   report now cite version 1.0.3; the cover letter and README badge use the concept DOI.
+- Reference review: Lak et al. 2020 and Roy et al. 2021 pages 700-711.e6 and 597-610.e6; Noel et
+  al. 2025 author order as published (IBL after Benson); Lauwereyns et al. 2002 (caudate) replaced by
+  Sato & Hikosaka 2002 (SNr) with a more precise primate SC/SNr sentence; Findling et al. 2025 now
+  described accurately (Bayes-optimal prior decodable in at least 20-30% of regions; history-based
+  priors need an approximate null), in the Introduction, Results and Discussion (both versions).
+- Funding (NRF Brain Pool and Basic Science Research Programs; KEITI) and CRediT author
+  contributions added (both versions). Science Advances title page shows the short title.

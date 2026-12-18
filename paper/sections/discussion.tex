@@ -110,8 +110,9 @@ reliance has a component associated with sensory sensitivity and a larger compon
 Slowly varying variables are easy to decode by chance. Spurious correlations between neural
 activity and any autocorrelated latent variable are a known pitfall, for example for value
 signals in the striatum \citep{elber2018striatal} and more generally \citep{harris2020nonsense}.
-Model-based (pseudo-session) nulls, simulated from a fitted behavioural model, address this problem
-\citep{findling2025brainwide}. We found, however, that the simulated priors contained less
+Model-based (pseudo-session) nulls address this problem; they are exact for the Bayes-optimal
+prior, whereas for history-based priors they require simulating choices from a fitted behavioural
+model, an approximation that \citet{findling2025brainwide} treated with caution. We found that the simulated priors contained less
 low-frequency power than the animals' actual priors, which makes the null liberal. A
 session-permutation null built from other animals' actual priors matched the true temporal
 structure. Testing the nulls with targets known to be unrelated to the neurons confirmed that the
@@ -142,9 +143,9 @@ carried mainly by the anterior pretectal nucleus and the substantia nigra pars r
 result is provisional: it survived correction only narrowly ($q=0.044$), the nucleus-level
 analyses were descriptive, and midbrain coupling with choices was not significant once movements
 were removed. The substantia nigra pars reticulata is the main basal-ganglia output to the
-superior colliculus, and in primates both structures carry expected reward and target probability
-before stimulus onset and bias upcoming orienting responses
-\citep{basso1998modulation,hikosaka2000role,lauwereyns2002neural}; in rodents, the superior
+superior colliculus. In primates, superior colliculus activity varies with target probability
+\citep{basso1998modulation}, and substantia nigra pars reticulata neurons show anticipatory
+activity related to expected reward \citep{hikosaka2000role,sato2002role}; in rodents, the superior
 colliculus participates in flexible sensorimotor choices \citep{duan2021collicular}. A prior
 expressed in this pathway would be well placed to bias the forthcoming wheel turn, but these
 motor structures are also closely tied to movement preparation that our six movement features
