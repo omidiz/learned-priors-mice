@@ -167,7 +167,8 @@ target it is used for.
 prior in low-frequency power and lag-10 and lag-50 autocorrelation. Matching reduced the median
 absolute mismatch in low-frequency power from 0.10 (random donors) to 0.04, and similarly for the
 autocorrelations (0.10 to 0.04; 0.09 to 0.04). It selected the same fraction of sessions as the
-random-donor permutation null (20.3\% versus 20.1\%; model-based null 27.5\%).
+random-donor permutation null (22.2\% versus 21.9\% of the 433 sessions with enough donors;
+model-based null 27.3\%).
 
 \paragraph{Coupling by selection.} Table~S5 gives the coupling relative to the synthetic null above
 the saturated behavioural base, before and after movement removal, for sessions selected on the
@@ -191,7 +192,7 @@ the choice, and expressed relative to 50 synthetic decoders
         base, $0.50$ ($p=3\times10^{-4}$); after movement removal, $0.32$ ($p=0.014$);
   \item on 0\%-contrast trials alone (saturated base, movements removed, raw Wald $z$), $0.13$
         ($p=0.16$, 71 mice);
-  \item under cross-validated selection on the first half (raw Wald $z$ above the saturated
+  \item under first-half selection (raw Wald $z$ above the saturated
         base, movements removed, second half), $0.29$ ($p=0.03$, 53 sessions, 41 mice);
   \item effect size: $\Delta P=2.2$ percentage points per standard deviation of the decoded prior
         above the saturated base ($p=2\times10^{-4}$), 1.3 points after movement removal
@@ -228,7 +229,7 @@ $p=0.24$, 39 mice; Fig.~5C). Before movement removal, coupling above the saturat
 correction in the cerebellum ($1.04$, $q=0.015$, 17 mice) but not in the midbrain ($0.51$,
 $p=0.028$, $q=0.12$, 39 mice). After movement removal, midbrain coupling was also not significant
 in sessions selected with the permutation null ($0.37$, $p=0.12$, 28 mice) or under
-cross-validated selection ($0.39$, $p=0.06$, 21 sessions, 18 mice).
+first-half selection ($0.39$, $p=0.06$, 21 sessions, 18 mice).
 
 \paragraph{Negative coupling in poorly decoded sessions.} In the worst-decoded quintile the
 neural decoder showed negative coupling, which the synthetic null did not reproduce
@@ -288,6 +289,22 @@ controls in each window ($\pm$ bootstrap 95\% CI); dashed line, chance.}
 \label{fig:s2}
 \end{figure}
 
+\begin{figure}[h]
+\centering\includegraphics[width=\textwidth]{figS3_ideal_observer.pdf}
+\caption{\textbf{Prior weight and sensory sensitivity in mice and in ideal observers.}
+(A) Prior weight $w_r$ against lapse-corrected logit sensitivity in wild-type mice (log axes),
+with the least-squares fit and its bootstrap 95\% band. (B) Ideal observers simulated in
+IBL-like sessions and analysed with the same pipeline as the mice. Each line is one condition:
+sensory noise varied at a fixed softmax inverse temperature $\kappa$ (0.5, 1, 2 or 50, the last
+near-deterministic), or decision noise varied at fixed sensory noise; points are means over five
+simulations. Dashed line, fit to the mice. (C) Log--log slopes of $w_r$ on sensitivity. Mice:
+estimate with bootstrap 95\% CI (shaded) and the cross-split, reliability-corrected estimate
+(open diamond). Observers: mean and range over five simulations; the decision-noise slope
+($+1.05$) lies off the scale. Only the near-deterministic observers, whose prior weights are
+about twice those of the mice, fall within the mouse interval.}
+\label{fig:s3}
+\end{figure}
+
 \clearpage
 \section*{Supplementary Table S2. All genotype tests}
 Hedges' $g$ of each mutant line, and of all mutants pooled, versus same-laboratory controls in
@@ -336,7 +353,7 @@ Model & Weight & raw $\rho$ & $p$ & partial $\rho$ & $p$ & cross-split $\rho$ \\
 \section*{Supplementary Table S4. Sources of the difference between the coupling decoders}
 Strictest coupling test (saturated base, movements removed, relative to the synthetic null; all
 units; 130 prior-decodable sessions, 77 mice) for a decoder with whole-session scaling and penalty
-selection, and when each ingredient of the fully cross-fitted
+selection, and when each ingredient of the cross-fitted
 decoder is applied alone. Per-fold target: each test fold's training target uses a learning rate
 fitted without that fold. Training-fold scaling: units are standardised with training-fold
 statistics instead of whole-session statistics. Nested $\lambda$: the ridge penalty is chosen by
@@ -344,7 +361,7 @@ inner cross-validation over the training folds instead of over all folds. $\bar 
 mean over mice; $p$: one-sample $t$-test across mice; $\rho$: median decoder--target correlation
 across sessions. All decoders in this table were re-run with a shared set of synthetic shifts,
 so every estimate differs slightly from the main analysis, which used other random shifts (main
-analysis: whole-session decoder $z=0.53$, $p=8\times10^{-5}$; fully cross-fitted $z=0.32$, $p=0.014$).
+analysis: whole-session decoder $z=0.53$, $p=8\times10^{-5}$; cross-fitted $z=0.32$, $p=0.014$).
 \begin{table}[h]
 \centering\small
 \begin{tabular}{lcccrrr}

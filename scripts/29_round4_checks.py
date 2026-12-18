@@ -10,7 +10,9 @@
   A2. The same ideal observers analysed with the mouse pipeline: IBL-like sessions (90 unbiased
      trials, then 0.2/0.8 blocks of 20-100 trials), the win+lose model fitted on the biased
      trials (prior weight w_r) and the lapse-corrected logit sensitivity of
-     scripts/26_sensitivity_logit.py; five seeds per condition.
+     scripts/26_sensitivity_logit.py; five seeds per condition. Points are written to
+     ideal_observer_points.csv (mice: mouse_scaling_points.csv) for fig. S3.
+  A3. Mouse slope (bootstrap over mice) against each observer slope: difference and p value.
 
     python scripts/29_round4_checks.py --out results/step14/round4 [--sections AB]
     (section C needs iblatlas; without it the previous section C is kept from the output file)
@@ -104,12 +106,14 @@ def ideal_pipeline(seeds=range(5)):
     conds = {f"sensory_noise_only_beta_{b}": [(s, 50.0 if b == "inf" else b) for s in sigs]
              for b in (0.5, 1.0, 2.0, "inf")}
     conds["decision_noise_only_sigma_0.15"] = [(0.15, b) for b in (0.4, 0.7, 1.0, 1.5, 2.5)]
-    out = {}
+    out, pts = {}, []
     for name, grid in conds.items():
         sl_w, sl_t, wr = [], [], []
         for seed in seeds:
             rng = np.random.default_rng(1000 + seed)
             v = np.array([observer_pipeline(sg, b, rng, s26) for sg, b in grid])
+            pts += [{"condition": name, "seed": seed, "sigma": sg, "kappa": b, "s_logit": s, "w_r": w,
+                     "w_true_prior": wt} for (sg, b), (s, w, wt) in zip(grid, v, strict=True)]
             sl_w.append(np.polyfit(np.log(v[:, 0]), np.log(v[:, 1]), 1)[0])
             sl_t.append(np.polyfit(np.log(v[:, 0]), np.log(v[:, 2]), 1)[0])
             wr.append(np.median(v[:, 1]))
@@ -117,8 +121,27 @@ def ideal_pipeline(seeds=range(5)):
                                    "range": [round(float(min(sl_w)), 3), round(float(max(sl_w)), 3)]},
                      "slope_true_prior_coefficient": {"mean": round(float(np.mean(sl_t)), 3),
                                                       "range": [round(float(min(sl_t)), 3), round(float(max(sl_t)), 3)]},
-                     "median_w_r": round(float(np.mean(wr)), 2), "seeds": len(sl_w)}
-    return out
+                     "median_w_r": round(float(np.mean(wr)), 2), "seeds": len(sl_w),
+                     "slopes_by_seed": [round(float(x), 4) for x in sl_w]}
+    return out, pd.DataFrame(pts)
+
+
+def compare_slopes(mouse_x, mouse_y, ideal, n_boot=10000, seed=3):
+    """Mouse log-log slope (bootstrap over mice) against each observer's slope (mean over seeds):
+    difference, bootstrap 95% CI of the difference and a two-sided bootstrap p value."""
+    lx, ly = np.log(np.asarray(mouse_x)), np.log(np.asarray(mouse_y))
+    rng = np.random.default_rng(seed)
+    idx = rng.integers(0, len(lx), (n_boot, len(lx)))
+    bs = np.array([np.polyfit(lx[i], ly[i], 1)[0] for i in idx])
+    b0 = float(np.polyfit(lx, ly, 1)[0])
+    res = {"mouse_slope": round(b0, 3), "mouse_bootstrap_ci": [round(float(q), 3) for q in np.percentile(bs, [2.5, 97.5])]}
+    for name, v in ideal.items():
+        d = bs - v["slope_w_r"]["mean"]
+        p = 2 * min((d >= 0).mean(), (d <= 0).mean())
+        res[name] = {"difference": round(b0 - v["slope_w_r"]["mean"], 3),
+                     "ci": [round(float(q), 3) for q in np.percentile(d, [2.5, 97.5])],
+                     "p_bootstrap": round(float(max(p, 1 / n_boot)), 4)}
+    return res
 
 
 def main():
@@ -163,8 +186,13 @@ def main():
     s_, w_ = map(np.array, zip(*sw, strict=True))
     sim["decision_noise_only_sigma_0.15"] = {"slope": round(float(np.polyfit(np.log(s_), np.log(w_), 1)[0]), 3)}
     R["A_ideal_observer"] = sim  # coefficient on the true block prior, contrast-coefficient sensitivity
-    R["A2_ideal_observer_mouse_pipeline"] = ideal_pipeline() if "A" in args.sections \
-        else prev.get("A2_ideal_observer_mouse_pipeline")
+    A.rename(columns={"w": "w_r"}).to_csv(out / "mouse_scaling_points.csv")
+    if "A" in args.sections:
+        R["A2_ideal_observer_mouse_pipeline"], P = ideal_pipeline()
+        P.to_csv(out / "ideal_observer_points.csv", index=False)
+    else:
+        R["A2_ideal_observer_mouse_pipeline"] = prev.get("A2_ideal_observer_mouse_pipeline")
+    R["A3_mouse_vs_ideal_slopes"] = compare_slopes(A.s_logit, A.w, R["A2_ideal_observer_mouse_pipeline"])
 
     # B. reliability with logit sensitivity as covariate
     spec = importlib.util.spec_from_file_location("s15", ROOT / "scripts/15_summarize_revision.py")
@@ -225,7 +253,7 @@ def main():
     if "C" not in args.sections or BrainRegions is None:
         R["C_midbrain_nuclei"] = prev.get("C_midbrain_nuclei")
         prev_f.write_text(json.dumps(R, indent=2, default=str))
-        print(json.dumps({k: R[k] for k in ("A_mice", "A2_ideal_observer_mouse_pipeline")}, indent=1))
+        print(json.dumps({k: R[k] for k in ("A_mice", "A2_ideal_observer_mouse_pipeline", "A3_mouse_vs_ideal_slopes")}, indent=1))
         return
     br = BrainRegions()
     M = pd.read_csv(ROOT / "results/step13/neural_metrics.csv")

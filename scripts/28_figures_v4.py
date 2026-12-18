@@ -5,6 +5,8 @@
   Fig 5  coupling with the saturated base after removing movements from the neurons
          (synthetic null), Cosmos divisions under the same test, and the decomposition of
          the negative coupling in poorly decoded sessions (step 14)
+  Fig S3 prior weight against logit sensitivity in mice and in ideal observers analysed with
+         the mouse pipeline (scripts/29_round4_checks.py)
 
     python scripts/28_figures_v4.py --out figures
 """
@@ -166,12 +168,91 @@ def fig5(root, out, wt):
     save(fig, out, "fig5_coupling_misspecification")
 
 
+def figS3(root, out):
+    """Prior weight against logit sensitivity: mice and ideal observers analysed with the same
+    pipeline (scripts/29_round4_checks.py, sections A2 and A3)."""
+    d = root / "results/step14/round4"
+    M = pd.read_csv(d / "mouse_scaling_points.csv")
+    P = pd.read_csv(d / "ideal_observer_points.csv")
+    R = jload(d / "summary_round4.json")
+    A2, A3 = R["A2_ideal_observer_mouse_pipeline"], R["A3_mouse_vs_ideal_slopes"]
+    conds = [("sensory_noise_only_beta_0.5", "sensory noise, κ = 0.5", C[0]),
+             ("sensory_noise_only_beta_1.0", "sensory noise, κ = 1", C[1]),
+             ("sensory_noise_only_beta_2.0", "sensory noise, κ = 2", C[2]),
+             ("sensory_noise_only_beta_inf", "sensory noise, κ = 50", C[6]),
+             ("decision_noise_only_sigma_0.15", "decision noise only", C[7])]
+    fig, ax = plt.subplots(1, 3, figsize=(7.2, 3.1))
+    from matplotlib.ticker import FixedLocator, NullFormatter, ScalarFormatter
+
+    def logaxes(a, xt, yt):
+        a.set(xscale="log", yscale="log")
+        for axis, tk in ((a.xaxis, xt), (a.yaxis, yt)):
+            axis.set_major_locator(FixedLocator(tk))
+            axis.set_major_formatter(ScalarFormatter())
+            axis.set_minor_formatter(NullFormatter())
+    lx, ly = np.log(M.s_logit.to_numpy()), np.log(M.w_r.to_numpy())
+    b, a = np.polyfit(lx, ly, 1)
+    rng = np.random.default_rng(3)
+    gx = np.linspace(lx.min(), lx.max(), 50)
+    bs = []
+    for _ in range(2000):
+        i = rng.integers(0, len(lx), len(lx))
+        bb, aa = np.polyfit(lx[i], ly[i], 1)
+        bs.append(aa + bb * gx)
+    lo, hi = np.percentile(bs, [2.5, 97.5], axis=0)
+    ax[0].scatter(np.exp(lx), np.exp(ly), s=7, color=INK2, alpha=0.5, lw=0)
+    ax[0].fill_between(np.exp(gx), np.exp(lo), np.exp(hi), color=C[0], alpha=0.25, lw=0)
+    ax[0].plot(np.exp(gx), np.exp(a + b * gx), color=C[0], lw=1.5)
+    logaxes(ax[0], [0.1, 0.3, 1, 3], [0.5, 1, 2])
+    ax[0].set(xlabel="logit sensitivity", ylabel="prior weight $w_r$", title=f"Mice (n = {len(M)})")
+    ax[0].text(0.97, 0.94, f"slope {b:.2f}", transform=ax[0].transAxes, ha="right", fontsize=7, color=C[0])
+    panel(ax[0], "A")
+    for key, lab, col in conds:
+        q = P[P.condition == key].groupby("kappa" if key.startswith("decision") else "sigma")[["s_logit", "w_r"]].mean()
+        ax[1].plot(q.s_logit, q.w_r, "o-", color=col, ms=3, lw=1.2, label=lab)
+    ax[1].plot(np.exp(gx), np.exp(a + b * gx), "--", color=INK2, lw=1, label="mice (fit)")
+    logaxes(ax[1], [0.1, 0.3, 1, 3], [0.5, 1, 2])
+    ax[1].set(xlabel="logit sensitivity", ylabel="prior weight $w_r$", title="Ideal observers")
+    fig.legend(*ax[1].get_legend_handles_labels(), loc="lower center", ncol=6, fontsize=6, frameon=False,
+               handlelength=1.5, columnspacing=1.0)
+    panel(ax[1], "B")
+    labs = ["mice"] + [lab.replace("sensory noise, ", "") for _, lab, _ in conds]
+    y = np.arange(len(labs))[::-1]
+    ci = A3["mouse_bootstrap_ci"]
+    ax[2].axvspan(ci[0], ci[1], color=INK2, alpha=0.12, lw=0)
+    ax[2].errorbar(A3["mouse_slope"], y[0], xerr=[[A3["mouse_slope"] - ci[0]], [ci[1] - A3["mouse_slope"]]],
+                   fmt="o", color=INK2, ms=4, capsize=2)
+    ax[2].plot(R["A_mice"]["cross_split_corrected"], y[0], "D", mfc="white", mec=INK2, ms=4)
+    xmax = 0.12
+    for k, (key, _, col) in enumerate(conds, start=1):
+        v = A2[key]["slope_w_r"]
+        if v["mean"] > xmax:  # off-scale: decision noise only
+            ax[2].annotate(f"{v['mean']:+.2f}", xy=(xmax, y[k]), xytext=(xmax - 0.07, y[k]), color=col,
+                           fontsize=6.5, va="center", arrowprops=dict(arrowstyle="->", color=col, lw=1))
+            continue
+        ax[2].errorbar(v["mean"], y[k], xerr=[[v["mean"] - v["range"][0]], [v["range"][1] - v["mean"]]],
+                       fmt="o", color=col, ms=4, capsize=2)
+    ax[2].axvline(0, color=AXIS, lw=0.8)
+    ax[2].set_yticks(y, labs, fontsize=6.5)
+    ax[2].set_xlim(-0.2, xmax)
+    ax[2].set_ylim(-0.6, len(labs) - 0.4)
+    ax[2].set(xlabel="log–log slope of $w_r$ on sensitivity", title="Slopes")
+    ax[2].grid(axis="y", visible=False)
+    panel(ax[2], "C")
+    fig.tight_layout(rect=(0, 0.08, 1, 1))
+    save(fig, out, "figS3_ideal_observer")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="figures")
+    ap.add_argument("--only", default="", help="build a single figure, e.g. figS3")
     args = ap.parse_args()
     root, out = HERE.parent, Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
+    if args.only == "figS3":
+        figS3(root, out)
+        return
     meta, wt, F, CV, REC = f13.load(root)
     f24.fig1(root, out, meta, wt, F, CV, REC)
     f20.fig2(root, out, wt, F)
@@ -182,6 +263,7 @@ def main():
     R13 = pd.read_csv(root / "results/step13/winlose_recovery/recovery.csv")
     f13.supp(root, out, pd.concat([REC[REC.gen != "win+lose"], R13], ignore_index=True))
     f24.figS2(root, out, meta)
+    figS3(root, out)
     print("saved:", sorted(p.name for p in out.glob("*.png")))
 
 

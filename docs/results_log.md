@@ -888,3 +888,26 @@ Every comment was checked against the code and the result files; valid points we
   (text "about -0.42" unchanged; w_r half reliability 0.715 instead of 0.694 from 220 mice).
 - (d2) Reliability of w_r after regressing out perseveration together with all covariates: 0.75
   (was reported as 0.76 without perseveration). Fig. 3D third bar and text updated.
+
+## Statistical-review fixes (2026-12-18)
+
+- Mouse slope against each ideal observer (`scripts/29_round4_checks.py`, new section A3; 10,000
+  bootstrap samples over mice): mouse -0.113 [-0.158, -0.063]. Difference from kappa = 1 (prior weights
+  matched to the mice) -0.144 [-0.189, -0.094], p < 1e-3; from kappa = 2 -0.106, p < 1e-3; from the
+  near-deterministic observer (kappa = 50, median w_r 2.43) -0.039 [-0.084, 0.011], p = 0.12. The claim
+  is now "steeper than ideal observers with matched prior weights"; "beyond what Bayesian reweighting
+  predicts" removed from the abstract. "Noiseless" renamed "near-deterministic (kappa = 50)".
+- New fig. S3 (`scripts/28_figures_v4.py --only figS3`): mice, ideal observers through the mouse
+  pipeline, and slope comparison. Points saved to `results/step14/round4/{mouse_scaling_points,
+  ideal_observer_points}.csv`. Section A2 values reproduced exactly.
+- Cross-fitting wording: the learning rate of the training target is fitted without the test fold,
+  but the history traces keep the session's full temporal sequence, so training trials just after a
+  test fold carry a decaying trace of that fold's choices. "Fully cross-fitted" changed to
+  "cross-fitted"; Results, Methods, Limitations and Table S4 updated.
+- First-half selection: the decoding target used for selection has its learning rate fitted on the
+  whole session. "Independent" / "cross-validated" selection renamed "first-half selection";
+  stated in Methods and Limitations.
+- Selection fractions (`scripts/37_step16_summary.py`, section B) now use the 433 sessions where all
+  nulls could be tested: matched 22.2%, permutation 21.9%, model-based 27.3% (was 20.3/20.1/27.5% of 473).
+- Results: "in a quarter of the sessions" -> "in 29% of the sessions" (Table S6). Fig. 3D caption:
+  150 mice; 149 with all covariates.

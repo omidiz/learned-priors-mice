@@ -13,7 +13,7 @@ Main findings:
   individual trait (split-half reliability 0.76–0.87), distinct from outcome-blind perseveration, independent of
   laboratory, and expressed, slightly more weakly, even on unbiased trials without blocks.
 - Prior weight is inversely associated with sensory sensitivity in logit space (ρ = −0.35; cross-split −0.33),
-  in the Bayesian direction but more steeply than ideal observers that differ only in sensory noise; most of its
+  in the Bayesian direction but more steeply than ideal observers with matched prior weights that differ only in sensory noise; most of its
   variance is independent of sensitivity.
 - Model-based (pseudo-session) null distributions lack the slow structure of real priors and inflate brain-wide decoding.
   Under a calibrated null with uninstructed movements removed, only midbrain decoding survives correction.

@@ -155,26 +155,31 @@ We next asked whether the size of this relation matches Bayesian reweighting. We
 observers in IBL-like sessions that differed only in sensory noise (with the true block prior)
 or only in decision noise, and analysed their choices exactly as the mice's: prior weight $w_r$
 from the \emph{win+lose} model and lapse-corrected logit sensitivity (Materials and Methods). Across mice, the
-log--log slope of prior weight on logit sensitivity was $-0.11$ (95\% CI $[-0.16, -0.06]$;
-cross-split and reliability-corrected: $-0.16$). Ideal observers differing only in sensory noise
-gave much shallower slopes. With the decision noise that reproduced the mice's prior weights
-(median $w_r$ 1.22 versus 1.32 in the mice), the slope was $+0.03$, and even with noiseless
-decisions it was only $-0.07$ (range over five simulations $-0.08$ to $-0.07$). In logit units an ideal observer adds
+log--log slope of prior weight on logit sensitivity was $-0.11$ (bootstrap 95\% CI $[-0.16, -0.06]$;
+cross-split and reliability-corrected: $-0.16$; fig.~S3A). Ideal observers differing only in sensory
+noise gave shallower slopes (fig.~S3, B and C). With the decision noise that reproduced the mice's
+prior weights ($\kappa=1$; median $w_r$ 1.22 versus 1.32 in the mice), the slope was $+0.03$,
+clearly shallower than in the mice (difference $-0.14$, 95\% CI $[-0.19, -0.09]$,
+$p<10^{-3}$). Only near-deterministic observers ($\kappa=50$) came close ($-0.07$, range over
+five simulations $-0.08$ to $-0.07$) and could not be distinguished from the mice (difference
+$-0.04$, 95\% CI $[-0.08, 0.01]$, $p=0.12$), although their prior weights were nearly twice
+those of the mice (median 2.43). In logit units an ideal observer adds
 its prior to the sensory evidence, so its prior coefficient depends only weakly on sensory noise
 ($-0.02$ to $-0.26$ with the true prior as regressor), and the rewarded-choice trace, which
 follows the blocks less closely when perception is noisy, flattens this further. Observers
 differing only in decision noise produced a strongly positive slope ($+1.05$), because more
 decision noise shrinks both sensitivity and prior weight. The relation therefore has the sign
-predicted by Bayesian reweighting but is steeper than sensory noise alone would produce, and it
-is inconsistent with an account based on decision noise or inattention.
+predicted by Bayesian reweighting and is steeper than in ideal observers whose prior weights match
+the mice's. Its size does not exclude near-deterministic Bayesian observers, but it is
+inconsistent with an account based on decision noise or inattention.
 
 Nevertheless, sensitivity accounted for only a minority of the individual differences in prior
 weight. The squared rank correlation was about 0.12 (0.18 after reliability correction), so
 most of the between-mouse variation in the ranks of prior weight was unrelated to sensory
 precision. An ideal observer with a
 shared prior belief would produce a far narrower range of prior weights than the mice showed.
-Prior reliance therefore has a component associated with sensory sensitivity, stronger than
-Bayesian reweighting alone predicts, superimposed on a largely independent individual trait.
+Prior reliance therefore has a component associated with sensory sensitivity, steeper than in
+ideal observers with matched prior weights, superimposed on a largely independent individual trait.
 
 \subsection{Pre-stimulus prior signals: calibrated nulls and movements}
 We next examined the neural correlates of the prior in the IBL brain-wide map
@@ -196,7 +201,7 @@ harder to decode by chance, which makes the test liberal. By contrast, the actua
 of other mice's sessions matched the temporal structure of the true priors (0.428 versus 0.413,
 $p=0.33$). A direct test confirmed this. When other sessions' priors, which are unrelated to a
 session's neurons, were tested as decoding targets, the model-based null declared 8.4\% of them
-decodable at $p<0.05$ (more than 10\% in a quarter of the sessions), whereas the permutation
+decodable at $p<0.05$ (more than 10\% in 29\% of the sessions), whereas the permutation
 null declared 5.5\% of the simulated priors decodable (whole sessions; Supplementary Text~S2,
 table~S6).
 
@@ -224,8 +229,9 @@ pretectal nucleus ($z=0.40$, $p=0.016$, 39 mice) and the substantia nigra pars r
 \subsection{The neural prior predicts choices, but not separably from movements}
 If the decoded prior reflects the mouse's internal state, its trial-by-trial fluctuations should
 predict the upcoming choice beyond what the behavioural model already captures. We tested this
-with a decoder that was fully cross-fitted, so that no prior, choice or outcome of the test trials
-entered its training (Materials and Methods; the label-free movement regression was fitted on whole sessions), against a base model containing the fitted behavioural prior, the recent
+with a cross-fitted decoder: its parameters and the learning rate of its training target were
+estimated without the test trials, while the history traces kept the session's original
+temporal sequence and the label-free movement regression was fitted on whole sessions (Materials and Methods), against a base model containing the fitted behavioural prior, the recent
 history of choices, outcomes and stimuli, slow drift and pre-stimulus movements. Because any
 signal correlated with the prior would predict choices if the behavioural model were imperfect,
 we compared the neural decoder with synthetic decoders that had the same correlation with the

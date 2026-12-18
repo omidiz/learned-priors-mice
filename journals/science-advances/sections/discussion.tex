@@ -8,7 +8,8 @@ individual trait. It is reliable across sessions and laboratories, distinct from
 perseveration, and expressed even when there are no blocks to learn.
 
 Second, prior weight is inversely associated with sensory sensitivity, in the direction expected
-from Bayesian reweighting by sensory noise but more steeply than ideal observers predict. Most
+from Bayesian reweighting by sensory noise but more steeply than ideal observers with matched
+prior weights predict. Most
 of its variation, however, is unrelated to sensitivity.
 
 Third, once decoding is tested against a temporally calibrated null and controlled for
@@ -18,7 +19,8 @@ could not be separated from pre-stimulus movements or localised to a division.
 
 Together, these findings suggest a simple picture: mice use a history heuristic, relying on the
 choices that were recently rewarded, and the weight a mouse gives this heuristic is inversely
-associated with its sensory precision, more strongly than Bayesian reweighting alone predicts. We discuss these findings in turn, together with the
+associated with its sensory precision, more steeply than in ideal observers with the same prior
+weight. We discuss these findings in turn, together with the
 methodological pitfalls we encountered.
 
 \subsection*{Prior weight as an individual trait}
@@ -86,11 +88,13 @@ only weakly on sensitivity, far from the simple inverse proportionality (a slope
 one might naively expect. Measured as in the mice, through the weight of the rewarded-choice
 trace, this weak dependence almost vanishes.
 
-The mouse slope was steeper than that of any of these ideal observers with realistic decision
-noise, and differences in decision noise alone would have produced a positive relation, because
-noisier decisions shrink both the sensitivity and the prior weight estimated in logit units.
-Mice with lower sensitivity therefore relied on the history-based prior more than an ideal
-observer with the same prior would. They may, for example, believe the blocks to be more
+The mouse slope was steeper than that of ideal observers whose decision noise reproduced the
+mice's prior weights. Only near-deterministic observers, whose prior weights were about twice
+those of the mice, came within its confidence interval, so the data do not exclude Bayesian
+reweighting as such. Differences in decision noise alone would have produced a positive
+relation, because noisier decisions shrink both the sensitivity and the prior weight estimated
+in logit units. Mice with lower sensitivity therefore relied on the history-based prior more
+than an ideal observer with the same prior and a similar overall prior weight would. They may, for example, believe the blocks to be more
 extreme or more stable, or give past rewards more weight, when their own perception is less
 reliable.
 
@@ -179,12 +183,16 @@ This is a secondary analysis of public data, with the following limitations.
   \item The primary selection of prior-decodable sessions for the coupling analyses used the
         model-based null, which we showed to be liberal. Selection with calibrated nulls, on
         the whole session or on its first half, gave the same coupling before movement removal
-        but not after it.
+        but not after it. First-half selection is not fully independent of the second half,
+        because the learning rate of the decoding target was fitted on the whole session.
   \item For the decoding maps, the learning rate of the decoding target was fitted on the whole
         session, and the ridge penalty was not selected in a nested loop. Both apply equally to
         the null samples, but absolute decoding $R^2$ values are slightly optimistic. The
-        coupling analyses used a fully cross-fitted decoder; only the label-free movement
-        regression was fitted on whole sessions.
+        coupling analyses used a cross-fitted decoder, but its history-trace targets kept the
+        session's temporal sequence, so training trials just after a test fold carried a
+        decaying trace of that fold's choices, and the label-free movement regression was fitted
+        on whole sessions. We expect both effects to be small, but the coupling estimates are not
+        strictly independent of the test trials.
   \item Movement control was linear and limited to six features. Pose tracking
         \citep{mathis2018deeplabcut} could capture finer movements.
   \item Two laboratories contributed most of the sessions missing from the public release.
@@ -195,8 +203,8 @@ This is a secondary analysis of public data, with the following limitations.
 \subsection*{Conclusion}
 Mice rely on a simple history-based prior, built from their recently rewarded choices and
 applied even when the environment has no blocks, and they differ stably and continuously in how
-strongly they rely on it. This reliance is inversely associated with sensory precision, more strongly than Bayesian
-reweighting alone predicts; most of it is an independent individual trait. In the brain, pre-stimulus prior information survives calibrated
+strongly they rely on it. This reliance is inversely associated with sensory precision, more steeply than in ideal
+observers with matched prior weights; most of it is an independent individual trait. In the brain, pre-stimulus prior information survives calibrated
 nulls and movement control only in the midbrain, and only narrowly, a regional result that warrants
 confirmation. The decoded prior predicts choices beyond behaviour, but not separably from
 movements. These results provide a calibrated basis for studying individual

@@ -89,10 +89,15 @@ def main():
     for tag in ("", "_h1"):
         lab = "whole_session" if tag == "" else "first_half"
         sel = {k: N[f"p_{k}{tag}"] <= 0.05 for k in ("pseudo", "perm", "matched")}
-        B[lab] = {f"frac_{k}": round(float(v.mean()), 3) for k, v in sel.items()}
-        B[lab]["frac_pseudo_and_perm"] = round(float((sel["pseudo"] & sel["perm"]).mean()), 3)
-        B[lab]["frac_pseudo_and_matched"] = round(float((sel["pseudo"] & sel["matched"]).mean()), 3)
-        B[lab]["frac_all_three"] = round(float((sel["pseudo"] & sel["perm"] & sel["matched"]).mean()), 3)
+        # fractions over the sessions where every null could be tested (enough donor sessions);
+        # sessions without donors have no permutation or matched-donor p value
+        ok = N[[f"p_{k}{tag}" for k in ("pseudo", "perm", "matched")]].notna().all(axis=1)
+        B[lab] = {f"frac_{k}": round(float(v[ok].mean()), 3) for k, v in sel.items()}
+        B[lab]["n_sessions_valid"] = int(ok.sum())
+        B[lab]["frac_pseudo_all_sessions"] = round(float(sel["pseudo"].mean()), 3)
+        B[lab]["frac_pseudo_and_perm"] = round(float((sel["pseudo"] & sel["perm"])[ok].mean()), 3)
+        B[lab]["frac_pseudo_and_matched"] = round(float((sel["pseudo"] & sel["matched"])[ok].mean()), 3)
+        B[lab]["frac_all_three"] = round(float((sel["pseudo"] & sel["perm"] & sel["matched"])[ok].mean()), 3)
         B[lab]["mice_any_session_pseudo"] = int(N[sel["pseudo"]].subject.nunique())
         B[lab]["mice_any_session_matched"] = int(N[sel["matched"]].subject.nunique())
     B["agreement_with_step13"] = {

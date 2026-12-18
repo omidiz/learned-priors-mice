@@ -9,7 +9,7 @@ journal-specific change is made here only.
 |---|---|
 | `main.tex` | Main text: title page, 149-word abstract, Introduction, Results, Discussion, Materials and Methods, figures, References and Notes, Acknowledgments, Supplementary Materials list |
 | `sections/`, `tables/` | Copies of the sections and tables from `paper/`, edited for this journal |
-| `supplement.tex` | Supplementary Materials (Text S1 to S3, figs. S1 and S2, tables S1 to S6); cites the main reference list |
+| `supplement.tex` | Supplementary Materials (Text S1 to S3, figs. S1 to S3, tables S1 to S6); cites the main reference list |
 | `refs.bib`, `sciadv.bst` | References and a numbered bibliography style in the journal format (all authors, full journal names, bold volume) |
 | `cover_letter.tex` | Cover letter to the editors |
 | `build.sh` | Builds all PDFs and the combined review PDF |

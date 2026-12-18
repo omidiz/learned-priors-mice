@@ -47,7 +47,7 @@ Neural: probes extracted & 482 & 148 & 722 of 723 probes; 78,193 good units \\
 \quad meeting decoding criteria & 473 & 145 & $\geq250$ trials, $\geq5$ units; all neural analyses \\
 \quad prior-decodable (model null) & 130 & 77 & $p<0.05$; coupling analyses \\
 \quad prior-decodable (permutation null) & 94 & 62 & $p<0.05$; robustness check \\
-\quad cross-validated selection & 53 & 41 & $z>1.645$ on the first half (one-sided) \\
+\quad first-half selection & 53 & 41 & $z>1.645$ on the first half (one-sided) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -170,12 +170,14 @@ contrasts drawn from the IBL set. Each observer received a noisy measurement
 $x\sim\mathcal N(c,\sigma_s^2)$ and computed the posterior log-odds of the stimulus side from
 the true block prior and a likelihood marginalised over contrast magnitudes. It then chose via a
 softmax with inverse temperature $\kappa$. Observers differed either only in $\sigma_s$
-(0.05--0.35, at fixed $\kappa\in\{0.5,1,2\}$ or deterministic choice) or only in $\kappa$
+(0.05--0.35, at fixed $\kappa\in\{0.5,1,2\}$ or near-deterministic choice with $\kappa=50$) or only in $\kappa$
 (0.4--2.5, at $\sigma_s=0.15$). Their choices were analysed exactly as the mice's: $w_r$ from
 the \emph{win+lose} model fitted on the biased trials, and the lapse-corrected logit
 sensitivity defined above. We report the log--log slope of $w_r$ on logit sensitivity (mean
 over five simulations per condition) and, for comparison, the slope obtained with the
-coefficient on the true block prior in place of $w_r$.
+coefficient on the true block prior in place of $w_r$. The mouse slope was compared with each
+observer's slope by resampling mice with replacement (10,000 bootstrap samples), which gave a
+95\% confidence interval and a two-sided $p$ value for the difference.
 
 \subsection{Neural data and movement features}
 We used all Neuropixels sessions of the IBL brain-wide map \citep{ibl2025brainwide}, all from
@@ -207,13 +209,15 @@ the whole session, and $\lambda$ was not selected in a nested loop. Both make ab
 values slightly optimistic. Every null sample was processed in exactly the same way, so the
 comparison with the nulls is matched.
 
-For the coupling analyses below, the decoder was fully cross-fitted: for each test fold, the
+For the coupling analyses below, the decoder was cross-fitted: for each test fold, the
 training target was the choice trace with a learning rate fitted without that fold, units were
 standardised with training-fold statistics, and $\lambda$ was chosen by inner cross-validation
 (leave one training fold out) over the training folds only. The decoded target and all
 behavioural regressors of the coupling model were likewise computed with parameters fitted
-without the test fold. The only step fitted on whole sessions was the removal of movement-related
-variance (below), which uses no behavioural labels. For comparison, we also report a decoder that scaled units with whole-session
+without the test fold. The history traces themselves were computed over the session's full,
+ordered choice sequence, so the training targets of trials just after a test fold retained a
+decaying contribution of that fold's choices and outcomes. The removal of movement-related
+variance (below), which uses no behavioural labels, was fitted on whole sessions. For comparison, we also report a decoder that scaled units with whole-session
 statistics, chose $\lambda$ over all folds and trained every fold on the target fitted on the
 whole session, together with a decomposition of the difference (Table~S4).
 
@@ -284,12 +288,14 @@ varies around $\rho$. We therefore recomputed the synthetic decoders for all pri
 sessions (all units), recorded their realised correlations, and adjusted each session's null to
 zero deviation by a linear regression of $W_{\text{syn}}$ on the deviation.
 
-For cross-validated selection, sessions were selected on the decoding $z$ of all units in the
+For first-half selection, sessions were selected on the decoding $z$ of all units in the
 first half of the session, relative to the model-based null ($z>1.645$, a one-sided
 criterion), and coupling was evaluated on the second half, for all units and for each Cosmos
 division. In a further analysis, selection on the first half used the permutation, the
 matched-donor or both nulls, and second-half coupling was tested against the synthetic null
-computed on the second-half trials.
+computed on the second-half trials. The decoding target used for this selection had its
+learning rate fitted on the whole session, so the selection is not fully independent of the
+second half.
 
 For fold diagnostics we recorded, for each fold, the test and training correlations between
 decoder and target, the cosine similarity of the fold's decoder weights with those of the other
