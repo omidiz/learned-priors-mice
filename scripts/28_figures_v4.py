@@ -110,7 +110,7 @@ def fig5(root, out, wt):
              ("z_sat_vs_syn", A[dec], "saturated\n− synthetic"),
              ("z_sat_vs_syn_moveres", A[dec], "+ moves\nremoved"),
              ("wald_zero_sat_moveres", A[dec], "+ 0%\ncontrast"),
-             ("wald_sat_h2_moveres", A[sel], "+ CV\nselection")]
+             ("wald_sat_h2_moveres", A[sel], "+ first-half\nselection")]
     for i, (c, g, lab) in enumerate(items):
         mm, p = mouse_mean_test(g, c)
         e = 1.96 * mm.std() / np.sqrt(len(mm))
@@ -246,12 +246,15 @@ def figS3(root, out):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="figures")
-    ap.add_argument("--only", default="", help="build a single figure, e.g. figS3")
+    ap.add_argument("--only", default="", help="build a single figure: fig5 or figS3")
     args = ap.parse_args()
     root, out = HERE.parent, Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     if args.only == "figS3":
         figS3(root, out)
+        return
+    if args.only == "fig5":
+        fig5(root, out, f13.load(root)[1])
         return
     meta, wt, F, CV, REC = f13.load(root)
     f24.fig1(root, out, meta, wt, F, CV, REC)

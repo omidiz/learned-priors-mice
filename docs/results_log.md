@@ -911,3 +911,7 @@ Every comment was checked against the code and the result files; valid points we
   nulls could be tested: matched 22.2%, permutation 21.9%, model-based 27.3% (was 20.3/20.1/27.5% of 473).
 - Results: "in a quarter of the sessions" -> "in 29% of the sessions" (Table S6). Fig. 3D caption:
   150 mice; 149 with all covariates.
+- Reproducibility paragraph lists the 10,000 bootstrap resamples for the mouse versus ideal-observer
+  slope comparisons. Fig. 5B label "+ CV selection" renamed "+ first-half selection"
+  (`scripts/28_figures_v4.py --only fig5`). Science Advances cover letter: "with a temporally
+  calibrated null and movement control, only midbrain decoding survives correction".
