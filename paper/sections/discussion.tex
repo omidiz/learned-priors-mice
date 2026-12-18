@@ -25,10 +25,11 @@ methodological pitfalls we encountered.
 \subsection*{Prior weight as an individual trait}
 Rodent decision-making studies increasingly model behaviour at the level of individual animals,
 for example with time-varying psychometric weights or hidden strategy states
-\citep{roy2021extracting,ashwood2022mice}. Whether model parameters reflect stable traits,
+\citep{roy2021extracting,ashwood2022mice,le2023mixtures}. Whether model parameters reflect stable traits,
 however, depends on their reliability, which is rarely measured. In human cognitive tasks,
 robust group-level effects often show poor test--retest reliability
-\citep{hedge2018reliability}.
+\citep{hedge2018reliability}, a problem that is now widely recognised in computational studies
+of individual differences \citep{zorowitz2023improving,karvelis2023individual}.
 
 Here, the prior weight showed high split-half reliability. This reliability held when each
 laboratory was left out, when unbiased-trial perseveration and behavioural covariates were
@@ -93,15 +94,14 @@ weight (raw and reliability-corrected).
 The remainder may reflect individual beliefs about the statistics of the environment, such as
 the expected volatility of the blocks or the reliability of past outcomes. It may also reflect
 learned strategies that weight choice history and reward \citep{urai2019choice,lak2020dopaminergic,
-akrami2018posterior}. Our models cannot distinguish these possibilities, but they establish that
-prior reliance combines a component that tracks sensory noise with a substantial component that
-does not.
+akrami2018posterior}. Our models cannot distinguish these possibilities, but they show that prior
+reliance has a component associated with sensory sensitivity and a larger component that is not.
 
 \subsection*{Calibrating brain-wide decoding of slow variables}
 Slowly varying variables are easy to decode by chance. Spurious correlations between neural
 activity and any autocorrelated latent variable are a known pitfall, for example for value
 signals in the striatum \citep{elber2018striatal} and more generally \citep{harris2020nonsense}.
-Pseudo-session nulls simulated from a fitted behavioural model address this problem
+Model-based (pseudo-session) nulls, simulated from a fitted behavioural model, address this problem
 \citep{findling2025brainwide}. We found, however, that the simulated priors contained less
 low-frequency power than the animals' actual priors, which makes the null liberal. A
 session-permutation null built from other animals' actual priors matched the true temporal
@@ -111,7 +111,7 @@ sessions; on half sessions it was liberal too (Table~S6), so selections based on
 should be read with caution.
 
 Together with linear removal of movement-related variance
-\citep{musall2019single,stringer2019spontaneous}, this calibration reduced the regional map from
+\citep{musall2019single,stringer2019spontaneous,hasnain2025separating}, this calibration reduced the regional map from
 all ten divisions to a single one, the midbrain. This does not show that prior information is
 absent elsewhere. Our tests have limited power per division, and linear movement removal may
 also remove prior-related variance that is expressed through movement. It does indicate that the

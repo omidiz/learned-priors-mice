@@ -853,3 +853,14 @@ Every comment was checked against the code and the result files; valid points we
 ## ORCIDs of the corresponding authors (2026-12-17)
 
 - Title pages and README: ORCID 0000-0002-4184-5670 (MRF) and 0000-0003-1612-4473 (YSH).
+
+## Writing checklist fixes (2026-12-18)
+
+- Introduction: explicit novelty sentence before the summary of findings.
+- Seven recent references added (2023-2025), each checked against Crossref: Zorowitz & Niv 2023,
+  Karvelis et al. 2023, Le et al. 2023, Gupta et al. 2024, Syeda et al. 2024, Hasnain et al. 2025,
+  IBL 2025 (reproducibility). Cited in the Introduction, Discussion and Methods (45 references).
+- Discussion: "they establish that prior reliance combines a component that tracks sensory noise"
+  softened to association wording.
+- One name for the pseudo-session null: "model-based (pseudo-session) null" at first mention,
+  "model-based null" afterwards (abstract, introduction, methods, discussion, Fig. 4 caption).

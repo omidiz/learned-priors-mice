@@ -8,18 +8,18 @@ their reliability is manipulated \citep{ernst2002humans,tassinari2006combining}.
 probability shifts both choices and the underlying decision process in humans and monkeys
 \citep{hanks2011elapsed,mulder2012bias,gold2007neural}. Rodents likewise use learned stimulus
 statistics and their recent history of choices and outcomes to bias perceptual decisions
-\citep{busse2011detection,akrami2018posterior,lak2020dopaminergic}.
+\citep{busse2011detection,akrami2018posterior,lak2020dopaminergic,gupta2024trial}.
 
 Individuals performing the same task, however, differ markedly in how strongly their decisions
 depend on the past \citep{frund2014quantifying,urai2019choice}. In rodents, such differences have
 been described with trial-by-trial psychometric models and with hidden strategy states fitted to
-individual animals \citep{roy2021extracting,ashwood2022mice}. In humans, atypical use of priors
+individual animals \citep{roy2021extracting,ashwood2022mice,le2023mixtures}. In humans, atypical use of priors
 has been proposed as a computational signature of autism \citep{pellicano2012when,lieder2019perceptual}.
 
 Three basic questions about these individual differences remain open. First, do they reflect
 stable traits, or session-to-session fluctuations and estimation noise? Behavioural parameters
 that produce robust group effects can be surprisingly unreliable at the level of individuals
-\citep{hedge2018reliability}, and the reliability of model parameters is rarely measured in
+\citep{hedge2018reliability,zorowitz2023improving,karvelis2023individual}, and the reliability of model parameters is rarely measured in
 animal studies. Second, are individuals distributed along a continuum, or do they fall into
 discrete strategic types? Third, are individual differences in prior use a normative
 consequence of differences in sensory precision, as Bayesian theory would predict, or an
@@ -48,13 +48,18 @@ electrophysiological datasets.
   \item \textbf{Decoding slow variables.} Slowly varying latent variables are easy to decode by
         chance \citep{elber2018striatal,harris2020nonsense}, and pre-stimulus activity is
         strongly shaped by uninstructed movements \citep{musall2019single,stringer2019spontaneous,
-        steinmetz2019distributed}. Neural maps of such variables are therefore sensitive to the
+        steinmetz2019distributed,syeda2024facemap,hasnain2025separating}. Neural maps of such variables are therefore sensitive to the
         choice of null distribution and to movement control.
   \item \textbf{Reliability ceiling.} Any correlation between neural and behavioural measures
         across individuals is bounded by the reliability of both \citep{spearman1904proof}.
 \end{itemize}
 
-Here we address these questions in 245 wild-type mice and 78,193 Neuropixels units from the IBL
+What is new here is that prior use is treated as an individual trait and tested at scale. In the
+same large cohort, we measure the reliability of prior use, relate it
+to sensory sensitivity without a mechanical dependence between the two, and ask, with calibrated
+nulls and movement control, whether and how it is expressed in brain-wide pre-stimulus activity.
+
+We address these questions in 245 wild-type mice and 78,193 Neuropixels units from the IBL
 dataset, controlling for each of these pitfalls.
 \begin{itemize}
   \item The weight that a mouse places on its history-based prior is a reliable, continuous
@@ -63,7 +68,7 @@ dataset, controlling for each of these pitfalls.
   \item The prior weight is inversely associated with sensory sensitivity in logit space, in a
         manner consistent with partial Bayesian reweighting by sensory noise. Most of its variation is
         nonetheless unrelated to sensitivity.
-  \item Model-simulated null distributions for prior decoding lack the slow structure of real
+  \item Model-based (pseudo-session) null distributions for prior decoding lack the slow structure of real
         priors. With a calibrated null and movement control, pre-stimulus prior encoding survives
         correction only in the midbrain. The decoded prior predicts choices beyond the
         behavioural model, but this coupling could not be separated from movements or

@@ -53,7 +53,7 @@ Full details of every step, including withdrawn claims: `docs/results_log.md`.
 |---|---|
 | `paper/main.tex` + `paper/sections/` | Full journal-neutral draft: Abstract, Introduction, Results, Discussion, Methods, figure captions |
 | `paper/supplement.tex` | Tables S1–S4, Supplementary Note 1, Figs S1–S2 |
-| `paper/refs.bib` | 38 references; DOIs and bibliographic data checked against Crossref |
+| `paper/refs.bib` | 45 references; DOIs and bibliographic data checked against Crossref |
 | Figures | `figures/` (built by `scripts/28_figures_v4.py`) |
 | Project report | `reports/project_report.pdf` (version 7, with the fully cross-fitted coupling analysis; figures at print size) |
 

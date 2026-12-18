@@ -176,7 +176,7 @@ the mice to estimate the log--log slope of prior weight on logit sensitivity.
 \subsection{Neural data and movement features}
 We used all Neuropixels sessions of the IBL brain-wide map \citep{ibl2025brainwide}, all from
 wild-type mice. Spike-sorted data were extracted for 722 of 723 probes (483 sessions listed;
-one single-probe session failed), giving 78,193 quality-controlled units (IBL label 1) from 482
+one single-probe session failed), giving 78,193 quality-controlled units (IBL label 1; \citealp{ibl2025reproducibility}) from 482
 sessions of 148 mice. Of these, 473 sessions from 145 mice met the decoding criteria below. Units were assigned to 269 Allen-atlas regions in the Beryl
 parcellation and to ten Cosmos divisions. Spike counts were computed in a pre-stimulus window
 from $-600$ to $-100$~ms relative to stimulus onset, as in \citet{findling2025brainwide}.
@@ -214,7 +214,7 @@ whole session, together with a decomposition of the difference (Table~S4).
 
 Significance was assessed against two null distributions:
 \begin{itemize}
-  \item a model-simulated pseudo-session null (200 samples), in which block sequences and
+  \item a model-based (pseudo-session) null (200 samples), in which block sequences and
         stimulus sides came from the IBL generator (with the session's contrast magnitudes) and
         choices were simulated from the session's fitted model
         \citep{findling2025brainwide};
@@ -224,7 +224,7 @@ Significance was assessed against two null distributions:
         such traces, were excluded from this test.
 \end{itemize}
 The decoding score was $z=(R^2-\bar R^2_{\text{null}})/\mathrm{SD}_{\text{null}}$. A session was
-called prior-decodable if its all-units $R^2$ exceeded the model-simulated null at $p<0.05$
+called prior-decodable if its all-units $R^2$ exceeded the model-based null at $p<0.05$
 (one-sided empirical $p$-value from the rank among the null samples). As a robustness check,
 sessions were also selected with the permutation null, or with both nulls, and with a
 matched-donor permutation null: the 100 traces (at most half of the eligible ones) closest to the
