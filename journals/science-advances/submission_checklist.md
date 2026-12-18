@@ -5,7 +5,7 @@
 |---|---|---|---|
 | Full title | ≤135 characters | 107 characters | ✅ |
 | Short title | ≤50 characters | "Prior reliance and sensory sensitivity in mice" (46) | ✅ (enter in the form) |
-| Abstract | ≤150 words, one paragraph | 150 words (with ρ and reliability values) | ✅ |
+| Abstract | ≤150 words, one paragraph | 148 words (space-based count; with ρ and reliability values) | ✅ |
 | Article length | ≤15,000 words | about 7,000 words of main text | ✅ |
 | Figures + tables | ≤10 combined | 6 figures + 1 table = 7 | ✅ |
 | References | ≤80, numbered | 45, numbered | ✅ |
