@@ -33,7 +33,7 @@ Project status: `docs/00_status.md`.
 | `scripts/` | Numbered analysis steps (`01`–`37`) and `push_results.py` |
 | `notebooks/` | Kaggle notebooks that run the heavy steps; `kaggle_runner_cell.py` runs any of them |
 | `results/` | Outputs of every step (`pilot01`, `step02`–`step16`, `review`, `neural`) |
-| `reports/` | Project report (`project_report.pdf`, version 7) and its build script |
+| `reports/` | Project report (`project_report.pdf`, version 8) and its build script |
 | `docs/` | Status, results log, analysis plan, Kaggle guide, figure guide, reference check |
 
 ## Analysis steps
