@@ -1,60 +1,88 @@
-% Cover letter for the Science Advances submission. Edit the date and any details before sending.
-\documentclass[11pt]{letter}
-\usepackage[letterpaper,margin=1in]{geometry}
+% Cover letter for the Science Advances submission (one page). Update the date before sending; the
+% Zenodo link is the concept DOI, which always resolves to the latest release.
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.75in,top=0.6in,bottom=0.6in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{mathptmx}
 \usepackage[scaled=0.92]{helvet}
 \usepackage{courier}
 \usepackage{microtype}
+\usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
-\signature{Marzieh Ramezani Farani and Yun Suk Huh\\
-NanoBio High-Tech Materials Research Center, Department of Biological Sciences and
-Bioengineering, Inha University, Incheon, Republic of Korea\\
-farani.marzi@inha.ac.kr; yunsuk.huh@inha.ac.kr}
-\address{}
-\date{\today}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4em}
+\pagestyle{empty}
 
 \begin{document}
-\begin{letter}{The Editors\\ \emph{Science Advances}}
-\opening{Dear Editors,}
 
-We submit our Research Article, ``Stable individual reliance on history-based priors in mice is
-inversely associated with sensory sensitivity'', by Hossein Omidi, Danial Mirzaee, Marzieh
-Ramezani Farani and Yun Suk Huh, for consideration in \emph{Science Advances}.
+The Editors, \emph{Science Advances}\hfill\today
 
-Bayesian theory predicts that observers should rely more on prior expectations when their senses
-are less reliable. Whether individual animals differ stably in how much they rely on priors, and
-whether such differences follow sensory precision, has not been tested at scale. Using the open
-data of the International Brain Laboratory (4,590 sessions from 316 mice and 78,193 neurons
-recorded in a standardised task across twelve laboratories), we show that:
-\begin{itemize}
-  \item the weight that each mouse gives to a prior built from recently rewarded choices is a
-        reliable, continuous individual trait, expressed even when there are no blocks to learn;
-  \item mice with lower sensory sensitivity rely more on this prior, in the direction predicted by
-        Bayesian theory but more steeply than ideal observers with matched prior weights analysed in the same way, whereas
-        most of the individual variation is independent of sensitivity;
-  \item brain-wide decoding of slowly varying variables such as the prior depends strongly on the
-        null distribution and on movement control: with a temporally calibrated null and movement
-        control, only midbrain decoding survives correction for multiple comparisons, and the decoded prior predicts choices but not
-        separably from uninstructed movements.
+Dear Editors,
+
+We are pleased to submit our manuscript, ``Stable individual reliance on history-based priors in
+mice is inversely associated with sensory sensitivity'', by Hossein Omidi, Danial Mirzaee,
+Marzieh Ramezani Farani and Yun Suk Huh, for consideration as a Research Article in
+\emph{Science Advances}.
+
+Perceptual decisions combine sensory evidence with expectations learned from experience, and
+Bayesian theory predicts that observers should rely more on these expectations when their senses
+are less reliable. Whether individuals differ stably in how much they rely on prior experience,
+and whether such differences follow sensory precision, has not been tested at scale. These
+questions matter for understanding individual variability in decision-making and the
+computational principles behind it.
+
+Using the open data of the International Brain Laboratory (4,590 behavioural sessions from
+316 mice and 78,193 neurons, recorded with a standardised task across twelve laboratories), we
+show that:
+\begin{itemize}[leftmargin=1.4em,itemsep=0.1em,topsep=0.1em]
+  \item reliance on recently rewarded choices is a stable, continuous individual trait (split-half
+        reliability 0.76--0.87), robust across laboratories and expressed even when the stimulus
+        probabilities contain no blocks to learn;
+  \item mice with lower sensory sensitivity rely more on this prior ($\rho=-0.35$, 207 mice). The
+        relation has the sign predicted by Bayesian reweighting but is steeper than in ideal
+        observers with matched prior weights analysed with the same pipeline, and sensitivity
+        accounts for only 12--18\% of the rank variance, so most of the individual variation is a
+        trait in its own right;
+  \item model-based (pseudo-session) null distributions lack the slow temporal structure of real
+        priors and therefore inflate the evidence for neural prior signals. With a temporally
+        calibrated null and movement control, only midbrain decoding survives correction for
+        multiple comparisons, and the decoded prior predicts upcoming choices, but not separably
+        from uninstructed movements.
 \end{itemize}
 
-We believe the work suits the broad readership of \emph{Science Advances}. It links normative
-theory of perception to stable individual differences in a large animal cohort, and it provides
-methodological lessons (sensitivity measures free of mechanical dependence on the prior,
-calibrated nulls for decoding slow variables, reliability ceilings for brain--behaviour
-correlations) that apply widely across systems and cognitive neuroscience.
+We believe that this combination of large-scale behavioural analysis, computational modelling
+with ideal observers, brain-wide electrophysiology and methodological evaluation suits the broad
+readership of \emph{Science Advances}. The results link normative theory of perception to stable
+individual differences, and the methodological lessons (sensitivity measures free of mechanical
+dependence on the prior, calibrated nulls for decoding slowly varying variables, and reliability
+ceilings for brain--behaviour correlations) apply widely across systems, computational and
+cognitive neuroscience. We state the limits of our conclusions explicitly, including where the
+data cannot separate neural prior signals from movements.
 
-This is a secondary analysis of public data; no new animal experiments were performed. The
-original experiments were approved by the institutional animal care and ethics committees of the
-International Brain Laboratory member institutions. All data are publicly available from the
-International Brain Laboratory, and all analysis code and intermediate results are openly
-available on GitHub and archived on Zenodo. The manuscript has not been published and is not under
-consideration elsewhere, and all authors have approved the submission. The authors declare no
-competing interests.
+This study is a secondary analysis of publicly available data; no new animal experiments were
+performed. The original experiments were conducted by the International Brain Laboratory and
+approved by the institutional animal care and ethics committees of its member institutions, in
+accordance with their national regulations. The data are publicly available from the
+International Brain Laboratory, and all analysis code, intermediate results and figure scripts
+are available on GitHub (\url{https://github.com/omidiz/learned-priors-mice}) and archived on
+Zenodo (\url{https://doi.org/10.5281/zenodo.25303947}).
 
-Thank you for considering our manuscript.
+The manuscript has not been published and is not under consideration elsewhere. All authors
+have approved the manuscript and agree with its submission to \emph{Science Advances}. The
+authors declare that they have no competing interests.
 
-\closing{Sincerely,}
-\end{letter}
+\vspace{0.4em}
+\begin{minipage}{\linewidth}
+Thank you for considering our manuscript. We look forward to hearing from you.\\[0.6em]
+Sincerely,\\[0.9em]
+Marzieh Ramezani Farani and Yun Suk Huh\\
+Corresponding authors, on behalf of all authors\\
+NanoBio High-Tech Materials Research Center, Department of Biological Sciences and
+Bioengineering\\
+Inha University, 100 Inha-ro, Incheon 22212, Republic of Korea\\
+Email: \href{mailto:farani.marzi@inha.ac.kr}{farani.marzi@inha.ac.kr};
+\href{mailto:yunsuk.huh@inha.ac.kr}{yunsuk.huh@inha.ac.kr}
+\end{minipage}
+
 \end{document}

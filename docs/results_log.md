@@ -920,3 +920,7 @@ Every comment was checked against the code and the result files; valid points we
   is joined with pypdf, which keeps the supplement's internal links (pdfunite dropped them). The
   journal bibliography style prints the DOI of preprints. Supplementary tables S3 to S6 each start
   on a new page with their title (both supplements).
+- Science Advances cover letter rewritten on one page: motivation paragraph, three findings with
+  effect sizes (Bayesian direction but steeper than matched ideal observers; calibrated nulls and
+  movement control; coupling not separable from movements), fit to the journal, ethics, GitHub and
+  Zenodo concept DOI, declarations, and a signature block on behalf of all authors.
