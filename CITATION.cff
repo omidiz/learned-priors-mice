@@ -8,10 +8,10 @@ authors:
     orcid: "https://orcid.org/0009-0005-1262-1263"
     affiliation: "Department of Neuroscience and Endocrinology, School of Biology, College of Science, University of Tehran, Tehran, Iran"
 license: MIT
-doi: 10.5281/zenodo.25331191
+doi: 10.5281/zenodo.25303947
 repository-code: "https://github.com/omidiz/learned-priors-mice"
-version: 1.0.2
-date-released: 2026-12-17
+version: 1.0.3
+date-released: 2026-12-18
 keywords:
   - Bayesian observer
   - individual differences
