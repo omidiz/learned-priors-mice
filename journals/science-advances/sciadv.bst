@@ -700,7 +700,10 @@ FUNCTION {article}
   "{\em " * journal * "}" *
   volume empty$ 'skip$ { " {\bf " * volume * "}" * } if$
   pages empty$ 'skip$ { ", " * pages n.dashify * } if$
-  " (" * year * ")." *
+  volume empty$ doi empty$ not and
+    { " [Preprint] (" * year * "); \doi{" * doi * "}." * }
+    { " (" * year * ")." * }
+  if$
   write$
   newline$
 }

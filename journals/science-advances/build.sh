@@ -28,7 +28,17 @@ latex supplement
 latex supplement
 latex cover_letter
 
-pdfunite main.pdf supplement.pdf combined_review.pdf
+# pypdf keeps the internal links of both files (pdfunite drops the supplement's destinations)
+python3 - <<'PY'
+import logging
+from pypdf import PdfWriter
+logging.getLogger("pypdf").setLevel(logging.ERROR)
+w = PdfWriter()
+w.append("main.pdf")
+w.append("supplement.pdf")
+w.write("combined_review.pdf")
+w.close()
+PY
 
 for f in main supplement cover_letter; do
   if grep -q "^!" "build_$f.log" || grep -q "undefined" "build_$f.log"; then

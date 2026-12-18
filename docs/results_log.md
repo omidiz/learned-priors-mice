@@ -915,3 +915,8 @@ Every comment was checked against the code and the result files; valid points we
   slope comparisons. Fig. 5B label "+ CV selection" renamed "+ first-half selection"
   (`scripts/28_figures_v4.py --only fig5`). Science Advances cover letter: "with a temporally
   calibrated null and movement control, only midbrain decoding survives correction".
+- Science Advances version: abstract gives effect sizes (split-half reliability 0.76-0.87, rho =
+  -0.35) and limits the coupling claim to decodable sessions (150 words). The combined review PDF
+  is joined with pypdf, which keeps the supplement's internal links (pdfunite dropped them). The
+  journal bibliography style prints the DOI of preprints. Supplementary tables S3 to S6 each start
+  on a new page with their title (both supplements).

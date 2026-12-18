@@ -7,6 +7,7 @@
 \usepackage{microtype}
 \usepackage{amsmath}
 \usepackage{graphicx}
+\usepackage{float}
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{xurl}
@@ -286,7 +287,7 @@ project. Leave-one-laboratory-out analyses showed that neither the reliability o
 ($w_r$: 0.80--0.85) nor its relation with logit sensory sensitivity ($\rho$ from $-0.28$ to
 $-0.38$) depended on any single laboratory.
 
-\begin{table}[h]
+\begin{table}[H]
 \centering\small
 \caption{Listed and missing sessions by laboratory.}
 \begin{tabular}{lrrrrr}
@@ -338,13 +339,14 @@ Window & Group & Measure & $n$ & $g$ & 95\% CI & $p$ & $q$ \\
 \end{longtable}
 }
 
+\clearpage
 \section*{Supplementary Table S3. Sensory sensitivity and the prior weights of every model}
 Spearman correlations between logit sensory sensitivity and each prior weight (wild-type mice):
 raw ($n=207$), partial for lapse rate and unbiased-trial perseveration ($n=150$), and cross-split
 (mean of odd-session sensitivity versus even-session weight and the reverse). In the two hybrid
 models the choice-trace weight is estimated jointly with a second, partly redundant prior
 trace.
-\begin{table}[h]
+\begin{table}[H]
 \centering\small
 \begin{tabular}{llrrrrr}
 \toprule
@@ -368,7 +370,7 @@ mean over mice; $p$: one-sample $t$-test across mice; $\rho$: median decoder--ta
 across sessions. All decoders in this table were re-run with a shared set of synthetic shifts,
 so every estimate differs slightly from the main analysis, which used other random shifts (main
 analysis: whole-session decoder $z=0.53$, $p=8\times10^{-5}$; cross-fitted $z=0.32$, $p=0.014$).
-\begin{table}[h]
+\begin{table}[H]
 \centering\small
 \begin{tabular}{lcccrrr}
 \toprule
@@ -384,7 +386,7 @@ Decoder & per-fold target & training-fold scaling & nested $\lambda$ & $\bar z_{
 Coupling (mean $z_{\text{syn}}$ across mice, saturated base) by the null used to select
 prior-decodable sessions: selection and test on the whole session, or selection on the first
 half ($z>1.645$) and test on the second half. $p$: one-sample $t$-test across mice.
-\begin{table}[h]
+\begin{table}[H]
 \centering\footnotesize
 \begin{tabular}{llrrll}
 \toprule
@@ -405,12 +407,13 @@ First half, then & model-based & 53 & 41 & 0.46 ($p=0.013$) & 0.33 ($p=0.031$) \
 \end{tabular}
 \end{table}
 
+\clearpage
 \section*{Supplementary Table S6. False-positive rates of the decoding nulls}
 Fraction of targets known to be unrelated to the session's neurons that each null declared
 decodable at $p<0.05$ (nominal 5\%): mean over sessions, mean over mice, and fraction of sessions
 with a rate above 10\%. 433 sessions from 142 mice; the other 40 of the 473 sessions had too few
 sufficiently long donor sessions from other mice to test these targets.
-\begin{table}[h]
+\begin{table}[H]
 \centering\footnotesize
 \begin{tabular}{lllrrr}
 \toprule
